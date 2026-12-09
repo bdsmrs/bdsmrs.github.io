@@ -382,7 +382,7 @@
       {
        "nom": "Clara",
        "role": "Chargée",
-       "photo": "img/vdk26_clara.png"
+       "photo": "img/vdk26_clara.webp"
       }
      ]
     },
@@ -669,12 +669,12 @@
       {
        "nom": "Maëlle",
        "role": "Cheffe de projet",
-       "photo": "img/swd26_maelle.jpg"
+       "photo": "img/swd26_maelle.webp"
       },
       {
        "nom": "Mathias",
        "role": "Secrétaire général",
-       "photo": "img/swd26_mathias.jpg"
+       "photo": "img/swd26_mathias.webp"
       }
      ]
     },
@@ -686,12 +686,12 @@
       {
        "nom": "Margo",
        "role": "Responsable",
-       "photo": "img/swd26_margo.jpg"
+       "photo": "img/swd26_margo.webp"
       },
       {
        "nom": "Quentin",
        "role": "Chargé",
-       "photo": "img/swd26_quentin.jpg"
+       "photo": "img/swd26_quentin.webp"
       }
      ]
     },
@@ -703,17 +703,17 @@
       {
        "nom": "Mathilde",
        "role": "Responsable",
-       "photo": "img/swd26_mathilde.jpg"
+       "photo": "img/swd26_mathilde.webp"
       },
       {
        "nom": "Elsa",
        "role": "Chargée",
-       "photo": "img/swd26_elsa.jpg"
+       "photo": "img/swd26_elsa.webp"
       },
       {
        "nom": "Timothée",
        "role": "Chargé",
-       "photo": "img/swd26_timothee.jpg"
+       "photo": "img/swd26_timothee.webp"
       }
      ]
     },
@@ -725,17 +725,17 @@
       {
        "nom": "Ugo",
        "role": "Responsable",
-       "photo": "img/swd26_ugo.jpg"
+       "photo": "img/swd26_ugo.webp"
       },
       {
        "nom": "Ali",
        "role": "Chargé",
-       "photo": "img/swd26_ali.jpg"
+       "photo": "img/swd26_ali.webp"
       },
       {
        "nom": "Victor",
        "role": "Chargé",
-       "photo": "img/swd26_victor.jpg"
+       "photo": "img/swd26_victor.webp"
       }
      ]
     },
@@ -747,17 +747,17 @@
       {
        "nom": "Esteban",
        "role": "Responsable",
-       "photo": "img/swd26_esteban.jpg"
+       "photo": "img/swd26_esteban.webp"
       },
       {
        "nom": "Clémence",
        "role": "Chargée",
-       "photo": "img/swd26_clemence.jpg"
+       "photo": "img/swd26_clemence.webp"
       },
       {
        "nom": "Tessa",
        "role": "Chargée",
-       "photo": "img/swd26_tessa.jpg"
+       "photo": "img/swd26_tessa.webp"
       }
      ]
     }

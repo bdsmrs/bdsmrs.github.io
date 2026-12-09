@@ -1,8 +1,8 @@
 /* Prise de licence : formulaire (en 3 étapes sur téléphone), règles des champs,
    puis récapitulatif à envoyer soi-même par e-mail (rien n'est enregistré sur le site). */
-import { t, addTranslationHtml } from './i18n.js?v=d49c2b985c';
-import { $, escapeHtml, unescapeHtml, safeUrl, isMobileLayout } from './util.js?v=d49c2b985c';
-import { site } from './state.js?v=d49c2b985c';
+import { t, addTranslationHtml } from './i18n.js?v=fac6f1718f';
+import { $, escapeHtml, unescapeHtml, safeUrl, isMobileLayout } from './util.js?v=fac6f1718f';
+import { site } from './state.js?v=fac6f1718f';
 
 const DEFAULT_SEASON = '2026-2027'; // si le CMS ne précise pas la saison (Accueil > Licence > Saison)
 const DEFAULT_EMAIL = 'bdsmarseille@kedgebs.com';

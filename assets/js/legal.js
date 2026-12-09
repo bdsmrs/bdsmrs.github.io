@@ -1,8 +1,8 @@
 /* Bas de page : mentions légales (loi LCEN) et politique de confidentialité (RGPD), dans un volet repliable.
    Les éléments propres à l'association viennent du CMS (Accueil > Mentions légales) ; un champ vide fait
    simplement disparaître sa mention (jamais de crochets en ligne). L'e-mail vient du contact du BDS. */
-import { $, escapeHtml, safeUrl } from './util.js?v=d49c2b985c';
-import { isEnglish } from './i18n.js?v=d49c2b985c';
+import { $, escapeHtml, safeUrl } from './util.js?v=fac6f1718f';
+import { isEnglish } from './i18n.js?v=fac6f1718f';
 
 const HOST = 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107';
 const HOST_PHONE = '+1\u00a0877\u00a0448\u00a04820'; // insécable : le numéro ne se coupe pas
