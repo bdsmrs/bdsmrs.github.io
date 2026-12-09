@@ -1,0 +1,788 @@
+[
+ {
+  "id": "fighters",
+  "nom": "Boxe",
+  "nom_en": "Boxing",
+  "nom_equipe": "Kedge Fighters",
+  "categorie": "Sport individuel",
+  "logo": "img/fighters_logo.webp",
+  "logo_rond": true,
+  "instagram": "kedgefighters",
+  "couleurs": {
+   "fond": "#0e0d10",
+   "accent": "#dc1a35"
+  },
+  "equipes": [],
+  "entrainements": [
+   {
+    "jour": "Vendredi",
+    "debut": "19h30",
+    "fin": "21h30",
+    "lieu": "Gymnase Luminy"
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": []
+ },
+ {
+  "id": "pistards",
+  "nom": "Athlétisme / Trail",
+  "nom_en": "Athletics / Trail",
+  "nom_equipe": "Les Pistards",
+  "categorie": "Sport individuel",
+  "logo": "img/281c67d947.webp",
+  "logo_rond": true,
+  "instagram": "lespistards_mrs",
+  "couleurs": {
+   "fond": "#13233f",
+   "accent": "#f3c13a"
+  },
+  "equipes": [],
+  "entrainements": [
+   {
+    "jour": "Mardi",
+    "debut": "19h45",
+    "fin": "21h",
+    "lieu": "Stade Jean Bouin (13008)"
+   },
+   {
+    "jour": "Jeudi",
+    "debut": "19h45",
+    "fin": "21h",
+    "lieu": "Stade Jean Bouin (13008)"
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/at_896b6ee6.webp",
+    "legende": "Relais : une Pistarde, le témoin en main",
+    "cadrage": ""
+   },
+   {
+    "image": "img/at_d37b5f31.webp",
+    "legende": "Dernière ligne droite du relais, encouragé par les supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/at_9d38b713.webp",
+    "legende": "Les Pistards réunis sur la piste, maillots Kedge Marseille",
+    "cadrage": ""
+   },
+   {
+    "image": "img/at_11a087ab.webp",
+    "legende": "Une athlète des Pistards avec sa coach avant l'épreuve",
+    "cadrage": ""
+   },
+   {
+    "image": "img/at_58a1a112.webp",
+    "legende": "Les Pistards réunis sur la piste",
+    "cadrage": ""
+   },
+   {
+    "image": "img/at_0dc58fb2.webp",
+    "legende": "Départ du sprint, un Pistard en maillot du BDS",
+    "cadrage": ""
+   },
+   {
+    "image": "img/at_501dd310.webp",
+    "legende": "Un Pistard en pleine course sur la piste",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "coupe",
+  "nom": "Tennis",
+  "nom_en": "",
+  "nom_equipe": "Coupés Décalés",
+  "categorie": "Sport individuel",
+  "logo": "img/tennis_logo.webp",
+  "logo_rond": true,
+  "instagram": "coupes.decales.kedgemarseille",
+  "couleurs": {
+   "fond": "#0f2557",
+   "accent": "#8fc1ff"
+  },
+  "equipes": [],
+  "entrainements": [
+   {
+    "jour": "Lundi",
+    "debut": "18h",
+    "fin": "19h30",
+    "lieu": "Tennis Club de Luminy"
+   },
+   {
+    "jour": "Jeudi",
+    "debut": "18h",
+    "fin": "19h30",
+    "lieu": "Tennis Club de Luminy"
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/tn_b0a396ad.webp",
+    "legende": "Coup droit en suspension sur terre battue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_6e555aa0.webp",
+    "legende": "Un joueur concentré, prêt à retourner la balle",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_5fdf6289.webp",
+    "legende": "Un joueur de tennis en plein coup droit",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_2daebff1.webp",
+    "legende": "Une joueuse en position d'attente, maquillage aux couleurs du BDS",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_2ed02600.webp",
+    "legende": "Service d'un joueur de tennis",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_4725bf9b.webp",
+    "legende": "Portrait d'un joueur de tennis",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_f4b446c8.webp",
+    "legende": "Un check entre deux joueurs sur le court",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_25ddc472.webp",
+    "legende": "Lancer de balle au service, sur terre battue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_5f82c9b7.webp",
+    "legende": "Une joueuse jongle avec la balle avant le point",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tn_7aead3c4.webp",
+    "legende": "Une joueuse en position de retour de service",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "rugby",
+  "nom": "Rugby",
+  "nom_en": "",
+  "nom_equipe": "",
+  "categorie": "Sport collectif",
+  "logo": "",
+  "logo_rond": false,
+  "instagram": "",
+  "couleurs": {
+   "fond": "",
+   "accent": ""
+  },
+  "equipes": [
+   {
+    "nom": "Le XV du Poulpe",
+    "genre": "Masculine",
+    "logo": "img/lt_xv.webp",
+    "instagram": "xv_du_poulpe"
+   },
+   {
+    "nom": "Le VII des Méduses",
+    "genre": "Féminine",
+    "logo": "img/lt_meduses.webp",
+    "instagram": "meduses_kbs"
+   }
+  ],
+  "entrainements": [
+   {
+    "jour": "Mercredi",
+    "debut": "21h",
+    "fin": "22h30",
+    "lieu": "Stade de la plaine sportive de Luminy"
+   },
+   {
+    "jour": "Vendredi",
+    "debut": "21h",
+    "fin": "22h30",
+    "lieu": "Stade de la plaine sportive de Luminy"
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/rg_d8db0c52.webp",
+    "legende": "Le XV du Poulpe réuni en cercle à la tombée de la nuit",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_33780147.webp",
+    "legende": "Photo commune des deux équipes devant les tribunes après le match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_c33c8558.webp",
+    "legende": "Un joueur du XV du Poulpe file ballon en main",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_71543d1a.webp",
+    "legende": "Mêlée devant la grande banderole des supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_c062b5bf.webp",
+    "legende": "Haie d'honneur entre les deux équipes sous les projecteurs",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_19dc87f7.webp",
+    "legende": "Le XV du Poulpe gagne le ruck",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_572cb346.webp",
+    "legende": "Les packs se lient avant l'introduction en mêlée",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_dd56e48f.webp",
+    "legende": "Une Méduse ballon sous le bras, sous le soleil de fin de journée",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_f26fe17a.webp",
+    "legende": "Le XV du Poulpe réuni dans les vestiaires après le match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_588c530b.webp",
+    "legende": "Le XV du Poulpe lié avant la mêlée, sous les projecteurs",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_9ac647a5.webp",
+    "legende": "Un joueur du XV du Poulpe perce la défense",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_e122af38.webp",
+    "legende": "Double plaquage du XV du Poulpe",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_b8efaa7d.webp",
+    "legende": "Deux joueurs du XV du Poulpe suivent le match depuis le bord du terrain",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_b6c65a75.webp",
+    "legende": "Le XV du Poulpe fête la victoire dans les vestiaires, maillots en main",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_e806f937.webp",
+    "legende": "Le XV du Poulpe réuni, mains tendues",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_52270209.webp",
+    "legende": "Les Méduses fêtent un essai",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_e1bb520d.webp",
+    "legende": "Plaquage et ballon au sol, les Méduses à la lutte",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_dae7c5aa.webp",
+    "legende": "Un joueur du XV du Poulpe parle à ses coéquipiers",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_8a530443.webp",
+    "legende": "Une Méduse harangue l'équipe avant le match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_8942eb31.webp",
+    "legende": "Les Méduses et leurs supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_415297be.webp",
+    "legende": "Mêlée entre les Méduses et leurs adversaires",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_88a04291.webp",
+    "legende": "Les Méduses, maquillage de guerre avant le coup d'envoi",
+    "cadrage": ""
+   },
+   {
+    "image": "img/rg_5a63605c.webp",
+    "legende": "Les Méduses à l'attaque",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "basket",
+  "nom": "Basketball",
+  "nom_en": "",
+  "nom_equipe": "",
+  "categorie": "Sport collectif",
+  "logo": "",
+  "logo_rond": false,
+  "instagram": "",
+  "couleurs": {
+   "fond": "",
+   "accent": ""
+  },
+  "equipes": [
+   {
+    "nom": "Basketards",
+    "genre": "Masculine",
+    "logo": "img/lt_basketards2.webp",
+    "instagram": "basketards.kbs"
+   },
+   {
+    "nom": "Baskolettes",
+    "genre": "Féminine",
+    "logo": "img/lt_baskolettes2.webp",
+    "instagram": "baskolettes"
+   }
+  ],
+  "entrainements": [
+   {
+    "jour": "Lundi",
+    "debut": "19h30",
+    "fin": "21h30",
+    "lieu": "Gymnase Dessautel"
+   },
+   {
+    "jour": "Mercredi",
+    "debut": "20h30",
+    "fin": "22h30",
+    "lieu": "Technosport de Luminy"
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/94f5b609e7.webp",
+    "legende": "Équipe de basketball du BDS réunie après un match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/bk_6ad62247.webp",
+    "legende": "Les supporters en bleu derrière l'équipe féminine",
+    "cadrage": ""
+   },
+   {
+    "image": "img/bk_7dc8987f.webp",
+    "legende": "Le groupe de basketteurs se motive avant le match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/bk_6aa6f4df.webp",
+    "legende": "Le coach présente le plan de jeu aux joueuses",
+    "cadrage": "Recadrée (portrait)"
+   },
+   {
+    "image": "img/bk_cc1a0696.webp",
+    "legende": "Tir à trois points d'une joueuse",
+    "cadrage": "Recadrée (portrait)"
+   },
+   {
+    "image": "img/bk_628cb263.webp",
+    "legende": "Lancer franc devant les supporters",
+    "cadrage": "Recadrée (portrait)"
+   },
+   {
+    "image": "img/bk_f1bcfb56.webp",
+    "legende": "Tir en suspension face au contre",
+    "cadrage": ""
+   },
+   {
+    "image": "img/bk_32a0d21c.webp",
+    "legende": "Dunk d'un joueur du BDS",
+    "cadrage": ""
+   },
+   {
+    "image": "img/bk_b7b563ad.webp",
+    "legende": "Un joueur de basket relance le jeu",
+    "cadrage": ""
+   },
+   {
+    "image": "img/bk_3f17b415.webp",
+    "legende": "Tir d'un joueur de basket, mains en l'air",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "foot",
+  "nom": "Football",
+  "nom_en": "",
+  "nom_equipe": "",
+  "categorie": "Sport collectif",
+  "logo": "",
+  "logo_rond": false,
+  "instagram": "",
+  "couleurs": {
+   "fond": "",
+   "accent": ""
+  },
+  "equipes": [
+   {
+    "nom": "KFC",
+    "genre": "Masculine",
+    "logo": "img/cba7f73de0.webp",
+    "instagram": "kedge_fc"
+   },
+   {
+    "nom": "KFF",
+    "genre": "Féminine",
+    "logo": "img/1b703e04fa.webp",
+    "instagram": "kedge_football_feminin"
+   }
+  ],
+  "entrainements": [
+   {
+    "jour": "Mardi",
+    "debut": "21h",
+    "fin": "22h30",
+    "lieu": "Stade de la plaine sportive de Luminy"
+   },
+   {
+    "jour": "Mercredi",
+    "debut": "20h",
+    "fin": "22h",
+    "lieu": "Stade de la plaine sportive de Luminy"
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/foot_54e8542d.webp",
+    "legende": "L'équipe féminine de foot réunie avec ses supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_d2456f3f.webp",
+    "legende": "Le KFC en cercle avant le match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_c8bf6622.webp",
+    "legende": "Frappe d'une joueuse devant les supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_dcf35474.webp",
+    "legende": "Duel en match de football féminin",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_48fa339e.webp",
+    "legende": "Le capitaine du KFC sur le terrain",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_368100be.webp",
+    "legende": "Joueur du KFC sous les projecteurs",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_a86b2d7b.webp",
+    "legende": "Le gardien et un joueur du KFC face à la colline",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_823b51ba.webp",
+    "legende": "Joueur du KFC de dos, numéro 16",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_13108e25.webp",
+    "legende": "Pied posé sur le ballon sur la pelouse",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_1846b850.webp",
+    "legende": "Joueur du KFC sur le banc, ballon en main",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_65023b2b.webp",
+    "legende": "Le mur face à un coup franc",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_e9584bf0.webp",
+    "legende": "Remise en touche du KFC",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_44025ba6.webp",
+    "legende": "Le KFC réuni devant les cages",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_0d1e7bd2.webp",
+    "legende": "Frappe d'un joueur du KFC",
+    "cadrage": ""
+   },
+   {
+    "image": "img/foot_9043c7be.webp",
+    "legende": "Tir d'un joueur du KFC en plein match",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "hand",
+  "nom": "Handball",
+  "nom_en": "",
+  "nom_equipe": "",
+  "categorie": "Sport collectif",
+  "logo": "",
+  "logo_rond": false,
+  "instagram": "",
+  "couleurs": {
+   "fond": "",
+   "accent": ""
+  },
+  "equipes": [
+   {
+    "nom": "Hand'Yves",
+    "genre": "Masculine",
+    "logo": "img/lt_handyves.webp",
+    "instagram": "handyves_kbs"
+   },
+   {
+    "nom": "Hand'Ouillettes",
+    "genre": "Féminine",
+    "logo": "img/lt_handouillettes.webp",
+    "instagram": "handouillettes_kbs"
+   }
+  ],
+  "entrainements": [
+   {
+    "jour": "Mercredi",
+    "debut": "",
+    "fin": "",
+    "lieu": ""
+   },
+   {
+    "jour": "Vendredi",
+    "debut": "",
+    "fin": "",
+    "lieu": ""
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/hb_07f1ae09.webp",
+    "legende": "Les Hand'Ouillettes et leurs supporters réunis",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_cd001f20.webp",
+    "legende": "Action de jeu des Hand'Ouillettes en match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_bfc6f516.webp",
+    "legende": "Tir en suspension d'un joueur du handball",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_194c5f86.webp",
+    "legende": "Le gardien guette le jeu derrière le filet",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_47f034eb.webp",
+    "legende": "Duel en l'air pendant un match de handball",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_30a15584.webp",
+    "legende": "Un joueur prépare sa passe devant la banderole",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_6808a4a2.webp",
+    "legende": "Passe en match de handball masculin",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_88c187fd.webp",
+    "legende": "Un joueur ballon en main face à la banderole",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_8b99efb9.webp",
+    "legende": "Les joueuses attentives sur le terrain",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_99568876.webp",
+    "legende": "Duel au saut en handball, maillots violets",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_990c7915.webp",
+    "legende": "Les joueurs de hand face aux supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_eb506034.webp",
+    "legende": "Les supporters du handball réunis avec le trophée",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_9a62bc32.webp",
+    "legende": "Un joueur de hand devant la grande fresque",
+    "cadrage": ""
+   },
+   {
+    "image": "img/hb_517d2c78.webp",
+    "legende": "Tir en suspension d'un joueur de handball",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "volley",
+  "nom": "Volleyball",
+  "nom_en": "",
+  "nom_equipe": "",
+  "categorie": "Sport collectif",
+  "logo": "",
+  "logo_rond": false,
+  "instagram": "",
+  "couleurs": {
+   "fond": "",
+   "accent": ""
+  },
+  "equipes": [
+   {
+    "nom": "Les Homar'seillais",
+    "genre": "Masculine",
+    "logo": "img/lt_homar2.webp",
+    "instagram": "homarseillais_kbs"
+   },
+   {
+    "nom": "Les Kalamar'seillaises",
+    "genre": "Féminine",
+    "logo": "img/lt_kalamar.webp",
+    "instagram": "kalamarseillaises"
+   }
+  ],
+  "entrainements": [
+   {
+    "jour": "Vendredi",
+    "debut": "20h",
+    "fin": "22h",
+    "lieu": ""
+   }
+  ],
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/vb_325a5e7c.webp",
+    "legende": "Un joueur du volley les mains levées",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_69a458ec.webp",
+    "legende": "Attaque en suspension devant les supporters",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_8aad7bf5.webp",
+    "legende": "Double contre au filet",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_2ea087ca.webp",
+    "legende": "Match de volley face aux cheerleaders adverses",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_e25e6426.webp",
+    "legende": "Contre de la joueuse n°3 au filet",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_e62d3bf2.webp",
+    "legende": "Attaque pendant le match devant le public",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_05e69910.webp",
+    "legende": "Smash au-dessus du filet dans une salle pleine",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_6e1d155b.webp",
+    "legende": "L'équipe se regroupe avant le service",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_0437f413.webp",
+    "legende": "Smash d'un Homar'seillais au filet",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_3ae99bf7.webp",
+    "legende": "Une joueuse concentrée en match",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_9c887282.webp",
+    "legende": "Les Kalamar'seillaises réunies, maquillage aux couleurs du BDS",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_478ecfe2.webp",
+    "legende": "Échange au filet pendant un match féminin",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_803df8a7.webp",
+    "legende": "Un joueur de volley suit la balle",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_cb0d6dfa.webp",
+    "legende": "Les Homar'seillais fêtent un point",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vb_4de4d8f5.webp",
+    "legende": "Service d'une joueuse du BDS",
+    "cadrage": ""
+   }
+  ]
+ }
+]

@@ -1,0 +1,156 @@
+{
+ "prochain_evenement": {
+  "nom": "Derby du Sud",
+  "date": "2026-11-15",
+  "heure": "",
+  "photo": "img/ev_derby2.webp",
+  "lien_billetterie": ""
+ },
+ "chiffres": [
+  {
+   "valeur": "1961",
+   "valeur_en": "",
+   "texte": "création",
+   "texte_en": "founded"
+  },
+  {
+   "valeur": "16",
+   "valeur_en": "",
+   "texte": "membres",
+   "texte_en": "members"
+  },
+  {
+   "valeur": "10",
+   "valeur_en": "",
+   "texte": "pôles",
+   "texte_en": "departments"
+  },
+  {
+   "valeur": "280",
+   "valeur_en": "",
+   "texte": "licenciés",
+   "texte_en": "licence holders"
+  },
+  {
+   "valeur": "300 000 €",
+   "valeur_en": "€300,000",
+   "texte": "de chiffre d'affaires",
+   "texte_en": "in revenue"
+  }
+ ],
+ "presentation": [
+  {
+   "texte": "Le BDS compte aujourd'hui 16 membres répartis en 10 pôles de compétences spécifiques. Cette année, il gère 280 licenciés et génère un chiffre d'affaires de 300 000 euros, ce qui fait de lui le plus gros BDS de France.",
+   "texte_en": "The BDS now has 16 members split into 10 specialised departments. This year it manages 280 licence holders and generates 300,000 euros in revenue, making it the biggest BDS in France."
+  },
+  {
+   "texte": "En 2018-2019, le BDS marseillais a obtenu des résultats sportifs historiques : 5 finales nationales et la 3ème place des ESC françaises au classement sportif de Business Cool.",
+   "texte_en": "In 2018-2019, the Marseille BDS achieved historic sporting results: 5 national finals and 3rd place among French business schools in the Business Cool sports ranking."
+  },
+  {
+   "texte": "Près de 200 étudiants s'engagent dans les projets et commissions de l'association pour mettre le sport au cœur de la vie des kedgeurs. Le BDS se veut le moteur de la pratique sportive de l'école en proposant des services à l'ensemble des étudiants.",
+   "texte_en": "Nearly 200 students get involved in the association's projects and committees to put sport at the heart of life for Kedge students. The BDS aims to be the driving force behind sport at the school by offering services to all students."
+  },
+  {
+   "texte": "Fort de son développement, son cœur de métier s'écrit autour de trois axes majeurs : la gestion sportive, la communauté de Kedge et l'évènementiel.",
+   "texte_en": "Building on its growth, its core business revolves around three main areas: sports management, the Kedge community and events."
+  }
+ ],
+ "photos": [
+  {
+   "image": "img/home_238717a5.webp",
+   "legende": "Le bureau du BDS face à la mer, sweats BDS Member"
+  },
+  {
+   "image": "img/home_0226d4ba.webp",
+   "legende": "Les cotisants du BDS réunis sur le terrain, au pied des calanques"
+  },
+  {
+   "image": "img/home_fbce35d9.webp",
+   "legende": "La Team Challenge et le trophée de l'ambiance aux arènes"
+  },
+  {
+   "image": "img/home_ecf1c315.webp",
+   "legende": "Les cotisants BDS 2021-2022 devant l'école, t-shirts signés"
+  }
+ ],
+ "partenaires": [
+  {
+   "nom": "passemontagne.fr",
+   "logo": "img/pt_passemontagne.webp",
+   "lien": "",
+   "format": "Large"
+  },
+  {
+   "nom": "Jow",
+   "logo": "img/pt_jow.webp",
+   "lien": "",
+   "format": "Carré"
+  },
+  {
+   "nom": "LCL",
+   "logo": "img/pt_lcl.webp",
+   "lien": "",
+   "format": "Carré"
+  },
+  {
+   "nom": "Swedish Fit",
+   "logo": "img/pt_swedishfit.webp",
+   "lien": "",
+   "format": "Carré"
+  },
+  {
+   "nom": "Myprotein",
+   "logo": "img/pt_myprotein.webp",
+   "lien": "",
+   "format": "Large"
+  },
+  {
+   "nom": "FootCenter",
+   "logo": "img/pt_footcenter.webp",
+   "lien": "",
+   "format": "Large"
+  },
+  {
+   "nom": "Rugby Shop",
+   "logo": "img/pt_rugbyshop.webp",
+   "lien": "",
+   "format": "Carré"
+  },
+  {
+   "nom": "Made in Sport",
+   "logo": "img/pt_madeinsport.webp",
+   "lien": "",
+   "format": "Large"
+  }
+ ],
+ "krt": {
+  "texte": "Toutes les réductions de nos partenaires sont sur l'appli KRT : rejoins la carte du BDS, puis active tes avantages par QR code ou code promo.",
+  "texte_en": "All our partners' discounts are on the KRT app: join the BDS card, then unlock your perks with a QR code or promo code.",
+  "lien_app_store": "https://apps.apple.com/fr/app/krt/id6749588046",
+  "lien_google_play": "https://play.google.com/store/apps/details?id=com.krt.app.prod"
+ },
+ "licence": {
+  "saison": "2026-2027",
+  "prix_semestre": "55",
+  "prix_annee": "100",
+  "lien_lydia": "https://pots.lydia.me/collect/licences-2026-2027-10812693/fr"
+ },
+ "contact": {
+  "email": "bdsmarseille@kedgebs.com",
+  "instagram": "https://www.instagram.com/bdskedgemarseille/",
+  "facebook": "https://www.facebook.com/BDS.Kedge.Marseille/",
+  "linkedin": "https://fr.linkedin.com/company/bureau-des-sports-kedge-business-school"
+ },
+ "mentions_legales": {
+  "denomination": "Bureau des Sports Kedge Business School Marseille",
+  "rna": "W133001901",
+  "siret": "",
+  "adresse": "KEDGE Business School, Domaine de Luminy, rue Antoine Bourdelle, BP 921, 13288 Marseille Cedex 09",
+  "telephone": "07 69 51 14 80",
+  "responsables": "Noé Damery et Mathias Sahuc-Laurent",
+  "qualite": "coprésidents",
+  "conservation": "pendant une année scolaire",
+  "conservation_en": "for one school year"
+ }
+}

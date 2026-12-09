@@ -1,0 +1,117 @@
+# Robot du site du BDS Kedge Marseille.
+# À chaque modification (Pages CMS ou GitHub), il prépare le site, le vérifie, puis le met en ligne.
+#   1. Photos : redimensionnées et converties en WebP (outils/photos.py).
+#   2. Contenu : tailles des images, listes du CMS, numéros de version, vérification (outils/build.py).
+#   3. Code (seulement s'il a changé) : vérification et tests de sécurité, du CMS et des matchs.
+#   4. Chaque onglet et chaque fiche s'affichent sans erreur, en français et en anglais (outils/tests/fumee.js).
+#   5. Les fichiers retouchés par le robot sont enregistrés, puis le site est mis en ligne.
+# Si une étape échoue, le site en ligne ne change pas et GitHub envoie un e-mail à l'auteur de la modification.
+# Le détail est dans l'onglet Actions du dépôt (résumé en bas de chaque exécution).
+# Réglage nécessaire, une seule fois : Settings > Pages > Build and deployment > Source : GitHub Actions.
+
+name: Robot du site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions
+
+# une mise en ligne à la fois ; une modification arrivée pendant ce temps passe juste après
+concurrency:
+  group: robot-du-site
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    name: Préparer et vérifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # pour enregistrer les photos et fichiers retouchés
+    steps:
+      - name: Récupérer le site
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Installer les outils
+        run: |
+          python -m pip install --quiet pillow pillow-heif pyyaml
+          npm install --prefix outils --no-audit --no-fund --loglevel=error
+          outils/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Photos (taille et format)
+        run: python outils/photos.py
+
+      - name: Contenu (tailles, listes du CMS, vérification)
+        run: python outils/build.py
+
+      - name: Le code du site a-t-il changé ?
+        id: code
+        run: |
+          before="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "push" ] && git cat-file -e "$before^{commit}" 2>/dev/null \
+             && git diff --quiet "$before" HEAD -- assets index.html outils .github; then
+            echo "change=non" >> "$GITHUB_OUTPUT"; echo "Seul le contenu a changé."
+          else
+            echo "change=oui" >> "$GITHUB_OUTPUT"; echo "Le code a changé : tests complets."
+          fi
+
+      - name: Code (vérification et tests)
+        if: steps.code.outputs.change == 'oui'
+        run: |
+          outils/node_modules/.bin/eslint -c outils/eslint.config.mjs assets/js
+          node outils/tests/securite.js .
+          node outils/tests/cms.js .
+          node outils/tests/matchs.js .
+
+      - name: Chaque page s'affiche sans erreur
+        run: node outils/tests/fumee.js .
+
+      - name: Enregistrer les fichiers retouchés par le robot
+        run: |
+          git add -A -- img content assets index.html .pages.yml
+          if git diff --cached --quiet; then echo "Rien à enregistrer."; exit 0; fi
+          git config user.name "Robot du site"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Robot : photos et fichiers du site mis à jour"
+          if ! git push; then
+            # une autre modification est arrivée entre-temps : on se place après elle
+            if git pull --rebase && git push; then echo "Enregistré après la dernière modification."
+            else git rebase --abort 2>/dev/null; echo "::warning title=Enregistrement::Les fichiers retouchés n'ont pas pu être enregistrés ; le prochain passage du robot le refera."; fi
+          fi
+
+      - name: Rassembler les fichiers à mettre en ligne
+        run: |
+          mkdir _site
+          cp -r index.html assets content img _site/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  mettre-en-ligne:
+    name: Mettre en ligne
+    needs: verifier
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v5

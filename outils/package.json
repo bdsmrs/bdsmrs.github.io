@@ -1,0 +1,9 @@
+{
+  "name": "outils-site-bds",
+  "private": true,
+  "description": "Outils du robot GitHub du site du BDS Kedge Marseille : vérification du code et tests dans un navigateur.",
+  "devDependencies": {
+    "eslint": "10.1.0",
+    "playwright": "1.63.0"
+  }
+}

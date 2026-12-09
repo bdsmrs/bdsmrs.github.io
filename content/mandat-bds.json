@@ -1,0 +1,184 @@
+{
+ "titre": "Mandat 2026",
+ "poles": [
+  {
+   "nom": "Bureau Exécutif",
+   "membres": [
+    {
+     "prenom": "Noé",
+     "nom_complet": "Noé Damery",
+     "role": "Président · Sports individuels",
+     "role_en": "President · Individual sports",
+     "photo": "img/mb_noe.webp",
+     "description": "Président du BDS, il fixe le cap, coordonne tous les pôles et représente l'association auprès de l'école. Il gère aussi les 4 sports individuels (tennis, athlé, boxe, trail) : entraînements, coachs, matériel et infrastructures. Il est enfin chef de projet Massilia Shout Out, les tournois de pétanque entre Kedgeurs.",
+     "description_en": "As BDS president, he sets the direction, coordinates every team and represents the association to the school. He also runs the 4 individual sports (tennis, athletics, boxing, trail): training, coaches, equipment and facilities. He is also project lead of Massilia Shout Out, the pétanque tournaments between Kedge students."
+    },
+    {
+     "prenom": "Ugo",
+     "nom_complet": "Ugo Barbery",
+     "role": "Vice-président · Respo Hand",
+     "role_en": "Vice-president · Handball lead",
+     "photo": "img/mb_ugo.webp",
+     "description": "Bras droit du président, il copilote le BDS avec Noé, suit le travail de tous les pôles et prend le relais quand il le faut. Il est aussi référent des deux équipes de handball : il organise et encadre les déplacements et la réception des matchs.",
+     "description_en": "The president's right hand, he co-leads the BDS with Noé, follows the work of every team and steps in when needed. He is also the contact person for both handball teams: he organises and supervises away trips and home games."
+    }
+   ]
+  },
+  {
+   "nom": "Trésorerie",
+   "membres": [
+    {
+     "prenom": "Charlotte",
+     "nom_complet": "Charlotte Della Valle",
+     "role": "Respo Trésorerie",
+     "role_en": "Treasurer",
+     "photo": "img/mb_charlotte.webp",
+     "description": "Elle veille à la bonne gestion des flux financiers du BDS et gère les budgets des équipes sportives : entraînements, déplacements partout en France et compétitions. Au Bureau, elle prend part aux décisions stratégiques du mandat avec la présidence.",
+     "description_en": "She oversees the BDS's cash flow and manages the sports teams' budgets: training, trips all over France and competitions. On the board, she takes part in the term's strategic decisions with the presidency."
+    },
+    {
+     "prenom": "Claire",
+     "nom_complet": "Claire Rimelen",
+     "role": "Chargée Trésorerie",
+     "role_en": "Treasury officer",
+     "photo": "img/mb_claire.webp",
+     "description": "Copilote financière des 7 projets du BDS (Xpérience, VDK, SWD, Team Challenge, Phocéennes, Fanfarons et Cagos), elle gère et arbitre leurs budgets, tient les comptes et analyse la santé financière de l'asso pour faire durer nos ambitions.",
+     "description_en": "Financial co-pilot of the BDS's 7 projects (Xpérience, VDK, SWD, Team Challenge, Phocéennes, Fanfarons and Cagos), she manages and balances their budgets, keeps the accounts and analyses the club's financial health so our ambitions can last."
+    }
+   ]
+  },
+  {
+   "nom": "Communication",
+   "membres": [
+    {
+     "prenom": "Célia",
+     "nom_complet": "Célia Ramirez",
+     "role": "Respo Communication",
+     "role_en": "Head of communications",
+     "photo": "img/mb_celia.webp",
+     "description": "Elle fait vivre le BDS sur le campus et sur les réseaux, et pilote son image et son identité. Elle coordonne la com' avec les sportifs, les projets, les commissions et le Bureau pour donner envie aux étudiants de suivre et de participer à tout ce qu'on organise.",
+     "description_en": "She brings the BDS to life on campus and online, and shapes its image and identity. She coordinates communications with athletes, projects, committees and the board to make students want to follow and join everything we organise."
+    },
+    {
+     "prenom": "Constance",
+     "nom_complet": "Constance Bourgois",
+     "role": "Chargée Communication",
+     "role_en": "Communications officer",
+     "photo": "img/mb_constance.webp",
+     "description": "Elle crée les contenus du BDS (visuels, stories, posts, réels et vidéos), couvre les matchs et les événements, et met en avant nos équipes sportives et nos projets sur Instagram, Facebook et tous nos réseaux.",
+     "description_en": "She creates the BDS's content (visuals, stories, posts, reels and videos), covers matches and events, and showcases our sports teams and projects on Instagram, Facebook and all our channels."
+    }
+   ]
+  },
+  {
+   "nom": "Partenariat",
+   "membres": [
+    {
+     "prenom": "Carla",
+     "nom_complet": "Carla Napolitano",
+     "role": "Respo Partenariat",
+     "role_en": "Head of partnerships",
+     "photo": "img/mb_carla.webp",
+     "description": "Elle pilote le pôle Partenariat, au cœur de la vie de l'asso : elle négocie avec les entreprises et les marques, met en place les partenariats et apporte les ressources qui permettent au BDS de réaliser ses projets.",
+     "description_en": "She leads the Partnerships team, at the heart of the club: she negotiates with companies and brands, sets up partnerships and brings in the resources that let the BDS carry out its projects."
+    },
+    {
+     "prenom": "Sacha",
+     "nom_complet": "Sacha Leglise",
+     "role": "Chargé Partenariat",
+     "role_en": "Partnerships officer",
+     "photo": "img/mb_sacha.webp",
+     "description": "Il prospecte et identifie de nouveaux partenaires, échange avec les entreprises et les marques, suit les relations avec eux toute l'année et assure leur visibilité lors des événements, en lien avec les autres pôles du BDS.",
+     "description_en": "He scouts and identifies new partners, talks with companies and brands, looks after the relationships all year round and gives them visibility at events, working with the other BDS teams."
+    }
+   ]
+  },
+  {
+   "nom": "Sports collectifs",
+   "membres": [
+    {
+     "prenom": "Victoria",
+     "nom_complet": "Victoria Champ",
+     "role": "Respo Sports Co · Respo Volley",
+     "role_en": "Head of team sports · Volleyball lead",
+     "photo": "img/mb_victoria.webp",
+     "description": "Elle veille sur toutes les équipes de sports collectifs et centralise les informations pour le bureau. Elle organise les entraînements, coordonne équipes et coachs, gère les inscriptions aux compétitions et fait en sorte que la cohésion reste au top toute l'année. Elle suit aussi les équipes de volley.",
+     "description_en": "She looks after every team sport and keeps the board informed. She organises training, coordinates teams and coaches, handles competition sign-ups and keeps team spirit high all year long. She also oversees the volleyball teams."
+    },
+    {
+     "prenom": "Jules",
+     "nom_complet": "Jules Picard Villette",
+     "role": "Respo Basket · Respo RTI",
+     "role_en": "Basketball lead · RTI lead",
+     "photo": "img/mb_jules.webp",
+     "description": "Il est référent des deux équipes de basket : il organise et encadre les déplacements et la réception des matchs. Il est également responsable du pôle RTI, qui analyse les performances du BDS.",
+     "description_en": "He is the contact person for both basketball teams: he organises and supervises away trips and home games. He also heads the RTI team, which analyses the BDS's performance."
+    },
+    {
+     "prenom": "Matthieu",
+     "nom_complet": "Matthieu Mouret",
+     "role": "Respo Rugby",
+     "role_en": "Rugby lead",
+     "photo": "img/mb_matthieu.webp",
+     "description": "Référent du rugby, il fait le lien entre le BDS, le XV du Poulpe et les Méduses, et organise et encadre les déplacements et la réception des matchs. Nouveau respo sports co, il coordonne aussi toutes les équipes de sports collectifs.",
+     "description_en": "Rugby contact, he links the BDS with the XV du Poulpe and the Méduses, and organises and supervises away trips and home games. As the new head of team sports, he also coordinates every team-sport squad."
+    }
+   ]
+  },
+  {
+   "nom": "Évènementiel",
+   "membres": [
+    {
+     "prenom": "Solène",
+     "nom_complet": "Solène Ferrand",
+     "role": "Respo Évènementiel",
+     "role_en": "Head of events",
+     "photo": "img/mb_solene.webp",
+     "description": "Elle imagine et organise les événements du BDS qui rapprochent les Kedgeurs autour du sport. Elle gère les réservations auprès de la Confédération des Associations, les prestataires et la logistique, coordonne les membres présents et fait circuler l'info dans toutes les promos avec le pôle Communication.",
+     "description_en": "She dreams up and organises BDS events that bring Kedge students together around sport. She handles bookings with the Confédération des Associations, suppliers and logistics, coordinates the members on site and spreads the word to every class year with the Communications team."
+    }
+   ]
+  },
+  {
+   "nom": "Chefs de projet",
+   "membres": [
+    {
+     "prenom": "Côme",
+     "nom_complet": "Côme Glinel",
+     "role": "Chef de pro Xpérience",
+     "role_en": "Xpérience project lead",
+     "photo": "img/mb_come.webp",
+     "description": "Il pilote Xpérience et son équipe de 10 à 15 personnes, fait le lien avec le BDS et organise des événements qui rassemblent les Kedgeurs autour des sports extrêmes 🧡🖤",
+     "description_en": "He leads Xpérience and its team of 10 to 15 people, liaises with the BDS and organises events that bring Kedge students together around extreme sports 🧡🖤"
+    },
+    {
+     "prenom": "Manon",
+     "nom_complet": "Manon Pouthier",
+     "role": "Cheffe de pro Voiles de Kedge",
+     "role_en": "Voiles de Kedge project lead",
+     "photo": "img/mb_manon.webp",
+     "description": "Elle pilote les Voiles de Kedge : elle manage l'équipe, coordonne les pôles, gère les partenariats et porte le projet auprès du BDS. Au programme toute l'année : voile, entraînements, événements, RSE… et évidemment la mythique CCE ⛵",
+     "description_en": "She leads Voiles de Kedge: she manages the team, coordinates the sub-teams, handles partnerships and represents the project to the BDS. On the programme all year: sailing, training, events, CSR… and of course the legendary CCE ⛵"
+    },
+    {
+     "prenom": "Gabriel",
+     "nom_complet": "Gabriel Pitavy",
+     "role": "Chef de pro South Wind Days",
+     "role_en": "South Winds Days project lead",
+     "photo": "img/mb_gabriel.webp",
+     "description": "Il pilote South Winds Days, fait le lien entre son équipe et le BDS, et organise des Regalathons mémorables et des journées plage rythmées par la pétanque sous le soleil de Marseille ☀️🌊",
+     "description_en": "He leads South Winds Days, links his team with the BDS, and organises memorable Regalathons and beach days full of pétanque under the Marseille sun ☀️🌊"
+    },
+    {
+     "prenom": "Capucine",
+     "nom_complet": "Capucine Quénet",
+     "role": "Cheffe de pro Team Challenge",
+     "role_en": "Team Challenge project lead",
+     "photo": "img/mb_capucine.webp",
+     "description": "Elle pilote la Team Challenge jusqu'au Challenge Ecricome, fait le lien entre la TC et le BDS, et représente la ferveur bleue 💙",
+     "description_en": "She leads Team Challenge to the Challenge Ecricome, links the TC with the BDS, and embodies the blue fervour 💙"
+    }
+   ]
+  }
+ ]
+}

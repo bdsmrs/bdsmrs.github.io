@@ -1,0 +1,191 @@
+[
+ {
+  "nom": "Paintball XP",
+  "date": "2026-10-31",
+  "date_fin": "",
+  "heure": "10h30",
+  "lieu": "",
+  "projet": "xp",
+  "lien_billetterie": "https://pots.lydia.me/collect/paintball-xp-10861275/fr"
+ },
+ {
+  "nom": "Journée bleue",
+  "date": "2026-11-04",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "tc",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Journée interasso",
+  "date": "2026-11-05",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "bds",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Tournoi de pétanque",
+  "date": "2026-11-08",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "swd",
+  "lien_billetterie": "https://pay.sumup.com/b2c/Q6ZMRFJN"
+ },
+ {
+  "nom": "Ostéo de Provence vs Basketards",
+  "date": "2026-11-09",
+  "date_fin": "",
+  "heure": "20h",
+  "lieu": "Gymnase de la Rosière, Marseille",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Open Tartif",
+  "date": "2026-11-11",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "xp",
+  "lien_billetterie": "https://pots.lydia.me/collect/lopen-tartif-10906943/fr"
+ },
+ {
+  "nom": "Derby du Sud",
+  "date": "2026-11-15",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "all",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "École des Mines vs Basketards",
+  "date": "2026-11-18",
+  "date_fin": "",
+  "heure": "20h30",
+  "lieu": "Gymnase Technosport, Marseille",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Baskolettes vs Centrale Marseille",
+  "date": "2026-11-23",
+  "date_fin": "",
+  "heure": "21h",
+  "lieu": "Halle Luminy, Marseille",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Basketards vs Centrale Marseille",
+  "date": "2026-11-25",
+  "date_fin": "",
+  "heure": "19h",
+  "lieu": "Gymnase de Centrale, Marseille",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Regalathon",
+  "date": "2026-11-28",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "swd",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Baskolettes vs Sciences Po Aix",
+  "date": "2026-11-30",
+  "date_fin": "",
+  "heure": "20h15",
+  "lieu": "Gymnase Cournand, Aix",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Journée bleue",
+  "date": "2026-12-02",
+  "date_fin": "",
+  "heure": "",
+  "lieu": "",
+  "projet": "tc",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Opening de la Folie Douce",
+  "date": "2026-12-05",
+  "date_fin": "2026-12-06",
+  "heure": "",
+  "lieu": "",
+  "projet": "xp",
+  "lien_billetterie": "https://pots.lydia.me/collect/opening-de-la-folie-douce-10929238/fr"
+ },
+ {
+  "nom": "Arts et Métiers vs Baskolettes",
+  "date": "2026-12-07",
+  "date_fin": "",
+  "heure": "19h30",
+  "lieu": "Gymnase Rose Bégude, Marseille",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "XV du Poulpe vs MarMar",
+  "date": "2026-12-07",
+  "date_fin": "",
+  "heure": "19h30",
+  "lieu": "Luminy, Marseille",
+  "projet": "rugby",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "KFC vs Archi Marseille",
+  "date": "2026-12-08",
+  "date_fin": "",
+  "heure": "21h",
+  "lieu": "Luminy, Marseille",
+  "projet": "foot",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "KFC vs Centrale Marseille",
+  "date": "2026-12-15",
+  "date_fin": "",
+  "heure": "21h",
+  "lieu": "Luminy, Marseille",
+  "projet": "foot",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Archi Marseille vs Baskolettes",
+  "date": "2026-12-16",
+  "date_fin": "",
+  "heure": "20h",
+  "lieu": "Gymnase Ruffi",
+  "projet": "basket",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Semi-neige",
+  "date": "2026-12-27",
+  "date_fin": "2027-01-02",
+  "heure": "",
+  "lieu": "",
+  "projet": "xp",
+  "lien_billetterie": ""
+ },
+ {
+  "nom": "Challenge Ecricome",
+  "date": "2027-03-27",
+  "date_fin": "2027-03-29",
+  "heure": "",
+  "lieu": "",
+  "projet": "all",
+  "lien_billetterie": ""
+ }
+]

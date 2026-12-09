@@ -1,0 +1,2003 @@
+[
+ {
+  "id": "xp",
+  "nom": "Xpérience",
+  "sigle": "XP",
+  "sous_titre": "Sport extrême",
+  "sous_titre_en": "Extreme sports",
+  "logo": "img/xp_logo.webp",
+  "logo_rond": true,
+  "instagram": "xperience_kedge",
+  "couleurs": {
+   "fond": "#0b0b0d",
+   "accent": "#ee5a3c"
+  },
+  "presentation": "Xpérience rassemble les skieurs et les amoureux de sports extrêmes. Deux événements phares : l'Opening de la Folie Douce et le Semi-neige. Le projet propose aussi des sorties karting et paintball.",
+  "presentation_en": "",
+  "mot": {
+   "titre": "Un mot du chef de projet",
+   "titre_en": "A word from the project lead",
+   "auteur": "Côme, chef de projet",
+   "auteur_en": "Côme, project lead",
+   "paragraphes": [
+    {
+     "texte": "À l’origine nommé « Le Ski Club », le projet change de nom en 2019 pour devenir Xpérience, un projet à part entière du Bureau des Sports de KEDGE Business School Marseille. Sa nouvelle vision est alors de promouvoir la pratique des sports extrêmes auprès des étudiants.",
+     "texte_en": "Originally called “Le Ski Club”, the project was renamed Xpérience in 2019 and became a project in its own right of the Bureau des Sports of KEDGE Business School Marseille. Its new vision was to promote extreme sports among students."
+    },
+    {
+     "texte": "À travers l’organisation d’événements sportifs variés, Xpérience vise à encourager le dépassement de soi, la cohésion entre les étudiants ainsi que l’engagement associatif.",
+     "texte_en": "Through a wide range of sports events, Xpérience aims to encourage self-improvement, cohesion between students and involvement in associations."
+    },
+    {
+     "texte": "Historiquement, le projet propose plusieurs activités sportives telles que le ski, le paintball, l’escalade ou encore le karting. Son événement phare, le Semi-Neige, constitue un moment incontournable de la vie étudiante, réunissant chaque année une centaine d’étudiants autour d’une expérience sportive immersive.",
+     "texte_en": "Historically, the project has offered several sports activities such as skiing, paintball, climbing and karting. Its flagship event, the Semi-Neige, is a must in student life, bringing together around a hundred students every year for an immersive sporting experience."
+    },
+    {
+     "texte": "Pour finir, Xpérience est un projet unique en son genre, rempli de surprises, de sensations fortes, de belles rencontres et de souvenirs inoubliables.",
+     "texte_en": "Finally, Xpérience is a one-of-a-kind project, full of surprises, thrills, great encounters and unforgettable memories."
+    },
+    {
+     "texte": "La bise Xperimentée 🖤🧡",
+     "texte_en": ""
+    }
+   ]
+  },
+  "horaires_titre": "Entraînements",
+  "entrainements": [],
+  "mandat": {
+   "titre": "Mandat 2026",
+   "affichage": "Cartes par pôle",
+   "cartes_larges": true,
+   "photos_entieres": false,
+   "poles": [
+    {
+     "nom": "Bureau",
+     "nom_en": "",
+     "photo": "img/fe1f2d7e0a.webp",
+     "membres": [
+      {
+       "nom": "Côme",
+       "role": "Chef de pro",
+       "photo": ""
+      },
+      {
+       "nom": "Chiara",
+       "role": "Co-chef de pro",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Évènementiel",
+     "nom_en": "Events team",
+     "photo": "img/2c6e4b0a92.webp",
+     "membres": [
+      {
+       "nom": "Carla",
+       "role": "Responsable",
+       "photo": ""
+      },
+      {
+       "nom": "Charlie",
+       "role": "Chargé",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Communication",
+     "nom_en": "Communications team",
+     "photo": "img/a0b5001ec1.webp",
+     "membres": [
+      {
+       "nom": "Adèle",
+       "role": "Responsable",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Partenariats",
+     "nom_en": "",
+     "photo": "img/fb3016607b.webp",
+     "membres": [
+      {
+       "nom": "Paula",
+       "role": "Responsable",
+       "photo": ""
+      },
+      {
+       "nom": "Coline",
+       "role": "Chargée",
+       "photo": ""
+      },
+      {
+       "nom": "Theophile",
+       "role": "Chargé",
+       "photo": ""
+      },
+      {
+       "nom": "Alexandre",
+       "role": "Chargé",
+       "photo": ""
+      }
+     ]
+    }
+   ]
+  },
+  "evenements": [
+   {
+    "titre": "Opening de la Folie Douce (OFD)",
+    "type": "Événement phare",
+    "type_en": "Flagship event",
+    "description": "Le premier week-end de décembre. L'un des deux temps forts de l'année, pour réunir les skieurs et les amoureux de sports extrêmes.",
+    "description_en": "The first weekend of December. One of the two highlights of the year, bringing together skiers and extreme sports lovers.",
+    "photo": "img/30e1b807b8.webp"
+   },
+   {
+    "titre": "Semi-neige",
+    "type": "Événement phare",
+    "type_en": "Flagship event",
+    "description": "La dernière semaine de décembre, pour passer le Nouvel An à la montagne. L'autre temps fort de l'année, avec toute l'équipe Xpérience.",
+    "description_en": "The last week of December, to spend New Year in the mountains. The other highlight of the year, with the whole Xpérience team.",
+    "photo": "img/3f0e55240e.webp"
+   },
+   {
+    "titre": "Karting",
+    "type": "Sortie",
+    "type_en": "Outing",
+    "description": "Une sortie karting entre étudiants, pour se mesurer en piste.",
+    "description_en": "A karting outing between students, to compete on the track.",
+    "photo": "img/fb59e39591.webp"
+   },
+   {
+    "titre": "Paintball",
+    "type": "Sortie",
+    "type_en": "Outing",
+    "description": "Une sortie paintball entre étudiants, en équipes.",
+    "description_en": "A paintball outing between students, in teams.",
+    "photo": "img/xp_paintball.webp"
+   }
+  ],
+  "palmares": {
+   "titre": "",
+   "titre_en": "",
+   "nombre": 0,
+   "texte": "",
+   "texte_en": "",
+   "etiquette": "",
+   "etiquette_en": "",
+   "annees": [],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/xp_e144d27b.webp",
+    "legende": "Les équipes rouge et bleue réunies avant la partie de paintball",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_ea64e815.webp",
+    "legende": "Pause entre deux parties de paintball, toute la bande réunie",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_3b44afd0.webp",
+    "legende": "En route vers le terrain de paintball",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_f5ccbcc4.webp",
+    "legende": "Masques et lanceurs prêts avant d'entrer sur le terrain",
+    "cadrage": ""
+   },
+   {
+    "image": "img/30e1b807b8.webp",
+    "legende": "Opening de la Folie Douce",
+    "cadrage": ""
+   },
+   {
+    "image": "img/fb59e39591.webp",
+    "legende": "Sortie karting Xpérience",
+    "cadrage": ""
+   },
+   {
+    "image": "img/4c469e6dc5.webp",
+    "legende": "Coucher de soleil sur les pistes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/3f0e55240e.webp",
+    "legende": "Semi-neige, l'équipe Xpérience face aux montagnes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/dd8278c6bf.webp",
+    "legende": "Vue sur les pistes de Risoul, t-shirt « On se quille ? »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/0bd39d83f9.webp",
+    "legende": "Sortie karting, deux membres de Xpérience au départ",
+    "cadrage": ""
+   },
+   {
+    "image": "img/0f0c988958.webp",
+    "legende": "Soirée à la montagne avec torche et ambiance",
+    "cadrage": ""
+   },
+   {
+    "image": "img/11232262d1.webp",
+    "legende": "Les membres de Xpérience face au coucher de soleil",
+    "cadrage": ""
+   },
+   {
+    "image": "img/a5c720f6ff.webp",
+    "legende": "L'équipe Xpérience au balcon face aux sommets",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_4608b6b3.webp",
+    "legende": "Feu d'artifice en soirée, sweat Xpérience",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_c44879cf.webp",
+    "legende": "Deux riders Xpérience face aux sommets enneigés",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_fdeb3d5a.webp",
+    "legende": "Ski et snowboard au soleil, vue sur les montagnes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/xp_915b0f57.webp",
+    "legende": "Sous la neige à Saint-François-Longchamp",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "vdk",
+  "nom": "Les Voiles de Kedge",
+  "sigle": "VDK",
+  "sous_titre": "Course de voile étudiante",
+  "sous_titre_en": "Student sailing race",
+  "logo": "img/b8391087e8.webp",
+  "logo_rond": true,
+  "instagram": "voilesdekedge",
+  "couleurs": {
+   "fond": "#0a1647",
+   "accent": "#e0343c"
+  },
+  "presentation": "VDK représente Kedge à la course organisée en fin d'année par l'EDHEC (la CCE), où les étudiants des écoles de commerce s'affrontent en voile.",
+  "presentation_en": "",
+  "mot": {
+   "titre": "Un mot de la cheffe de projet",
+   "titre_en": "A word from the project lead",
+   "auteur": "Manon, cheffe de projet",
+   "auteur_en": "Manon, project lead",
+   "paragraphes": [
+    {
+     "texte": "Pour moi, Les Voiles de KEDGE, c’est bien plus qu’un projet sportif : c’est avant tout une aventure humaine, collective et engagée. Notre ambition est de rendre la voile accessible à tous les étudiants, qu’ils soient débutants ou passionnés.",
+     "texte_en": "For me, Les Voiles de KEDGE is much more than a sports project: it is above all a human adventure, collective and committed. Our ambition is to make sailing accessible to all students, whether beginners or enthusiasts."
+    },
+    {
+     "texte": "Si la Course Croisière EDHEC (CCE) reste un événement phare de notre projet, notre volonté est aujourd’hui d’aller plus loin en développant de nouvelles activités, des initiations et des événements tout au long de l’année. L’objectif est de permettre à davantage de Kedgeurs de découvrir la voile, mais aussi de s'ouvrir à d'autres compétitions et de multiplier les occasions de naviguer.",
+     "texte_en": "While the Course Croisière EDHEC (CCE) remains a flagship event of our project, we now want to go further by developing new activities, introductory sessions and events throughout the year. The goal is to let more Kedge students discover sailing, but also to open up to other competitions and multiply opportunities to sail."
+    },
+    {
+     "texte": "Nous souhaitons également construire un modèle plus durable, tant sur le plan économique qu’environnemental, en intégrant davantage les enjeux RSE.",
+     "texte_en": "We also want to build a more sustainable model, both economically and environmentally, by integrating CSR issues more fully."
+    },
+    {
+     "texte": "Ma vision, c’est de faire grandir VDK pour en faire un projet toujours plus accessible, fédérateur et pérenne, qui transmet des valeurs de solidarité, de dépassement de soi et de respect de l’environnement. ⛵",
+     "texte_en": "My vision is to grow VDK into an ever more accessible, unifying and lasting project that conveys values of solidarity, self-improvement and respect for the environment. ⛵"
+    }
+   ]
+  },
+  "horaires_titre": "Entraînements",
+  "entrainements": [],
+  "mandat": {
+   "titre": "Mandat 2026-2027",
+   "affichage": "Une carte par personne",
+   "cartes_larges": false,
+   "photos_entieres": false,
+   "poles": [
+    {
+     "nom": "Bureau",
+     "nom_en": "Board",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Juliette",
+       "role": "Cheffe de projet",
+       "photo": "img/vdk26_juliette.webp"
+      },
+      {
+       "nom": "Mayeul",
+       "role": "Secrétaire général · Partenariat",
+       "photo": "img/vdk26_mayeul.webp"
+      },
+      {
+       "nom": "Charles",
+       "role": "Partenariat · RTI",
+       "photo": "img/vdk26_charles.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Communication",
+     "nom_en": "Communications team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Camille",
+       "role": "Responsable",
+       "photo": "img/vdk26_camille.webp"
+      },
+      {
+       "nom": "Edouard",
+       "role": "Chargé",
+       "photo": "img/vdk26_edouard.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Logistique",
+     "nom_en": "Logistics team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Edgar",
+       "role": "Responsable",
+       "photo": "img/vdk26_edgar.webp"
+      },
+      {
+       "nom": "Nour",
+       "role": "Chargée",
+       "photo": "img/vdk26_nour.webp"
+      },
+      {
+       "nom": "Robin",
+       "role": "Chargé",
+       "photo": "img/vdk26_robin.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Événementiel",
+     "nom_en": "Events team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Eva",
+       "role": "Responsable",
+       "photo": "img/vdk26_eva.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Partenariat",
+     "nom_en": "Partnerships team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Margot",
+       "role": "Responsable",
+       "photo": "img/vdk26_margot.webp"
+      },
+      {
+       "nom": "Carl",
+       "role": "Chargé",
+       "photo": "img/vdk26_carl.webp"
+      }
+     ]
+    }
+   ]
+  },
+  "anciens_mandats": [
+   {
+    "titre": "2024-2025",
+    "affichage": "Cartes par pôle",
+    "cartes_larges": false,
+    "photos_entieres": false,
+    "poles": [
+     {
+      "nom": "Bureau",
+      "nom_en": "",
+      "photo": "img/59966ff9ee.webp",
+      "membres": [
+       {
+        "nom": "Alice",
+        "role": "Cheffe de pro",
+        "photo": ""
+       },
+       {
+        "nom": "Manon",
+        "role": "Secrétaire générale",
+        "photo": ""
+       },
+       {
+        "nom": "Alvaro",
+        "role": "Responsable RSE",
+        "photo": ""
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Event",
+      "nom_en": "",
+      "photo": "img/48e30122bd.webp",
+      "membres": [
+       {
+        "nom": "Raphaël",
+        "role": "Responsable",
+        "photo": ""
+       },
+       {
+        "nom": "Alvaro",
+        "role": "Chargé(e)",
+        "photo": ""
+       },
+       {
+        "nom": "Lilia",
+        "role": "Chargé(e)",
+        "photo": ""
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Log",
+      "nom_en": "",
+      "photo": "img/e229dc3dc6.webp",
+      "membres": [
+       {
+        "nom": "Faustine",
+        "role": "Responsable",
+        "photo": ""
+       },
+       {
+        "nom": "Augustin",
+        "role": "Chargé(e)",
+        "photo": ""
+       },
+       {
+        "nom": "Pierre",
+        "role": "Chargé(e)",
+        "photo": ""
+       },
+       {
+        "nom": "Maélé",
+        "role": "Chargé(e)",
+        "photo": ""
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Communication",
+      "nom_en": "Communications team",
+      "photo": "img/fd30ee850d.webp",
+      "membres": [
+       {
+        "nom": "Raphaël",
+        "role": "Responsable",
+        "photo": ""
+       },
+       {
+        "nom": "Clémentine",
+        "role": "Chargée de communication",
+        "photo": ""
+       },
+       {
+        "nom": "Apolline",
+        "role": "Chargée de communication",
+        "photo": ""
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "evenements": [],
+  "palmares": {
+   "titre": "Palmarès",
+   "titre_en": "Honours",
+   "nombre": 2,
+   "texte": "victoires à la Course Croisière EDHEC",
+   "texte_en": "Course Croisière EDHEC wins",
+   "etiquette": "CCE",
+   "etiquette_en": "",
+   "annees": [
+    2024,
+    2025
+   ],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/vdk_a6aa79b0.webp",
+    "legende": "Le voilier de Kedge sous spi pendant la CCE",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_24b1e116.webp",
+    "legende": "L'équipage Voiles de Kedge réuni au port",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_43284fff.webp",
+    "legende": "Sous spi, l'équipage en vestes Voiles de Kedge",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_f3727cc6.webp",
+    "legende": "Le voilier de Kedge sous voiles pendant la CCE",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_9a2ada8e.webp",
+    "legende": "« Départ 3e manche avec Odycé » : l'équipage sur le pont",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_1c7af152.webp",
+    "legende": "La flotte de la Course Croisière EDHEC",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_5d41a0a9.webp",
+    "legende": "À la proue, face aux autres voiliers",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_57fe4e3e.webp",
+    "legende": "À l'avant du bateau, au coucher du soleil",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_0c5335c0.webp",
+    "legende": "Une équipière à la manœuvre",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_71f7eddf.webp",
+    "legende": "Perchée en haut du mât",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_709820ff.webp",
+    "legende": "« Bateau Michel à l'attaque ! » : l'équipage au port",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_79b4a3b6.webp",
+    "legende": "Cap sur Marseille, Notre-Dame-de-la-Garde en vue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_bd1eaff9.webp",
+    "legende": "Entraînement dans la rade de Marseille",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_dceb315f.webp",
+    "legende": "À la barre, face à Marseille",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_f6738ac0.webp",
+    "legende": "Manœuvre à bord pendant un entraînement",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_a062352d.webp",
+    "legende": "Départ de régate de la CCE",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_687ed662.webp",
+    "legende": "Débrief au port au coucher du soleil",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "swd",
+  "nom": "South Winds Days",
+  "sigle": "SWD",
+  "sous_titre": "Événements autour de la plage",
+  "sous_titre_en": "Beach-themed events",
+  "logo": "img/swd_logo.webp",
+  "logo_rond": false,
+  "instagram": "southwinddays_mrs",
+  "couleurs": {
+   "fond": "#2a6f9c",
+   "accent": "#f4d98d"
+  },
+  "presentation": "SWD organise des événements autour de la plage (pétanque, beach-volley) et des regalathons : un marathon dans des appartements, avec des équipes et des jeux. Ces après-midi réunissent les étudiants dans un cadre plus détendu et les initient à de nouveaux sports. Si le projet fonctionne bien, il pourra avoir un voilier pour participer à la CCE comme VDK.",
+  "presentation_en": "",
+  "mot": {
+   "titre": "Un mot du chef de projet",
+   "titre_en": "A word from the project lead",
+   "auteur": "Gabriel, chef de projet",
+   "auteur_en": "Gabriel, project lead",
+   "paragraphes": [
+    {
+     "texte": "South Wind Days, c'est pas simplement des étudiants motivés, c'est une bande de copains qui organise des événements pensés pour rassembler tout le monde : journées à la plage, sorties en plein air, animations sportives, participation à la CCE (Défi Terre)... L'idée est simple : offrir aux étudiants de Kedge (et à leurs invités) des moments de détente et de fête, sous le soleil de Marseille.",
+     "texte_en": "South Wind Days isn't just a group of motivated students, it's a bunch of friends who organise events designed to bring everyone together: beach days, outdoor outings, sports activities, taking part in the CCE (Défi Terre)... The idea is simple: give Kedge students (and their guests) moments of relaxation and fun under the Marseille sun."
+    },
+    {
+     "texte": "Notre événement phare : la journée plage. Dès la première édition, elle a réuni environ 300 personnes autour du sport, de la musique et de la bonne bouffe.",
+     "texte_en": "Our flagship event: the beach day. From the very first edition, it brought together about 300 people around sport, music and good food."
+    },
+    {
+     "texte": "Aujourd'hui, on veut aller plus loin. Notre ambition : faire découvrir les sports de plage et nautiques au plus grand nombre, et faire grandir un événement qui rassemble étudiants et extérieurs à l'école.",
+     "texte_en": "Today, we want to go further. Our ambition: to introduce as many people as possible to beach and water sports, and to grow an event that brings together students and people from outside the school."
+    },
+    {
+     "texte": "Mon retour d'expérience : avoir fait partie de SWD, c'est avoir piloté un vrai projet de A à Z. Une expérience ultra formatrice, portée par une équipe soudée et une énergie incroyable. ☀️🌊",
+     "texte_en": "My take: being part of SWD means having run a real project from A to Z. An extremely formative experience, driven by a tight-knit team and incredible energy. ☀️🌊"
+    }
+   ]
+  },
+  "horaires_titre": "Entraînements",
+  "entrainements": [],
+  "mandat": {
+   "titre": "Mandat 2026-2027",
+   "affichage": "Une carte par personne",
+   "cartes_larges": false,
+   "photos_entieres": false,
+   "poles": [
+    {
+     "nom": "Bureau",
+     "nom_en": "Board",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Maëlle",
+       "role": "Cheffe de projet",
+       "photo": "img/swd_maelle.webp"
+      },
+      {
+       "nom": "Mathias",
+       "role": "Secrétaire général",
+       "photo": "img/swd_mathias.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Communication",
+     "nom_en": "Communications team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Quentin",
+       "role": "Chargé",
+       "photo": "img/swd_quentin.webp"
+      },
+      {
+       "nom": "Margo",
+       "role": "Chargée",
+       "photo": "img/swd_margo.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Événementiel",
+     "nom_en": "Events team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Elsa",
+       "role": "Chargée",
+       "photo": "img/swd_elsa.webp"
+      },
+      {
+       "nom": "Timothé",
+       "role": "Chargé",
+       "photo": "img/swd_timothe.webp"
+      },
+      {
+       "nom": "Mathilde",
+       "role": "Chargée",
+       "photo": "img/swd_mathilde.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Logistique",
+     "nom_en": "Logistics team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Ugo",
+       "role": "Chargé",
+       "photo": "img/swd_ugo.webp"
+      },
+      {
+       "nom": "Ali",
+       "role": "Chargé",
+       "photo": "img/swd_ali.webp"
+      },
+      {
+       "nom": "Victor",
+       "role": "Chargé",
+       "photo": "img/swd_victor.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Partenariat",
+     "nom_en": "Partnerships team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Clémence",
+       "role": "Chargée",
+       "photo": "img/swd_clemence.webp"
+      },
+      {
+       "nom": "Tessa",
+       "role": "Chargée",
+       "photo": "img/swd_tessa.webp"
+      },
+      {
+       "nom": "Esteban",
+       "role": "Chargé",
+       "photo": "img/swd_esteban.webp"
+      }
+     ]
+    }
+   ]
+  },
+  "evenements": [
+   {
+    "titre": "Journée plage",
+    "type": "Journée",
+    "type_en": "Day event",
+    "description": "Une journée entière à la plage : beach-volley, DJ, padel et pédalo.",
+    "description_en": "A full day at the beach: beach volleyball, DJ, padel and pedal boats.",
+    "photo": "img/swd_bd3cec38.webp"
+   },
+   {
+    "titre": "Regalathon",
+    "type": "Compétition",
+    "type_en": "Competition",
+    "description": "Quatre appartements, huit équipes et des confrontations entre elles.",
+    "description_en": "Four flats, eight teams and head-to-head battles between them.",
+    "photo": "img/swd_ev_appart.webp"
+   },
+   {
+    "titre": "Trail dans les calanques",
+    "type": "Sortie",
+    "type_en": "Outing",
+    "description": "Une sortie trail au cœur des calanques de Marseille.",
+    "description_en": "A trail run in the heart of the Marseille calanques.",
+    "photo": "img/swd_ev_trail.webp"
+   },
+   {
+    "titre": "Pétanque",
+    "type": "Tournoi",
+    "type_en": "Tournament",
+    "description": "Un tournoi de pétanque entre étudiants, à la marseillaise.",
+    "description_en": "A student pétanque tournament, Marseille style.",
+    "photo": "img/swd_ev_petanque.webp"
+   }
+  ],
+  "palmares": {
+   "titre": "",
+   "titre_en": "",
+   "nombre": 0,
+   "texte": "",
+   "texte_en": "",
+   "etiquette": "",
+   "etiquette_en": "",
+   "annees": [],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/swd_416a4806.webp",
+    "legende": "L'équipe South Wind Days réunie sur la plage",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_24741bb9.webp",
+    "legende": "DJ set devant la bannière South Wind Days",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_6287af14.webp",
+    "legende": "Partie de volley sur la plage au coucher du soleil",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_447de99c.webp",
+    "legende": "Partie de spikeball devant la montagne",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_d1e00b0b.webp",
+    "legende": "Quatre membres de South Wind Days sur la plage",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_024daf33.webp",
+    "legende": "Pyramide humaine sur la plage",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_1908fe36.webp",
+    "legende": "Baignade au coucher du soleil",
+    "cadrage": "Recadrée"
+   },
+   {
+    "image": "img/swd_c20208bc.webp",
+    "legende": "Coucher de soleil sur la plage, t-shirt BDS Member",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_bd3cec38.webp",
+    "legende": "Beach-volley au coucher du soleil, face aux calanques",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_petanque_1.webp",
+    "legende": "Pointage à la pétanque, la boule encore en l'air",
+    "cadrage": "Photo entière"
+   },
+   {
+    "image": "img/swd_petanque_2.webp",
+    "legende": "Concentration avant de lancer",
+    "cadrage": "Photo entière"
+   },
+   {
+    "image": "img/swd_petanque_3.webp",
+    "legende": "Un tir sous les yeux de toute l'équipe",
+    "cadrage": "Photo entière"
+   },
+   {
+    "image": "img/swd_petanque_4.webp",
+    "legende": "Qui a le point ? Tout le monde autour du cochonnet",
+    "cadrage": "Photo entière"
+   }
+  ]
+ },
+ {
+  "id": "tc",
+  "nom": "Team Challenge",
+  "sigle": "TC",
+  "sous_titre": "Supporting",
+  "sous_titre_en": "",
+  "logo": "img/tc_logo_v2.webp",
+  "logo_rond": true,
+  "instagram": "challengemrs",
+  "couleurs": {
+   "fond": "#0a1f7a",
+   "accent": "#fff"
+  },
+  "presentation": "Team Challenge est le projet de supporting du BDS. Un projet un peu externe au BDS, mais essentiel : il apporte la ferveur dans l'école lors des événements sportifs face aux autres écoles.",
+  "presentation_en": "Team Challenge is the BDS's supporting project. A project slightly outside the BDS, but essential: it brings energy to the school during sports events against other schools.",
+  "mot": {
+   "titre": "Un mot de la cheffe de projet",
+   "titre_en": "A word from the project lead",
+   "auteur": "Capucine Quénet, cheffe de projet",
+   "auteur_en": "",
+   "paragraphes": [
+    {
+     "texte": "La Team Challenge, c'est avant tout une histoire de passion, de dépassement de soi et de fierté. Chaque année, des étudiants se réunissent autour d'un même objectif : défendre les couleurs de Marseille lors du Challenge Ecricome, l'un des plus grands événements sportifs et associatifs étudiants.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Mais derrière les chants, les tifos, les constructions et les épreuves sportives se cachent des mois de préparation, des heures de travail et surtout une équipe soudée, prête à tout donner pour faire rayonner Marseille.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Mais notre rôle ne s'arrête pas au Challenge. Tout au long de l'année, notre objectif est aussi de faire vibrer la vie étudiante, de mettre l'ambiance à chaque événement et de transmettre notre énergie à l'ensemble de l'école. Que ce soit dans les tribunes, lors des soirées ou des événements associatifs, la TC est toujours là pour faire du bruit, rassembler les étudiants et faire vivre l'esprit marseillais.",
+     "texte_en": ""
+    },
+    {
+     "texte": "En 2026, tous ces efforts ont été récompensés par une victoire qui restera gravée dans l'histoire d'Euromed : notre septième titre au Challenge Ecricome. Une victoire qui représente bien plus qu'un trophée. Elle symbolise le travail de plusieurs générations, la transmission d'un héritage et cette détermination qui nous pousse chaque année à aller encore plus loin.",
+     "texte_en": ""
+    },
+    {
+     "texte": "En tant que cheffe de projet, ma vision de la Team Challenge va bien au-delà de la recherche de résultats. Je veux que chaque membre puisse trouver sa place, développer ses compétences, prendre des responsabilités et surtout vivre une expérience qu'il n'oubliera jamais. La TC, c'est un projet dans lequel on apprend à travailler ensemble, à surmonter les difficultés, à se dépasser, mais aussi à créer des amitiés qui dépassent largement les murs de notre école.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Aujourd'hui, notre ambition est de faire perdurer cet héritage, de continuer à innover et de transmettre aux prochaines générations cette passion qui nous anime. Car si les trophées marquent notre histoire, ce sont avant tout les personnes, les souvenirs et les émotions qui font la grandeur de la Team Challenge.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Et après notre victoire en 2026, un nouvel objectif nous attend : aller chercher la huitième étoile à Reims.",
+     "texte_en": ""
+    }
+   ]
+  },
+  "horaires_titre": "Entraînements",
+  "entrainements": [],
+  "mandat": {
+   "titre": "Mandat 2026-2027",
+   "affichage": "Cartes par pôle",
+   "cartes_larges": false,
+   "photos_entieres": true,
+   "poles": [
+    {
+     "nom": "Cheffe de projet",
+     "nom_en": "",
+     "photo": "img/tc_chef.webp",
+     "membres": [
+      {
+       "nom": "Capucine",
+       "role": "Cheffe de projet",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Logistique",
+     "nom_en": "",
+     "photo": "img/tc_log.webp",
+     "membres": [
+      {
+       "nom": "Maxime",
+       "role": "Responsable",
+       "photo": ""
+      },
+      {
+       "nom": "Andrea",
+       "role": "Chargé(e)",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Architecture",
+     "nom_en": "",
+     "photo": "img/tc_arch.webp",
+     "membres": [
+      {
+       "nom": "Noé",
+       "role": "Responsable",
+       "photo": ""
+      },
+      {
+       "nom": "Emma",
+       "role": "Chargé(e)",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Partenariat",
+     "nom_en": "Partnerships team",
+     "photo": "img/tc_part.webp",
+     "membres": [
+      {
+       "nom": "Mehmet",
+       "role": "Responsable",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Créa/Event",
+     "nom_en": "",
+     "photo": "img/cec814113a.webp",
+     "membres": [
+      {
+       "nom": "Ilona",
+       "role": "Responsable",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Fanfare",
+     "nom_en": "",
+     "photo": "img/ae22c0b968.webp",
+     "membres": [
+      {
+       "nom": "Saad",
+       "role": "Responsable",
+       "photo": ""
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Supporter",
+     "nom_en": "",
+     "photo": "img/7810b62b0b.webp",
+     "membres": [
+      {
+       "nom": "Arnaud",
+       "role": "Responsable",
+       "photo": ""
+      }
+     ]
+    }
+   ]
+  },
+  "evenements": [],
+  "palmares": {
+   "titre": "Trophées de l'ambiance",
+   "titre_en": "Atmosphere trophies",
+   "nombre": 7,
+   "texte": "victoires pour la Team Challenge",
+   "texte_en": "wins for Team Challenge",
+   "etiquette": "Challenge Écricome",
+   "etiquette_en": "Écricome Challenge",
+   "annees": [
+    2013,
+    2014,
+    2016,
+    2017,
+    2019,
+    2024,
+    2026
+   ],
+   "citation": "Toujours plus",
+   "citation_en": "Always more"
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/tcp_028eb3f1.webp",
+    "legende": "La Team Challenge réunie au bord de la piscine, fumigènes et banderole « C'est nous qu'on va gagner »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_2a751194.webp",
+    "legende": "Tribune bleue en pleine chorégraphie, « Euromed gouverne »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_b8405fa3.webp",
+    "legende": "Cœurs avec les mains entre la Team Challenge et la tribune, aux arènes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_2910c25e.webp",
+    "legende": "La Team Challenge brandit le trophée de l'ambiance",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_7289c5b6.webp",
+    "legende": "Les pom-pom girls de la Team Challenge sur le parquet",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_9732809e.webp",
+    "legende": "Le batteur masqué de la fanfare",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_306a1884.webp",
+    "legende": "La fanfare en marche, tambour étoilé",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_59a88707.webp",
+    "legende": "Un supporter, bras levés, visage peint",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_09cdf3ad.webp",
+    "legende": "Les supporters en tribune avec le trophée",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_d216760c.webp",
+    "legende": "La tribune Euromed, tour de scène bleue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_5176663f.webp",
+    "legende": "Les gradins bleus, pom-poms et fanfare",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_4ff06fc0.webp",
+    "legende": "Un supporter à la trompette",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_da3e333d.webp",
+    "legende": "Banderole « Le spectacle ne fait que commencer »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_db70d525.webp",
+    "legende": "La grande fresque déployée en tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_46c1b1ff.webp",
+    "legende": "Le batteur de la fanfare hurle sa joie",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_d5104c9e.webp",
+    "legende": "Les supporters réunis dans les arènes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_7af99108.webp",
+    "legende": "Une majorette de la fanfare, maquillage bleu et blanc",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_ea23cb74.webp",
+    "legende": "Pyramide de pom-pom girls devant la tribune rose",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_acf8db5b.webp",
+    "legende": "Les gradins bleus au complet",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_e5bd94ef.webp",
+    "legende": "Tribune pleine à Rouen, « La victoire sera bleue »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_91ae086e.webp",
+    "legende": "Drapeau « Euromed, notre école, notre fierté »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/tcp_552f44d1.webp",
+    "legende": "Présentation Euromed Circus dans l'amphithéâtre",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "phoc",
+  "nom": "Les Phocéennes",
+  "sigle": "",
+  "sous_titre": "Cheerleading",
+  "sous_titre_en": "",
+  "logo": "img/phc_logo.webp",
+  "logo_rond": true,
+  "instagram": "phoceennes_kedge_marseille",
+  "couleurs": {
+   "fond": "#0c2d6e",
+   "accent": "#8fb8ff"
+  },
+  "presentation": "Les Phocéennes, c'est l'équipe de cheerleading de Kedge Marseille. Pom-poms en main, elles mettent l'ambiance lors des événements sportifs et ont représenté Marseille au Challenge Ecricome 2026.",
+  "presentation_en": "The Phocéennes are Kedge Marseille's cheerleading team. Pom-poms in hand, they bring the energy to sports events and represented Marseille at the 2026 Challenge Ecricome.",
+  "mot": {
+   "titre": "Un mot des cheffes de projet",
+   "titre_en": "A word from the project leads",
+   "auteur": "Ines et Eva, cheffes de projet",
+   "auteur_en": "",
+   "paragraphes": [
+    {
+     "texte": "Selon nous, les Phocéennes, c’est avant tout un état d’esprit : de la ferveur, de la détermination et une envie commune de faire vibrer les couleurs de KEDGE. C’est être prêtes à donner de la voix dans les tribunes pour soutenir nos équipes sportives, mais aussi à tout donner sur le terrain lors de nos shows de mi-temps.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Mais surtout, notre objectif premier, c’est de kiffer toutes ensemble ! On veut créer un groupe dans lequel chacune trouve sa place, prend confiance en elle et s'épanouit. Parce qu'au-delà des chorégraphies, des chants et des performances, ce sont les liens qu'on crée et les souvenirs qu'on partage qui rendent cette aventure unique.",
+     "texte_en": ""
+    },
+    {
+     "texte": "En tant que membres de l’Armée Bleue, on a aussi un rôle important à jouer lors des grands événements comme le Derby du Sud et le Challenge Ecricome. On est là pour faire vivre cette ferveur, porter fièrement nos couleurs.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Finalement, être Phocéenne, c’est bien plus que danser ou supporter des matchs : c’est représenter son école avec fierté, faire preuve de caractère, être présente pour ses coéquipières et vivre une aventure humaine et sportive à fond. Et bien sûr avec un objectif en tête : aller chercher cette 8ᵉ étoile, toutes ensemble !",
+     "texte_en": ""
+    }
+   ]
+  },
+  "horaires_titre": "Entraînements",
+  "entrainements": [
+   {
+    "jour": "Mardi",
+    "debut": "19h30",
+    "fin": "21h",
+    "lieu": "Campus de Kedge"
+   },
+   {
+    "jour": "Jeudi",
+    "debut": "19h30",
+    "fin": "21h",
+    "lieu": "Campus de Kedge"
+   },
+   {
+    "jour": "Vendredi",
+    "debut": "19h30",
+    "fin": "21h",
+    "lieu": "Campus de Kedge"
+   }
+  ],
+  "mandat": {
+   "titre": "Mandat 2026-2027",
+   "affichage": "Une carte par personne",
+   "cartes_larges": false,
+   "photos_entieres": false,
+   "poles": [
+    {
+     "nom": "Membres",
+     "nom_en": "",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Ines",
+       "role": "Cheffe de projet",
+       "photo": "img/phc_ines_cheffe.webp"
+      },
+      {
+       "nom": "Eva",
+       "role": "Cheffe de projet",
+       "photo": "img/phc_eva_cheffe.webp"
+      },
+      {
+       "nom": "Julia",
+       "role": "Membre",
+       "photo": "img/phc_julia.webp"
+      },
+      {
+       "nom": "Lucile",
+       "role": "Membre",
+       "photo": "img/phc_lucile.webp"
+      },
+      {
+       "nom": "Chloé",
+       "role": "Membre",
+       "photo": "img/phc_chloe.webp"
+      },
+      {
+       "nom": "Ilyana",
+       "role": "Membre",
+       "photo": "img/phc_ilyana.webp"
+      },
+      {
+       "nom": "Lizea",
+       "role": "Membre",
+       "photo": "img/phc_lizea.webp"
+      },
+      {
+       "nom": "Ines",
+       "role": "Membre",
+       "photo": "img/phc_ines.webp"
+      },
+      {
+       "nom": "Marion",
+       "role": "Membre",
+       "photo": "img/phc_marion.webp"
+      },
+      {
+       "nom": "Alisia",
+       "role": "Membre",
+       "photo": "img/phc_alisia.webp"
+      },
+      {
+       "nom": "Maria",
+       "role": "Membre",
+       "photo": "img/phc_maria.webp"
+      },
+      {
+       "nom": "Marie",
+       "role": "Membre",
+       "photo": "img/phc_marie.webp"
+      },
+      {
+       "nom": "Olivia",
+       "role": "Membre",
+       "photo": "img/phc_olivia.webp"
+      },
+      {
+       "nom": "Lina",
+       "role": "Membre",
+       "photo": "img/phc_lina.webp"
+      }
+     ]
+    }
+   ]
+  },
+  "evenements": [],
+  "palmares": {
+   "titre": "",
+   "titre_en": "",
+   "nombre": 0,
+   "texte": "",
+   "texte_en": "",
+   "etiquette": "",
+   "etiquette_en": "",
+   "annees": [],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/phc_g78ff08d0.webp",
+    "legende": "Les Phocéennes pom-poms levés devant la tribune bleue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g1045dfd6.webp",
+    "legende": "Les Phocéennes réunies au parc, pom-poms bleus et blancs",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g0f4bcc4e.webp",
+    "legende": "Photo de famille de l'Armée Bleue devant le chapiteau Euromed Circus",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g0d4e5e5f.webp",
+    "legende": "Pom-poms au ciel dans la tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_gb3174352.webp",
+    "legende": "Une Phocéenne maquillée, pom-poms levés",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g971ff8ee.webp",
+    "legende": "Haie d'honneur entre drapeaux, fanfare et Phocéennes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g1058c922.webp",
+    "legende": "Les Phocéennes devant le chapiteau Euromed Circus",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g5f0eda56.webp",
+    "legende": "Cris de joie et pom-poms dans les coulisses",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g51e83bb9.webp",
+    "legende": "Les Phocéennes posent devant le manège",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g8b5cc7bb.webp",
+    "legende": "La rangée de pom-poms bleus et blancs en tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g8f6a9523.webp",
+    "legende": "Le cri d'équipe avant d'entrer en scène",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_ga1ae09a6.webp",
+    "legende": "Défilé des Phocéennes dans la rue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g8f05e0e9.webp",
+    "legende": "Les Phocéennes mènent la tribune de nuit",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_gbaac7cd0.webp",
+    "legende": "Les Phocéennes au pied de la tribune bleue",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_gc488f4ca.webp",
+    "legende": "Maquillage bleu et blanc, sourire jusqu'aux oreilles",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g402b8df0.webp",
+    "legende": "Pom-poms levés sous le ciel gris",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g8a5bf4ae.webp",
+    "legende": "Show des Phocéennes en tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_gaf696568.webp",
+    "legende": "La tribune bleue du gymnase, pom-poms en l'air",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_gc8a83e38.webp",
+    "legende": "Haie de pom-poms dans le couloir avant l'entrée",
+    "cadrage": ""
+   },
+   {
+    "image": "img/phc_g9eeb1637.webp",
+    "legende": "Le cortège des Phocéennes en route",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "fanfare",
+  "nom": "Fanfarons d'Euromed",
+  "sigle": "",
+  "sous_titre": "Musique",
+  "sous_titre_en": "Music",
+  "logo": "img/fanfare_logo.webp",
+  "logo_rond": true,
+  "instagram": "fanfarons_euromed",
+  "couleurs": {
+   "fond": "#151c44",
+   "accent": "#fff"
+  },
+  "presentation": "",
+  "presentation_en": "",
+  "mot": {
+   "titre": "Un mot du chef de projet",
+   "titre_en": "A word from the project lead",
+   "auteur": "Saad El Hariri, chef de projet",
+   "auteur_en": "",
+   "paragraphes": [
+    {
+     "texte": "La Fanfare d’Euromed, c’est avant tout une histoire de musique, de partage et de bonne humeur. Créée en 2011, elle a pour mission de faire vivre le campus au rythme de la musique et d'apporter une touche d'énergie à tous les événements qui rythment la vie étudiante.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Tout au long de l'année, nous participons à de nombreux rendez-vous incontournables : le Derby du Sud, les événements sportifs, les différentes prestations musicales et bien sûr le Challenge Ecricome, où nous sommes présents pour soutenir, encourager et faire vibrer les étudiants au son de nos instruments.",
+     "texte_en": ""
+    },
+    {
+     "texte": "En 2026, on a décroché notre 7ème victoire à Montpellier. Et on continue le travail, pour s’entraîner, pour s’améliorer et gagner la 8ème étoile à Reims.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Mais la force de la fanfare, c'est avant tout son esprit collectif. Elle rassemble des étudiants venus d'horizons et d'associations différentes, réunis par une même envie : partager de bons moments et faire de la musique ensemble. Que l'on soit musicien confirmé, débutant ou même totalement autodidacte, chacun peut trouver sa place. Ici, pas besoin de savoir jouer en arrivant : nous sommes là pour apprendre, progresser et construire ensemble un véritable esprit de groupe.",
+     "texte_en": ""
+    },
+    {
+     "texte": "En tant que chef de projet, mon objectif est de faire perdurer cet héritage, de développer la fanfare et de permettre à chacun de s'épanouir à travers ce projet. Je souhaite que chaque membre puisse apporter sa personnalité, apprendre à son rythme et surtout prendre plaisir à faire vivre la musique sur notre campus.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Alors, que vous soyez passionné de musique, curieux de découvrir un instrument ou simplement à la recherche d'une aventure collective pleine de bonne humeur, n'hésitez pas à rejoindre la Fanfare d'Euromed ! Nous vous attendons nombreux pour faire toujours plus de bruit et faire vibrer Marseille !",
+     "texte_en": ""
+    }
+   ]
+  },
+  "horaires_titre": "Répétitions",
+  "entrainements": [
+   {
+    "jour": "Mardi",
+    "debut": "19h30",
+    "fin": "20h45",
+    "lieu": "Campus de Kedge"
+   },
+   {
+    "jour": "Vendredi",
+    "debut": "19h30",
+    "fin": "20h45",
+    "lieu": "Campus de Kedge"
+   }
+  ],
+  "mandat": {
+   "titre": "Mandat 2026-2027",
+   "affichage": "Pôles compacts",
+   "cartes_larges": false,
+   "photos_entieres": false,
+   "poles": [
+    {
+     "nom": "Chef de projet",
+     "nom_en": "Project lead",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Saad",
+       "role": "Chef de projet",
+       "photo": "img/fan_saad.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Évènementiel",
+     "nom_en": "Events team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Margot",
+       "role": "Respo Évent",
+       "photo": "img/fan_margot.webp"
+      },
+      {
+       "nom": "Elsa",
+       "role": "Respo Évent",
+       "photo": "img/fan_elsa.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Logistique & Parteuh",
+     "nom_en": "Logistics & Parties",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Andrea",
+       "role": "Respo Log",
+       "photo": "img/fan_andrea.webp"
+      },
+      {
+       "nom": "Nicolas",
+       "role": "Respo Parteuh",
+       "photo": "img/fan_nicolas.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Communication",
+     "nom_en": "Communications team",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Ryan",
+       "role": "Respo Comm",
+       "photo": "img/fan_ryan.webp"
+      },
+      {
+       "nom": "Paula",
+       "role": "Pôle Comm",
+       "photo": "img/fan_paula.webp"
+      },
+      {
+       "nom": "Nathalie",
+       "role": "Pôle Comm",
+       "photo": "img/fan_nathalie.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Vent",
+     "nom_en": "Wind section",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Pablo",
+       "role": "Respo Vent",
+       "photo": "img/fan_pablo.webp"
+      },
+      {
+       "nom": "Marie",
+       "role": "Pôle Vent",
+       "photo": "img/fan_marie.webp"
+      },
+      {
+       "nom": "Claire",
+       "role": "Pôle Vent",
+       "photo": "img/fan_claire.webp"
+      },
+      {
+       "nom": "Sacha",
+       "role": "Pôle Vent",
+       "photo": "img/fan_sacha.webp"
+      },
+      {
+       "nom": "Tristan",
+       "role": "Pôle Vent",
+       "photo": "img/fan_tristan.webp"
+      }
+     ]
+    },
+    {
+     "nom": "Pôle Rythme",
+     "nom_en": "Rhythm section",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Clara",
+       "role": "Respo Rythme",
+       "photo": "img/fan_clara.webp"
+      },
+      {
+       "nom": "Chiara",
+       "role": "Respo Rythme",
+       "photo": "img/fan_chiara.webp"
+      },
+      {
+       "nom": "Noé",
+       "role": "Pôle Rythme",
+       "photo": "img/fan_noe.webp"
+      },
+      {
+       "nom": "Paul",
+       "role": "Pôle Rythme",
+       "photo": "img/fan_paul.webp"
+      },
+      {
+       "nom": "Tony",
+       "role": "Pôle Rythme",
+       "photo": "img/fan_tony.webp"
+      },
+      {
+       "nom": "Yegor",
+       "role": "Pôle Rythme",
+       "photo": "img/fan_yegor.webp"
+      },
+      {
+       "nom": "Jaëlys",
+       "role": "Pôle Rythme",
+       "photo": "img/fan_jaelys.webp"
+      },
+      {
+       "nom": "Sandy",
+       "role": "Pôle Rythme",
+       "photo": "img/fan_sandy.webp"
+      }
+     ]
+    }
+   ]
+  },
+  "evenements": [],
+  "palmares": {
+   "titre": "",
+   "titre_en": "",
+   "nombre": 0,
+   "texte": "",
+   "texte_en": "",
+   "etiquette": "",
+   "etiquette_en": "",
+   "annees": [],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "img/ff_hero.webp",
+  "photo_une_legende": "Les Fanfarons d'Euromed réunis autour du trophée, visages peints en bleu et blanc",
+  "photos": [
+   {
+    "image": "img/ff_0fa9dd99.webp",
+    "legende": "La fanfare et les Phocéennes en bas de la tribune bleue, « Euromed gouverne »",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_d4367e3d.webp",
+    "legende": "Trompettiste en grand uniforme bleu et or, maquillé en tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_45942f12.webp",
+    "legende": "Trompette et trombone en uniforme, dans le cortège",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_1cd93997.webp",
+    "legende": "Les tambours de la fanfare en plein défilé",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_f39f987f.webp",
+    "legende": "Trompettiste au chapeau à plume, visage maquillé en bleu et blanc",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_49b8e93d.webp",
+    "legende": "Grosse caisse et masque de clown devant les drapeaux peints",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_425429bf.webp",
+    "legende": "Trombone en tête du cortège, au milieu des drapeaux",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_0875b509.webp",
+    "legende": "Cercle de percussions en pleine ambiance avant le derby",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_21e12ce1.webp",
+    "legende": "Batteur aux quads, chapeau et lunettes de soleil",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_72150015.webp",
+    "legende": "Trombone et écharpe, face aux supporters qui applaudissent",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_df84a57d.webp",
+    "legende": "Percussionniste mailloches en l'air, dans la tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_608031df.webp",
+    "legende": "Tromboniste en haut-de-forme et veste brodée",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_1b3926e9.webp",
+    "legende": "Saxophoniste en cape, partition accrochée à l'instrument",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_ec2e5d75.webp",
+    "legende": "Saxophone, trombone et trompette derrière la banderole",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_c7665bab.webp",
+    "legende": "La fanfare défile avec ses tambours, drapeaux au vent",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_a16f32c4.webp",
+    "legende": "Trompettiste au milieu du public, écharpe autour du cou",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_4377272d.webp",
+    "legende": "Saxophoniste en maillot, au cœur de la foule",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_ec6b903b.webp",
+    "legende": "Les tambours sous le ciel bleu, devant un grand drapeau",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_6469cbca.webp",
+    "legende": "Percussionniste concentré, maquillé en bleu et blanc",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_d4b7a159.webp",
+    "legende": "Trompettiste dans les gradins, entouré des pom-poms",
+    "cadrage": ""
+   },
+   {
+    "image": "img/ff_c4891feb.webp",
+    "legende": "Caisse claire et visage peint aux couleurs de l'école",
+    "cadrage": ""
+   }
+  ]
+ },
+ {
+  "id": "cagos",
+  "nom": "Les Cagos",
+  "sigle": "",
+  "sous_titre": "Cheerleading",
+  "sous_titre_en": "",
+  "logo": "img/cagos_logo.webp",
+  "logo_rond": true,
+  "instagram": "cagos_kedge_marseille",
+  "couleurs": {
+   "fond": "#111318",
+   "accent": "#3d63d8"
+  },
+  "presentation": "",
+  "presentation_en": "",
+  "mot": {
+   "titre": "Un mot des cheffes de projet",
+   "titre_en": "A word from the project leads",
+   "auteur": "Lola et Marie, cheffes de projet",
+   "auteur_en": "",
+   "paragraphes": [
+    {
+     "texte": "Les Cagolettes et les Cagolos, c’est bien plus qu’un simple projet sportif : c’est une véritable aventure humaine, sportive et collective portée par le BDS de KEDGE Business School.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Composée de 35 membres, notre équipe rassemble des danseuses, des flys, des gymnastes et des porteurs, qui mettent chaque jour leur énergie, leur passion et leur détermination au service d’un même objectif.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Tout au long de l’année, nous nous entraînons intensément afin de préparer différentes représentations lors des événements de KEDGE et des compétitions, notamment le Derby du Sud et le Challenge Ecricome. Chaque prestation est l’occasion de représenter fièrement notre école.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Les Cagolettes et les Cagolos, c’est une équipe qui apprend à se faire confiance et à se dépasser. C’est un engagement collectif qui demande de la rigueur, de la persévérance, de l'entraide et beaucoup de travail. Nous nous entraînons dur, nous repoussons nos limites et nous avançons ensemble pour donner le meilleur de nous-mêmes.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Notre plus grande fierté est d'avoir réussi à créer bien plus qu'une équipe : une famille. Au fil des entraînements, des compétitions, des victoires et des difficultés, des liens forts se sont créés entre nous. Chacun a sa place, son rôle et son importance dans cette aventure.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Notre projet repose sur des valeurs essentielles : la cohésion, le dépassement de soi, la solidarité, la confiance et surtout le plaisir de partager une passion commune.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Les Cagolettes et les Cagolos, c'est 35 personnalités, une seule équipe, une même passion et une famille qui avance ensemble 💙",
+     "texte_en": ""
+    }
+   ]
+  },
+  "horaires_titre": "Entraînements",
+  "entrainements": [
+   {
+    "jour": "Lundi",
+    "debut": "",
+    "fin": "",
+    "lieu": "Fly · Campus de Kedge"
+   },
+   {
+    "jour": "Mardi",
+    "debut": "",
+    "fin": "",
+    "lieu": "Danse · Campus de Kedge"
+   },
+   {
+    "jour": "Mercredi",
+    "debut": "",
+    "fin": "",
+    "lieu": "Fly · Campus de Kedge"
+   },
+   {
+    "jour": "Jeudi",
+    "debut": "",
+    "fin": "",
+    "lieu": "Danse · Campus de Kedge"
+   },
+   {
+    "jour": "Week-end",
+    "debut": "",
+    "fin": "",
+    "lieu": "Fly et danse · Campus de Kedge"
+   }
+  ],
+  "mandat": {
+   "titre": "Bureau 2026",
+   "affichage": "Une carte par personne",
+   "cartes_larges": false,
+   "photos_entieres": false,
+   "poles": [
+    {
+     "nom": "Membres",
+     "nom_en": "",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Lola",
+       "role": "Cheffe de projet · Coach danse",
+       "photo": "img/cgm_lola.webp"
+      },
+      {
+       "nom": "Marie",
+       "role": "Cheffe de projet · Coach danse",
+       "photo": "img/cgm_marie.webp"
+      },
+      {
+       "nom": "Tristan",
+       "role": "Secrétaire général",
+       "photo": "img/cgm_tristan.webp"
+      },
+      {
+       "nom": "Juliette",
+       "role": "Coach fly · Comm",
+       "photo": "img/cgm_juliette.webp"
+      },
+      {
+       "nom": "Valentine",
+       "role": "Respo comm",
+       "photo": "img/cgm_valentine.webp"
+      },
+      {
+       "nom": "Bérénice",
+       "role": "Coach gym",
+       "photo": "img/cgm_berenice.webp"
+      },
+      {
+       "nom": "Sacha",
+       "role": "Respo Cagolos",
+       "photo": "img/cgm_sacha.webp"
+      },
+      {
+       "nom": "Léandre",
+       "role": "Respo Cagolos",
+       "photo": "img/cgm_leandre.webp"
+      },
+      {
+       "nom": "Kean",
+       "role": "Respo Cagolos",
+       "photo": "img/cgm_kean.webp"
+      }
+     ]
+    }
+   ]
+  },
+  "evenements": [],
+  "palmares": {
+   "titre": "",
+   "titre_en": "",
+   "nombre": 0,
+   "texte": "",
+   "texte_en": "",
+   "etiquette": "",
+   "etiquette_en": "",
+   "annees": [],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": [
+   {
+    "image": "img/cg_bce73d57.webp",
+    "legende": "Les Cagos, l'Armée Bleue et le trophée, explosion de joie dans l'arène",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_6fbee613.webp",
+    "legende": "Les Cagos et les filles en Massilia réunis en coulisses, cris de joie",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_open13.webp",
+    "legende": "Show des Cagos au Palais des Sports pour l'Open 13 Provence",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_528bf63f.webp",
+    "legende": "Pom-poms au ciel sous les projecteurs de l'arène",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_7942050f.webp",
+    "legende": "La ligne de pom-poms en marche, nœuds bleus dans les cheveux",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_f080de1e.webp",
+    "legende": "Chorégraphie de nuit, pom-poms bleus et blancs",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_3e8d2246.webp",
+    "legende": "Une flyer portée à bout de bras par les Cagos, sous la tribune",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_c6be5f70.webp",
+    "legende": "Les Cagos main dans la main en plein show",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_bad8b553.webp",
+    "legende": "Ligne de pom-poms bleus et blancs face au public",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_2d295de5.webp",
+    "legende": "Voltige au-dessus de l'équipe, devant les tribunes",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_ed951e2e.webp",
+    "legende": "Chorégraphie pom-poms levés, tribunes en rose",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_e6f219ba.webp",
+    "legende": "Pom-poms bleu et blanc au ciel, grand sourire",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_270195e3.webp",
+    "legende": "Entrée en scène pom-poms en avant",
+    "cadrage": ""
+   },
+   {
+    "image": "img/cg_3080b4eb.webp",
+    "legende": "Les filles en ligne, jambe levée",
+    "cadrage": ""
+   }
+  ]
+ }
+]
