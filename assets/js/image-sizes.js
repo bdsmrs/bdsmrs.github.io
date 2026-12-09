@@ -322,7 +322,7 @@ export const IMAGE_SIZES = {
   "img/vdk26_camille.webp": [720, 1019],
   "img/vdk26_carl.webp": [720, 1019],
   "img/vdk26_charles.webp": [720, 1019],
-  "img/vdk26_clara.webp": [1170, 1577],
+  "img/vdk26_clara.webp": [1106, 1567],
   "img/vdk26_edgar.webp": [720, 1019],
   "img/vdk26_edouard.webp": [720, 1019],
   "img/vdk26_eva.webp": [720, 1019],
