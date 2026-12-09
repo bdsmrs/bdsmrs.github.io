@@ -1,10 +1,10 @@
 /* Accueil : prochain événement (avec compte à rebours), chiffres clés, présentation repliable,
    photos, cartes « Trois univers », contact. Aussi le texte de l'appli KRT (onglet L'asso). */
-import { t, lang, addTranslation, addTranslationHtml, isEnglish, longDateRange } from './i18n.js?v=06f72eca14';
-import { $, escapeHtml, unescapeHtml, safeUrl, daysUntil, toIdentifier } from './util.js?v=06f72eca14';
-import { site, findItem } from './state.js?v=06f72eca14';
-import { upcomingEvents } from './agenda.js?v=06f72eca14';
-import { IMAGE_SIZES } from './image-sizes.js?v=06f72eca14';
+import { t, lang, addTranslation, addTranslationHtml, isEnglish, longDateRange } from './i18n.js?v=194e7bba8c';
+import { $, escapeHtml, unescapeHtml, safeUrl, daysUntil, toIdentifier } from './util.js?v=194e7bba8c';
+import { site, findItem } from './state.js?v=194e7bba8c';
+import { upcomingEvents } from './agenda.js?v=194e7bba8c';
+import { IMAGE_SIZES } from './image-sizes.js?v=194e7bba8c';
 
 const REFRESH_EVERY = 10 * 60 * 1000; // le compte à rebours se met à jour toutes les 10 minutes
 
