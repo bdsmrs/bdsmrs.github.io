@@ -378,6 +378,11 @@
        "nom": "Eva",
        "role": "Responsable",
        "photo": "img/vdk26_eva.webp"
+      },
+      {
+       "nom": "Clara",
+       "role": "Chargée",
+       "photo": "img/vdk26_clara.png"
       }
      ]
     },
@@ -664,12 +669,12 @@
       {
        "nom": "Maëlle",
        "role": "Cheffe de projet",
-       "photo": "img/swd_maelle.webp"
+       "photo": "img/swd26_maelle.jpg"
       },
       {
        "nom": "Mathias",
        "role": "Secrétaire général",
-       "photo": "img/swd_mathias.webp"
+       "photo": "img/swd26_mathias.jpg"
       }
      ]
     },
@@ -679,14 +684,14 @@
      "photo": "",
      "membres": [
       {
-       "nom": "Quentin",
-       "role": "Chargé",
-       "photo": "img/swd_quentin.webp"
+       "nom": "Margo",
+       "role": "Responsable",
+       "photo": "img/swd26_margo.jpg"
       },
       {
-       "nom": "Margo",
-       "role": "Chargée",
-       "photo": "img/swd_margo.webp"
+       "nom": "Quentin",
+       "role": "Chargé",
+       "photo": "img/swd26_quentin.jpg"
       }
      ]
     },
@@ -696,19 +701,19 @@
      "photo": "",
      "membres": [
       {
+       "nom": "Mathilde",
+       "role": "Responsable",
+       "photo": "img/swd26_mathilde.jpg"
+      },
+      {
        "nom": "Elsa",
        "role": "Chargée",
-       "photo": "img/swd_elsa.webp"
+       "photo": "img/swd26_elsa.jpg"
       },
       {
-       "nom": "Timothé",
+       "nom": "Timothée",
        "role": "Chargé",
-       "photo": "img/swd_timothe.webp"
-      },
-      {
-       "nom": "Mathilde",
-       "role": "Chargée",
-       "photo": "img/swd_mathilde.webp"
+       "photo": "img/swd26_timothee.jpg"
       }
      ]
     },
@@ -719,40 +724,40 @@
      "membres": [
       {
        "nom": "Ugo",
-       "role": "Chargé",
-       "photo": "img/swd_ugo.webp"
+       "role": "Responsable",
+       "photo": "img/swd26_ugo.jpg"
       },
       {
        "nom": "Ali",
        "role": "Chargé",
-       "photo": "img/swd_ali.webp"
+       "photo": "img/swd26_ali.jpg"
       },
       {
        "nom": "Victor",
        "role": "Chargé",
-       "photo": "img/swd_victor.webp"
+       "photo": "img/swd26_victor.jpg"
       }
      ]
     },
     {
-     "nom": "Pôle Partenariat",
-     "nom_en": "Partnerships team",
+     "nom": "Pôle Parteuh",
+     "nom_en": "Party team",
      "photo": "",
      "membres": [
       {
+       "nom": "Esteban",
+       "role": "Responsable",
+       "photo": "img/swd26_esteban.jpg"
+      },
+      {
        "nom": "Clémence",
        "role": "Chargée",
-       "photo": "img/swd_clemence.webp"
+       "photo": "img/swd26_clemence.jpg"
       },
       {
        "nom": "Tessa",
        "role": "Chargée",
-       "photo": "img/swd_tessa.webp"
-      },
-      {
-       "nom": "Esteban",
-       "role": "Chargé",
-       "photo": "img/swd_esteban.webp"
+       "photo": "img/swd26_tessa.jpg"
       }
      ]
     }
