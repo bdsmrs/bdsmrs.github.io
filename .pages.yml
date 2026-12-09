@@ -1,0 +1,877 @@
+# Configuration de l'espace d'administration (Pages CMS) du site du BDS Kedge Marseille.
+# Ce fichier décrit les formulaires que le pôle communication voit sur app.pagescms.org.
+# Ne le modifiez que si vous savez ce que vous faites : une erreur ici casse les formulaires (pas le site).
+
+media:
+  input: img
+  output: img
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+  - heic
+  - heif
+content:
+
+- name: accueil
+  label: Accueil
+  type: file
+  path: content/accueil.json
+  format: json
+  fields:
+  - name: prochain_evenement
+    label: Prochain événement (grand encadré en haut de l'accueil)
+    type: object
+    description: Remplis-le pour mettre en avant un événement précis. Une fois sa date passée, l'encadré affiche tout seul le prochain événement de l'agenda (sans les matchs), avec la photo de cet événement
+      sur la page du projet.
+    fields:
+    - name: nom
+      label: Nom de l'événement
+      type: string
+      required: true
+    - name: date
+      label: Date
+      type: date
+      description: Le compte à rebours (J-10…) se calcule tout seul.
+      options:
+        format: yyyy-MM-dd
+    - name: heure
+      label: Heure (facultatif)
+      type: string
+      description: 'Exemple : 10h30'
+    - name: photo
+      label: Affiche ou photo
+      type: image
+      description: Portrait ou paysage, le site s'adapte.
+    - name: lien_billetterie
+      label: Lien de la billetterie
+      type: string
+      description: Adresse complète (https://…). Vide = bouton « Billetterie bientôt » en gris.
+  - name: chiffres
+    label: Chiffres clés (« Le BDS c'est quoi ? »)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.valeur} {fields.texte}'
+    fields:
+    - name: valeur
+      label: Chiffre
+      type: string
+    - name: valeur_en
+      label: Chiffre en anglais (seulement s'il s'écrit autrement)
+      type: string
+    - name: texte
+      label: Texte sous le chiffre
+      type: string
+    - name: texte_en
+      label: Texte en anglais
+      type: string
+  - name: presentation
+    label: Présentation du BDS (texte dépliable)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: Paragraphe {index}
+    fields:
+    - name: texte
+      label: Paragraphe en français
+      type: text
+    - name: texte_en
+      label: Paragraphe en anglais
+      type: text
+  - name: partenaires
+    label: Partenaires (barre de logos qui défile)
+    type: object
+    description: Logo en PNG ou WebP à fond transparent (détourez-le avec remove.bg si besoin). L'ordre ici = l'ordre dans la barre.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+    fields:
+    - name: nom
+      label: Nom du partenaire
+      type: string
+    - name: logo
+      label: Logo (fond transparent)
+      type: image
+    - name: lien
+      label: Site du partenaire (facultatif)
+      type: string
+    - name: format
+      label: Forme du logo
+      type: select
+      options:
+        values:
+        - Large
+        - Carré
+  - name: photos
+    label: Photos « Un peu de nous en images »
+    type: object
+    description: Les photos s'affichent deux par deux. Mettez un nombre pair.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.legende}'
+    fields:
+    - name: image
+      label: Photo
+      type: image
+    - name: legende
+      label: Description courte de la photo
+      type: string
+  - name: krt
+    label: Avantages partenaires (application KRT, onglet L'asso)
+    type: object
+    fields:
+    - name: texte
+      label: Texte
+      type: text
+    - name: texte_en
+      label: Texte en anglais
+      type: text
+    - name: lien_app_store
+      label: Lien App Store (iPhone)
+      type: string
+    - name: lien_google_play
+      label: Lien Google Play (Android)
+      type: string
+  - name: licence
+    label: Licence
+    type: object
+    fields:
+    - name: saison
+      label: Saison (ex. 2026-2027)
+      type: string
+      description: Apparaît dans l'e-mail de demande de licence. À changer chaque été.
+    - name: prix_semestre
+      label: Prix au semestre (chiffre seul)
+      type: string
+    - name: prix_annee
+      label: Prix à l'année (chiffre seul)
+      type: string
+    - name: lien_lydia
+      label: Lien de la cagnotte Lydia
+      type: string
+  - name: contact
+    label: Contact et réseaux (bas de l'accueil)
+    type: object
+    description: Laissez un champ vide pour faire disparaître la carte correspondante.
+    fields:
+    - name: email
+      label: Adresse e-mail du BDS
+      type: string
+    - name: instagram
+      label: Lien Instagram
+      type: string
+    - name: facebook
+      label: Lien Facebook
+      type: string
+    - name: linkedin
+      label: Lien LinkedIn
+      type: string
+  - name: mentions_legales
+    label: Mentions légales (bas de page)
+    type: object
+    description: Obligatoires (loi LCEN et RGPD). Une ligne vide n'apparaît pas sur le site ; le robot signale ce qui reste à compléter. À mettre à jour quand la présidence change.
+    fields:
+    - name: denomination
+      label: Dénomination exacte de l'association
+      type: string
+      description: 'Telle qu''elle figure dans les statuts. Vide : « BDS Kedge Marseille ».'
+    - name: rna
+      label: Numéro RNA
+      type: string
+      description: W suivi de 9 chiffres, sur le récépissé de la préfecture.
+    - name: siret
+      label: Numéro SIRET
+      type: string
+      description: Seulement si l'association en a un.
+    - name: adresse
+      label: Adresse du siège social
+      type: string
+      description: 'Celle des statuts (aujourd''hui : le campus KEDGE de Luminy).'
+    - name: telephone
+      label: Téléphone de l'association
+      type: string
+      description: Obligatoire pour l'éditeur du site (LCEN).
+    - name: responsables
+      label: Directeurs de la publication
+      type: string
+      description: 'Exemple : Noé Damery et Mathias Sahuc-Laurent'
+    - name: qualite
+      label: Leur qualité
+      type: string
+      description: 'Exemple : coprésidents, ou président et vice-président'
+    - name: conservation
+      label: Durée de conservation des données de licence
+      type: string
+      description: 'Exemple : pendant une année scolaire, ou jusqu''au 31 août suivant la fin de la saison. Vide : jusqu''à la fin de la saison sportive.'
+    - name: conservation_en
+      label: Durée de conservation en anglais
+      type: string
+      description: 'Exemple : for one school year'
+
+- name: agenda
+  label: Agenda (événements et matchs)
+  type: file
+  path: content/agenda.json
+  format: json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.date} · {fields.nom}'
+  description: 'Les événements passés disparaissent tout seuls. Choisis le sport ou le projet concerné dans la liste : un match apparaît aussi sur la page de son sport.'
+  fields:
+  - name: nom
+    label: Nom
+    type: string
+    required: true
+    description: 'Exemple : Open Tartif, ou Match KFC vs Skema'
+  - name: date
+    label: Date
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: date_fin
+    label: Date de fin (si plusieurs jours)
+    type: date
+    options:
+      format: yyyy-MM-dd
+  - name: heure
+    label: Heure (facultatif)
+    type: string
+    description: 'Exemple : 20h'
+  - name: lieu
+    label: Lieu (facultatif)
+    type: string
+  - name: projet
+    label: Sport ou projet concerné
+    type: select
+    description: Un match choisi avec un sport apparaît aussi sur la page de ce sport (« Prochains matchs »). Un événement d'un projet apparaît sur la page du projet (« Billetterie ouverte » s'il a un lien).
+    options:
+      values:
+      - name: bds
+        label: BDS (événement du bureau)
+      - name: all
+        label: Tout le BDS (affiché avec tous les filtres)
+      - name: xp
+        label: Projet · Xpérience
+      - name: vdk
+        label: Projet · Les Voiles de Kedge
+      - name: swd
+        label: Projet · South Winds Days
+      - name: tc
+        label: Projet · Team Challenge
+      - name: phoc
+        label: Projet · Les Phocéennes
+      - name: fanfare
+        label: Projet · Fanfarons d'Euromed
+      - name: cagos
+        label: Projet · Les Cagos
+      - name: fighters
+        label: Sport · Boxe
+      - name: pistards
+        label: Sport · Athlétisme / Trail
+      - name: coupe
+        label: Sport · Tennis
+      - name: rugby
+        label: Sport · Rugby
+      - name: basket
+        label: Sport · Basketball
+      - name: foot
+        label: Sport · Football
+      - name: hand
+        label: Sport · Handball
+      - name: volley
+        label: Sport · Volleyball
+      placeholder: Choisir dans la liste
+  - name: projet_autre
+    label: Autre (seulement s'il n'est pas dans la liste)
+    type: string
+    description: 'Pour un sport ou un projet ajouté récemment et pas encore dans la liste : écris son nom. Laisse vide sinon.'
+  - name: lien_billetterie
+    label: Lien de la billetterie (facultatif)
+    type: string
+    description: S'il est rempli, un bouton « Billetterie » apparaît dans l'agenda et le bloc « Billetterie ouverte » sur la page du projet.
+
+- name: sports
+  label: Sports
+  type: file
+  path: content/sports.json
+  format: json
+  description: 'Ajouter un sport ici le crée partout : onglet Sports, accueil (compteurs) et listes du formulaire de licence. Le supprimer l''enlève partout.'
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.nom} ({fields.categorie})'
+  fields:
+  - name: id
+    label: Identifiant technique (facultatif)
+    type: string
+    required: false
+    description: 'Laisse vide pour un nouveau sport : il est créé à partir du nom. Ne le change jamais pour un sport existant (c''est l''adresse de sa page).'
+    pattern:
+      regex: ^[a-z0-9-]*$
+      message: Uniquement des lettres minuscules sans accent, des chiffres ou des tirets.
+  - name: nom
+    label: Nom du sport
+    type: string
+    required: true
+  - name: nom_en
+    label: Nom en anglais (seulement s'il change)
+    type: string
+    description: 'Exemple : Boxing pour Boxe.'
+  - name: nom_equipe
+    label: Nom de l'équipe (sports individuels)
+    type: string
+    description: 'Exemple : Kedge Fighters. Pour les sports collectifs, laissez vide : les noms des équipes ci-dessous sont utilisés.'
+  - name: categorie
+    label: Catégorie
+    type: select
+    options:
+      values:
+      - Sport collectif
+      - Sport individuel
+  - name: logo
+    label: Logo du sport (sports individuels)
+    type: image
+  - name: logo_rond
+    label: Le logo est rond
+    type: boolean
+  - name: instagram
+    label: Compte Instagram du sport (sans @)
+    type: string
+  - name: couleurs
+    label: Couleurs de la page
+    type: object
+    description: 'Codes couleur au format #RRGGBB (ex. #0a1f7a). Laissez vide pour les couleurs par défaut.'
+    fields:
+    - name: fond
+      label: Couleur de fond
+      type: string
+    - name: accent
+      label: Couleur des boutons et titres
+      type: string
+  - name: equipes
+    label: Équipes (sports collectifs)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+    fields:
+    - name: nom
+      label: Nom de l'équipe
+      type: string
+    - name: genre
+      label: Masculine, féminine ou mixte
+      type: select
+      options:
+        values:
+        - Masculine
+        - Féminine
+        - Mixte
+    - name: logo
+      label: Logo de l'équipe (fond transparent)
+      type: image
+    - name: instagram
+      label: Compte Instagram de l'équipe (sans @)
+      type: string
+  - name: entrainements
+    label: Entraînements
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.jour} {fields.debut}'
+    fields:
+    - name: jour
+      label: Jour
+      type: select
+      options:
+        values:
+        - Lundi
+        - Mardi
+        - Mercredi
+        - Jeudi
+        - Vendredi
+        - Samedi
+        - Dimanche
+        - Week-end
+    - name: debut
+      label: Heure de début
+      type: string
+      description: 'Exemple : 19h30'
+    - name: fin
+      label: Heure de fin
+      type: string
+    - name: lieu
+      label: Lieu
+      type: string
+      description: Un lien « itinéraire » Google Maps est créé automatiquement à partir de ce texte. Mettez un nom précis (ex. Stade Jean Bouin, Marseille).
+  - name: photo_une
+    label: Grande photo « à la une » (facultatif)
+    type: image
+    description: Affichée en grand au-dessus de la galerie.
+  - name: photo_une_legende
+    label: Description courte de la grande photo
+    type: string
+  - name: photos
+    label: Galerie photos
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.legende}'
+    fields:
+    - name: image
+      label: Photo
+      type: image
+    - name: legende
+      label: Description courte de la photo
+      type: string
+    - name: cadrage
+      label: Cadrage dans la galerie
+      type: select
+      description: 'Photo entière (conseillé) : la photo garde ses proportions.'
+      options:
+        values:
+        - Photo entière
+        - Recadrée
+        - Recadrée (portrait)
+
+- name: projets
+  label: Projets
+  type: file
+  path: content/projets.json
+  format: json
+  list:
+    collapsible:
+      collapsed: true
+      summary: '{fields.nom}'
+  fields:
+  - name: id
+    label: Identifiant technique (facultatif)
+    type: string
+    required: false
+    description: 'Laisse vide pour un nouveau projet : il est créé à partir du nom. Ne le change jamais pour un projet existant (c''est l''adresse de sa page).'
+    pattern:
+      regex: ^[a-z0-9-]*$
+      message: Uniquement des lettres minuscules sans accent, des chiffres ou des tirets.
+  - name: nom
+    label: Nom du projet
+    type: string
+    required: true
+  - name: sigle
+    label: Sigle (ex. VDK)
+    type: string
+  - name: sous_titre
+    label: Sous-titre
+    type: string
+  - name: sous_titre_en
+    label: Sous-titre en anglais
+    type: string
+  - name: logo
+    label: Logo
+    type: image
+  - name: logo_rond
+    label: Le logo est rond
+    type: boolean
+  - name: instagram
+    label: Compte Instagram (sans @)
+    type: string
+  - name: couleurs
+    label: Couleurs de la page
+    type: object
+    description: 'Codes couleur #RRGGBB. La couleur des boutons sert aussi de couleur du projet dans l''agenda.'
+    fields:
+    - name: fond
+      label: Couleur de fond
+      type: string
+    - name: accent
+      label: Couleur des boutons et titres
+      type: string
+  - name: presentation
+    label: Présentation (affichée seulement s'il n'y a pas de mot)
+    type: text
+  - name: presentation_en
+    label: Présentation en anglais
+    type: text
+  - name: mot
+    label: Mot du chef / de la cheffe de projet
+    type: object
+    description: Sans paragraphe, le bouton affiche « Le mot arrive très bientôt ».
+    fields:
+    - name: titre
+      label: Titre du bouton
+      type: string
+      description: 'Exemple : Un mot de la cheffe de projet (court, pour tenir sur téléphone)'
+    - name: titre_en
+      label: Titre en anglais
+      type: string
+    - name: auteur
+      label: Signature
+      type: string
+    - name: auteur_en
+      label: Signature en anglais
+      type: string
+    - name: paragraphes
+      label: Paragraphes
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: Paragraphe {index}
+      fields:
+      - name: texte
+        label: Paragraphe en français
+        type: text
+      - name: texte_en
+        label: Paragraphe en anglais (vide = garde le français)
+        type: text
+  - name: horaires_titre
+    label: Titre des horaires
+    type: select
+    options:
+      values:
+      - Entraînements
+      - Répétitions
+  - name: entrainements
+    label: Entraînements / répétitions (facultatif)
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.jour} {fields.debut}'
+    fields:
+    - name: jour
+      label: Jour
+      type: select
+      options:
+        values:
+        - Lundi
+        - Mardi
+        - Mercredi
+        - Jeudi
+        - Vendredi
+        - Samedi
+        - Dimanche
+        - Week-end
+    - name: debut
+      label: Heure de début
+      type: string
+      description: 'Exemple : 19h30'
+    - name: fin
+      label: Heure de fin
+      type: string
+    - name: lieu
+      label: Lieu
+      type: string
+      description: Un lien « itinéraire » Google Maps est créé automatiquement à partir de ce texte. Mettez un nom précis (ex. Stade Jean Bouin, Marseille).
+  - name: mandat
+    label: Mandat
+    type: object
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+      description: 'Exemple : Mandat 2026-2027'
+    - name: affichage
+      label: Type d'affichage
+      type: select
+      description: 'Cartes par pôle : une carte avec photo de groupe + la liste des membres. Une carte par personne : une photo entière par membre, rangées sous le nom de leur pôle (pas de titre s''il n''y
+        a qu''un pôle) ; sous le nom s''affiche son rôle (Chargé, Chargée, Membre… sont traduits en anglais). Pôles compacts : petites photos rondes par pôle (comme la Fanfare).'
+      options:
+        values:
+        - Cartes par pôle
+        - Une carte par personne
+        - Pôles compacts
+    - name: cartes_larges
+      label: Cartes larges (2 par ligne, « Cartes par pôle »)
+      type: boolean
+    - name: photos_entieres
+      label: Photos de pôle entières, sans recadrage (« Cartes par pôle »)
+      type: boolean
+    - name: poles
+      label: Pôles
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.nom}'
+      fields:
+      - name: nom
+        label: Nom du pôle
+        type: string
+      - name: nom_en
+        label: Nom du pôle en anglais
+        type: string
+      - name: photo
+        label: Photo du pôle (« Cartes par pôle »)
+        type: image
+      - name: membres
+        label: Membres
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.nom} – {fields.role}'
+        fields:
+        - name: nom
+          label: Prénom
+          type: string
+        - name: role
+          label: Rôle
+          type: string
+        - name: photo
+          label: Photo de la personne (« Une carte par personne » et « Pôles compacts »)
+          type: image
+  - name: anciens_mandats
+    label: Anciens mandats
+    type: object
+    description: Le plus récent en premier. Ils s'affichent sous « Nos anciens », chacun dans un volet fermé titré par son titre. Quand une nouvelle équipe arrive, recopie le mandat actuel ici avant de
+      le remplacer.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+      description: L'année, par exemple 2024-2025 (c'est le titre du volet)
+    - name: affichage
+      label: Type d'affichage
+      type: select
+      description: 'Cartes par pôle : une carte avec photo de groupe + la liste des membres. Une carte par personne : une photo entière par membre, rangées sous le nom de leur pôle (pas de titre s''il n''y
+        a qu''un pôle) ; sous le nom s''affiche son rôle (Chargé, Chargée, Membre… sont traduits en anglais). Pôles compacts : petites photos rondes par pôle (comme la Fanfare).'
+      options:
+        values:
+        - Cartes par pôle
+        - Une carte par personne
+        - Pôles compacts
+    - name: cartes_larges
+      label: Cartes larges (2 par ligne, « Cartes par pôle »)
+      type: boolean
+    - name: photos_entieres
+      label: Photos de pôle entières, sans recadrage (« Cartes par pôle »)
+      type: boolean
+    - name: poles
+      label: Pôles
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.nom}'
+      fields:
+      - name: nom
+        label: Nom du pôle
+        type: string
+      - name: nom_en
+        label: Nom du pôle en anglais
+        type: string
+      - name: photo
+        label: Photo du pôle (« Cartes par pôle »)
+        type: image
+      - name: membres
+        label: Membres
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.nom} – {fields.role}'
+        fields:
+        - name: nom
+          label: Prénom
+          type: string
+        - name: role
+          label: Rôle
+          type: string
+        - name: photo
+          label: Photo de la personne (« Une carte par personne » et « Pôles compacts »)
+          type: image
+  - name: evenements
+    label: Événements du projet
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+    fields:
+    - name: titre
+      label: Nom de l'événement
+      type: string
+    - name: type
+      label: Étiquette
+      type: string
+      description: 'Exemple : Événement phare, Sortie'
+    - name: type_en
+      label: Étiquette en anglais
+      type: string
+    - name: description
+      label: Description
+      type: text
+    - name: description_en
+      label: Description en anglais
+      type: text
+    - name: photo
+      label: Photo
+      type: image
+  - name: palmares
+    label: Palmarès / trophées
+    type: object
+    description: Mettez 0 dans « Nombre de victoires » pour ne pas afficher de palmarès.
+    fields:
+    - name: titre
+      label: Titre de la rubrique
+      type: string
+    - name: titre_en
+      label: Titre en anglais
+      type: string
+    - name: nombre
+      label: Nombre de victoires (le gros chiffre)
+      type: number
+    - name: texte
+      label: Texte à côté du chiffre
+      type: string
+    - name: texte_en
+      label: Texte en anglais
+      type: string
+    - name: etiquette
+      label: Pastille (nom de la compétition)
+      type: string
+    - name: etiquette_en
+      label: Pastille en anglais
+      type: string
+    - name: annees
+      label: Années des victoires (une étoile par année)
+      type: number
+      list: true
+    - name: citation
+      label: Phrase sous les étoiles (facultatif)
+      type: string
+    - name: citation_en
+      label: Phrase en anglais
+      type: string
+  - name: photo_une
+    label: Grande photo « à la une » (facultatif)
+    type: image
+  - name: photo_une_legende
+    label: Description courte de la grande photo
+    type: string
+  - name: photos
+    label: Galerie photos
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.legende}'
+    fields:
+    - name: image
+      label: Photo
+      type: image
+    - name: legende
+      label: Description courte de la photo
+      type: string
+    - name: cadrage
+      label: Cadrage dans la galerie
+      type: select
+      description: 'Photo entière (conseillé) : la photo garde ses proportions.'
+      options:
+        values:
+        - Photo entière
+        - Recadrée
+        - Recadrée (portrait)
+
+- name: mandat_bds
+  label: Mandat du BDS (onglet L'asso)
+  type: file
+  path: content/mandat-bds.json
+  format: json
+  fields:
+  - name: titre
+    label: Titre
+    type: string
+    description: 'Exemple : Mandat 2026'
+  - name: poles
+    label: Pôles
+    type: object
+    description: Le premier pôle est ouvert d'office sur l'onglet L'asso.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.nom}'
+    fields:
+    - name: nom
+      label: Nom du pôle
+      type: string
+    - name: membres
+      label: Membres
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.prenom} – {fields.role}'
+      fields:
+      - name: prenom
+        label: Prénom (devant la carte)
+        type: string
+      - name: nom_complet
+        label: Prénom et nom (dos de la carte)
+        type: string
+      - name: role
+        label: Poste
+        type: string
+      - name: role_en
+        label: Poste en anglais
+        type: string
+      - name: photo
+        label: Photo (format portrait)
+        type: image
+        description: Pas encore de photo ? Laisse vide, la carte affiche « Photo à venir » en attendant.
+      - name: description
+        label: Description du rôle (dos de la carte)
+        type: text
+        description: Environ 2 à 4 phrases. La taille du texte s'adapte toute seule à la carte.
+      - name: description_en
+        label: Description en anglais
+        type: text
+  - name: anciens_mandats
+    label: Anciens mandats
+    type: object
+    description: 'Le plus récent en premier. Ils s''affichent sous « Nos anciens », chacun dans un volet fermé titré par son titre. Des cartes simples : photo (facultative), nom et poste.'
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.titre}'
+    fields:
+    - name: titre
+      label: Titre
+      type: string
+      description: L'année, par exemple 2024-2025 (c'est le titre du volet)
+    - name: membres
+      label: Membres
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{fields.nom} – {fields.role}'
+      fields:
+      - name: nom
+        label: Prénom et nom
+        type: string
+      - name: role
+        label: Poste
+        type: string
+        description: 'Exemple : Président · Sports individuels, ou Respo Trésorerie'
+      - name: role_en
+        label: Poste en anglais
+        type: string
+      - name: photo
+        label: Photo (facultative, format portrait)
+        type: image
