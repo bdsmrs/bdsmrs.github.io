@@ -339,11 +339,6 @@
        "nom": "Camille",
        "role": "Responsable",
        "photo": "img/vdk26_camille.webp"
-      },
-      {
-       "nom": "Edouard",
-       "role": "Chargé",
-       "photo": "img/vdk26_edouard.webp"
       }
      ]
     },
@@ -610,6 +605,26 @@
    {
     "image": "img/vdk_687ed662.webp",
     "legende": "Débrief au port au coucher du soleil",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_68a46530.jpg",
+    "legende": "À la barre dans le clapot, au large de Marseille",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_e4d80912.jpg",
+    "legende": "Devant l'entrée du Vieux-Port",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_b557c7bb.jpg",
+    "legende": "Selfie de l'équipage sur le pont",
+    "cadrage": ""
+   },
+   {
+    "image": "img/vdk_836f6aec.jpg",
+    "legende": "Pause à l'avant du bateau, sous la voile",
     "cadrage": ""
    }
   ]
