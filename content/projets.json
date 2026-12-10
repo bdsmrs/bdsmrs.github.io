@@ -778,6 +778,111 @@
     }
    ]
   },
+  "anciens_mandats": [
+   {
+    "titre": "2024-2025",
+    "affichage": "Une carte par personne",
+    "cartes_larges": false,
+    "photos_entieres": false,
+    "poles": [
+     {
+      "nom": "Bureau",
+      "nom_en": "Board",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Aurélien",
+        "role": "Chef de projet",
+        "photo": "img/swd24_aurelien.jpg"
+       },
+       {
+        "nom": "Romain",
+        "role": "Secrétaire générale",
+        "photo": "img/swd24_romain.jpg"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Communication",
+      "nom_en": "Communications team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Clara",
+        "role": "Membre",
+        "photo": "img/swd24_clara.jpg"
+       },
+       {
+        "nom": "Lisa",
+        "role": "Membre",
+        "photo": "img/swd24_lisa.jpg"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Événementiel",
+      "nom_en": "Events team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Simon",
+        "role": "Membre",
+        "photo": "img/swd24_simon.jpg"
+       },
+       {
+        "nom": "Faustin",
+        "role": "Membre",
+        "photo": "img/swd24_faustin.jpg"
+       },
+       {
+        "nom": "Noémie",
+        "role": "Membre",
+        "photo": "img/swd24_noemie.jpg"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Logistique",
+      "nom_en": "Logistics team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Yohan",
+        "role": "Membre",
+        "photo": "img/swd24_yohan.jpg"
+       },
+       {
+        "nom": "Gregoire",
+        "role": "Membre",
+        "photo": "img/swd24_gregoire.jpg"
+       },
+       {
+        "nom": "Brice",
+        "role": "Membre",
+        "photo": "img/swd24_brice.jpg"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Partenariats",
+      "nom_en": "Partnerships team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Loris",
+        "role": "Membre",
+        "photo": "img/swd24_loris.jpg"
+       },
+       {
+        "nom": "Mathurin",
+        "role": "Membre",
+        "photo": "img/swd24_mathurin.jpg"
+       }
+      ]
+     }
+    ]
+   }
+  ],
   "evenements": [
    {
     "titre": "Journée plage",
