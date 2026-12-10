@@ -97,6 +97,15 @@
    "nom": "Sports collectifs",
    "membres": [
     {
+     "prenom": "Matthieu",
+     "nom_complet": "Matthieu Mouret",
+     "role": "Respo Rugby · Respo Sports Co",
+     "role_en": "Rugby lead · Head of team sports",
+     "photo": "img/mb_matthieu.webp",
+     "description": "Référent du rugby, il fait le lien entre le BDS, le XV du Poulpe et les Méduses, et organise et encadre les déplacements et la réception des matchs. Nouveau respo sports co, il coordonne aussi toutes les équipes de sports collectifs.",
+     "description_en": "Rugby contact, he links the BDS with the XV du Poulpe and the Méduses, and organises and supervises away trips and home games. As the new head of team sports, he also coordinates every team-sport squad."
+    },
+    {
      "prenom": "Victoria",
      "nom_complet": "Victoria Champ",
      "role": "Respo Volley",
@@ -113,15 +122,6 @@
      "photo": "img/mb_jules.webp",
      "description": "Il est référent des deux équipes de basket : il organise et encadre les déplacements et la réception des matchs. Il est également responsable du pôle RTI, qui analyse les performances du BDS.",
      "description_en": "He is the contact person for both basketball teams: he organises and supervises away trips and home games. He also heads the RTI team, which analyses the BDS's performance."
-    },
-    {
-     "prenom": "Matthieu",
-     "nom_complet": "Matthieu Mouret",
-     "role": "Respo Rugby · Respo Sports Co",
-     "role_en": "Rugby lead · Head of team sports",
-     "photo": "img/mb_matthieu.webp",
-     "description": "Référent du rugby, il fait le lien entre le BDS, le XV du Poulpe et les Méduses, et organise et encadre les déplacements et la réception des matchs. Nouveau respo sports co, il coordonne aussi toutes les équipes de sports collectifs.",
-     "description_en": "Rugby contact, he links the BDS with the XV du Poulpe and the Méduses, and organises and supervises away trips and home games. As the new head of team sports, he also coordinates every team-sport squad."
     }
    ]
   },
