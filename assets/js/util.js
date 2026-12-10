@@ -23,10 +23,24 @@ export const unescapeHtml = (value) =>
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&');
 
+/* Le navigateur ignore les tabulations, retours à la ligne et caractères invisibles d'un lien, et décode
+   les codes HTML d'une adresse écrite dans la page (&#106; → j, &colon; → :). safeUrl fait pareil avant
+   de vérifier le début du lien : « java⇥script: » ou « &#106;avascript: » ne passent pas. */
+const INVISIBLE = /[\u0000-\u001F\u007F]/g;
+const fromCode = (n) => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '\uFFFD');
+const decodeHtmlCodes = (s) =>
+  s
+    .replace(/&#x([0-9a-f]+);?/gi, (_, n) => fromCode(parseInt(n, 16)))
+    .replace(/&#(\d+);?/g, (_, n) => fromCode(parseInt(n, 10)))
+    .replace(/&colon;/gi, ':')
+    .replace(/&(tab|newline);/gi, '');
+const forbiddenScheme = (s) => /^[a-z][a-z0-9+.-]*:/i.test(s) && !/^(https?|mailto|tel):/i.test(s);
+
 /** Lien sûr : seuls http(s), mailto, tel, les ancres et les chemins relatifs passent. */
 export const safeUrl = (value) => {
-  const url = String(value ?? '').trim();
-  if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^(https?|mailto|tel):/i.test(url)) return '#';
+  const url = String(value ?? '').replace(INVISIBLE, '').trim();
+  const decoded = decodeHtmlCodes(url).replace(INVISIBLE, '').trim();
+  if (forbiddenScheme(url) || forbiddenScheme(decoded)) return '#';
   return url.replace(/"/g, '%22').replace(/</g, '%3C').replace(/>/g, '%3E').replace(/ /g, '%20');
 };
 
