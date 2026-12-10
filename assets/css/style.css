@@ -388,7 +388,8 @@ nav button .hico {
     top: 0;
     left: 0;
     right: 0;
-    height: calc(env(safe-area-inset-top, 0px) + 4px);
+    /* exactement la hauteur de la zone de l'heure : 4 px de plus dépassaient sous l'heure en barre sombre (Safari iOS) */
+    height: env(safe-area-inset-top, 0px);
     background: var(--bg);
     z-index: 9;
   }
