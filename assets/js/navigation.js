@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=6a5fa6ac8c';
-import { $, isMobileLayout, ICONS } from './util.js?v=6a5fa6ac8c';
-import { state, findItem } from './state.js?v=6a5fa6ac8c';
-import { applyTheme } from './themes.js?v=6a5fa6ac8c';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=6a5fa6ac8c';
-import { hooks } from './hooks.js?v=6a5fa6ac8c';
+import { t, lang } from './i18n.js?v=66823c0c27';
+import { $, isMobileLayout, ICONS } from './util.js?v=66823c0c27';
+import { state, findItem } from './state.js?v=66823c0c27';
+import { applyTheme } from './themes.js?v=66823c0c27';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=66823c0c27';
+import { hooks } from './hooks.js?v=66823c0c27';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
