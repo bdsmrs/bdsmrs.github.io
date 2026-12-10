@@ -793,7 +793,7 @@
     "type_en": "Competition",
     "description": "Quatre appartements, huit équipes et des confrontations entre elles.",
     "description_en": "Four flats, eight teams and head-to-head battles between them.",
-    "photo": "img/swd_ev_appart.webp"
+    "photo": "img/swd_6870e66c.jpg"
    },
    {
     "titre": "Trail dans les calanques",
@@ -891,6 +891,36 @@
     "image": "img/swd_petanque_4.webp",
     "legende": "Qui a le point ? Tout le monde autour du cochonnet",
     "cadrage": "Photo entière"
+   },
+   {
+    "image": "img/swd_19bf5234.jpg",
+    "legende": "L'équipe fantômes, lunettes de soleil sur le drap",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_86c89d76.jpg",
+    "legende": "Costumes en papier toilette sur la terrasse",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_394f0df1.jpg",
+    "legende": "Photo de groupe à l'ombre du grand arbre",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_cc595c60.jpg",
+    "legende": "Photo de groupe en soirée, en centre-ville",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_6870e66c.jpg",
+    "legende": "Salopettes jaunes et gilets camouflage, deux équipes réunies",
+    "cadrage": ""
+   },
+   {
+    "image": "img/swd_c28c7987.jpg",
+    "legende": "Ballons fruits et costumes en papier toilette, à l'intérieur",
+    "cadrage": ""
    }
   ]
  },
