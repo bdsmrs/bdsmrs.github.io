@@ -1,11 +1,11 @@
 /* Lecture du contenu (fichiers content/*.json, modifiés avec Pages CMS) → modèle du site.
    Tous les textes sont échappés ici, une fois pour toutes : le reste du code les insère tels quels.
    Chaque texte traduisible devient un champ bilingue { fr, en }. */
-import { escapeHtml, unescapeHtml, safeUrl, toIdentifier, instagramHandle } from './util.js?v=66823c0c27';
-import { addTranslation, longDate } from './i18n.js?v=66823c0c27';
-import { themeFromColors } from './themes.js?v=66823c0c27';
-import { site } from './state.js?v=66823c0c27';
-import { IMAGE_SIZES } from './image-sizes.js?v=66823c0c27';
+import { escapeHtml, unescapeHtml, safeUrl, toIdentifier, instagramHandle } from './util.js?v=dd8c37ba3a';
+import { addTranslation, longDate } from './i18n.js?v=dd8c37ba3a';
+import { themeFromColors } from './themes.js?v=dd8c37ba3a';
+import { site } from './state.js?v=dd8c37ba3a';
+import { IMAGE_SIZES } from './image-sizes.js?v=dd8c37ba3a';
 
 /** Proportion hauteur / largeur de chaque image connue (sert à équilibrer les galeries). */
 export const imageRatios = {};

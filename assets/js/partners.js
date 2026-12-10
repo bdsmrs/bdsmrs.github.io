@@ -1,7 +1,7 @@
 /* Bandeau des partenaires qui défile (accueil et onglet L'asso).
    Les logos sont répétés juste assez pour remplir la largeur ; l'animation est en CSS (variable --ph, 40 s par tour).
    Le bandeau s'arrête quand il sort de l'écran. */
-import { site } from './state.js?v=66823c0c27';
+import { site } from './state.js?v=dd8c37ba3a';
 
 
 function logosHtml(copy) {

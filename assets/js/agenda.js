@@ -1,10 +1,10 @@
 /* Agenda : événements à venir (les dates passées disparaissent seules), aperçu sur l'accueil,
    liste filtrable dans « L'asso », « Prochains matchs » sur les pages sports et « Billetterie ouverte » sur les projets. */
-import { t, isEnglish, locale } from './i18n.js?v=66823c0c27';
-import { $, pad2, dateAtNoon, daysUntil, ICONS, escapeHtml, unescapeHtml, toIdentifier } from './util.js?v=66823c0c27';
-import { state, site, findItem } from './state.js?v=66823c0c27';
-import { agendaColor } from './themes.js?v=66823c0c27';
-import { showTab } from './navigation.js?v=66823c0c27';
+import { t, isEnglish, locale } from './i18n.js?v=dd8c37ba3a';
+import { $, pad2, dateAtNoon, daysUntil, ICONS, escapeHtml, unescapeHtml, toIdentifier } from './util.js?v=dd8c37ba3a';
+import { state, site, findItem } from './state.js?v=dd8c37ba3a';
+import { agendaColor } from './themes.js?v=dd8c37ba3a';
+import { showTab } from './navigation.js?v=dd8c37ba3a';
 
 /** Événements pas encore terminés, du plus proche au plus lointain. */
 export function upcomingEvents() {
