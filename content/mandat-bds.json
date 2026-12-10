@@ -99,11 +99,11 @@
     {
      "prenom": "Victoria",
      "nom_complet": "Victoria Champ",
-     "role": "Respo Sports Co · Respo Volley",
-     "role_en": "Head of team sports · Volleyball lead",
+     "role": "Respo Volley",
+     "role_en": "Volleyball lead",
      "photo": "img/mb_victoria.webp",
-     "description": "Elle veille sur toutes les équipes de sports collectifs et centralise les informations pour le bureau. Elle organise les entraînements, coordonne équipes et coachs, gère les inscriptions aux compétitions et fait en sorte que la cohésion reste au top toute l'année. Elle suit aussi les équipes de volley.",
-     "description_en": "She looks after every team sport and keeps the board informed. She organises training, coordinates teams and coaches, handles competition sign-ups and keeps team spirit high all year long. She also oversees the volleyball teams."
+     "description": "Elle est référente des équipes de volley : elle organise et encadre les déplacements et la réception des matchs.",
+     "description_en": "She is the contact person for the volleyball teams: she organises and supervises away trips and home games."
     },
     {
      "prenom": "Jules",
@@ -117,8 +117,8 @@
     {
      "prenom": "Matthieu",
      "nom_complet": "Matthieu Mouret",
-     "role": "Respo Rugby",
-     "role_en": "Rugby lead",
+     "role": "Respo Rugby · Respo Sports Co",
+     "role_en": "Rugby lead · Head of team sports",
      "photo": "img/mb_matthieu.webp",
      "description": "Référent du rugby, il fait le lien entre le BDS, le XV du Poulpe et les Méduses, et organise et encadre les déplacements et la réception des matchs. Nouveau respo sports co, il coordonne aussi toutes les équipes de sports collectifs.",
      "description_en": "Rugby contact, he links the BDS with the XV du Poulpe and the Méduses, and organises and supervises away trips and home games. As the new head of team sports, he also coordinates every team-sport squad."
