@@ -516,12 +516,12 @@
        {
         "nom": "Jade",
         "role": "Cheffe de projet",
-        "photo": "img/vdk23_jade.jpg"
+        "photo": "img/vdk23_jade.webp"
        },
        {
         "nom": "Jeanne",
         "role": "Secrétaire générale",
-        "photo": "img/vdk23_jeanne.png"
+        "photo": "img/vdk23_jeanne.webp"
        }
       ]
      },
@@ -533,12 +533,12 @@
        {
         "nom": "Jeanne",
         "role": "Responsable",
-        "photo": "img/vdk23_jeanne_com.png"
+        "photo": "img/vdk23_jeanne_com.webp"
        },
        {
         "nom": "Agathe",
         "role": "Chargé(e)",
-        "photo": "img/vdk23_agathe.png"
+        "photo": "img/vdk23_agathe.webp"
        }
       ]
      },
@@ -550,17 +550,17 @@
        {
         "nom": "Quentin",
         "role": "Responsable",
-        "photo": "img/vdk23_quentin.png"
+        "photo": "img/vdk23_quentin.webp"
        },
        {
         "nom": "Paul",
         "role": "Chargé(e)",
-        "photo": "img/vdk23_paul.png"
+        "photo": "img/vdk23_paul.webp"
        },
        {
         "nom": "Olivier",
         "role": "Chargé(e)",
-        "photo": "img/vdk23_olivier.png"
+        "photo": "img/vdk23_olivier.webp"
        }
       ]
      },
@@ -572,7 +572,7 @@
        {
         "nom": "Audrey",
         "role": "Responsable",
-        "photo": "img/vdk23_audrey.jpg"
+        "photo": "img/vdk23_audrey.webp"
        }
       ]
      },
@@ -584,22 +584,22 @@
        {
         "nom": "Julie",
         "role": "Responsable",
-        "photo": "img/vdk23_julie.jpg"
+        "photo": "img/vdk23_julie.webp"
        },
        {
         "nom": "Clémentine",
         "role": "Chargé(e)",
-        "photo": "img/vdk23_clementine.jpg"
+        "photo": "img/vdk23_clementine.webp"
        },
        {
         "nom": "Léo",
         "role": "Chargé(e)",
-        "photo": "img/vdk23_leo.png"
+        "photo": "img/vdk23_leo.webp"
        },
        {
         "nom": "Calliste",
         "role": "Chargé(e)",
-        "photo": "img/vdk23_calliste.png"
+        "photo": "img/vdk23_calliste.webp"
        }
       ]
      }

@@ -1,9 +1,9 @@
 /* Fiche d'un sport ou d'un projet : tous les blocs, dans l'ordre d'affichage. */
-import { t, lang, bilingual, dayName, formatTime } from './i18n.js?v=bc666687d8';
-import { ICONS, unescapeHtml } from './util.js?v=bc666687d8';
-import { boardHtml, pastBoardsHtml } from './board.js?v=bc666687d8';
-import { galleryHtml, layoutGalleries } from './gallery.js?v=bc666687d8';
-import { sportMatches, teamMatchesHtml, otherMatchesHtml, openTicketsHtml } from './agenda.js?v=bc666687d8';
+import { t, lang, bilingual, dayName, formatTime } from './i18n.js?v=923d418547';
+import { ICONS, unescapeHtml } from './util.js?v=923d418547';
+import { boardHtml, pastBoardsHtml } from './board.js?v=923d418547';
+import { galleryHtml, layoutGalleries } from './gallery.js?v=923d418547';
+import { sportMatches, teamMatchesHtml, otherMatchesHtml, openTicketsHtml } from './agenda.js?v=923d418547';
 
 const CATEGORY_LABEL = { indiv: 'Sport indiv', co: 'Sport co', projets: 'Projets' };
 
