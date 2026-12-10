@@ -501,6 +501,109 @@
       ]
      }
     ]
+   },
+   {
+    "titre": "2023-2024",
+    "affichage": "Une carte par personne",
+    "cartes_larges": false,
+    "photos_entieres": false,
+    "poles": [
+     {
+      "nom": "Bureau",
+      "nom_en": "Board",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Jade",
+        "role": "Cheffe de projet",
+        "photo": "img/vdk23_jade.jpg"
+       },
+       {
+        "nom": "Jeanne",
+        "role": "Secrétaire générale",
+        "photo": "img/vdk23_jeanne.png"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Communication",
+      "nom_en": "Communications team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Jeanne",
+        "role": "Responsable",
+        "photo": "img/vdk23_jeanne_com.png"
+       },
+       {
+        "nom": "Agathe",
+        "role": "Chargé(e)",
+        "photo": "img/vdk23_agathe.png"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Logistique",
+      "nom_en": "Logistics team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Quentin",
+        "role": "Responsable",
+        "photo": "img/vdk23_quentin.png"
+       },
+       {
+        "nom": "Paul",
+        "role": "Chargé(e)",
+        "photo": "img/vdk23_paul.png"
+       },
+       {
+        "nom": "Olivier",
+        "role": "Chargé(e)",
+        "photo": "img/vdk23_olivier.png"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Événementiel",
+      "nom_en": "Events team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Audrey",
+        "role": "Responsable",
+        "photo": "img/vdk23_audrey.jpg"
+       }
+      ]
+     },
+     {
+      "nom": "Pôle Partenariats",
+      "nom_en": "Partnerships team",
+      "photo": "",
+      "membres": [
+       {
+        "nom": "Julie",
+        "role": "Responsable",
+        "photo": "img/vdk23_julie.jpg"
+       },
+       {
+        "nom": "Clémentine",
+        "role": "Chargé(e)",
+        "photo": "img/vdk23_clementine.jpg"
+       },
+       {
+        "nom": "Léo",
+        "role": "Chargé(e)",
+        "photo": "img/vdk23_leo.png"
+       },
+       {
+        "nom": "Calliste",
+        "role": "Chargé(e)",
+        "photo": "img/vdk23_calliste.png"
+       }
+      ]
+     }
+    ]
    }
   ],
   "evenements": [],
