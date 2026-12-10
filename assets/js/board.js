@@ -1,7 +1,7 @@
 /* Mandats : le bureau du BDS (cartes à retourner) et l'équipe de chaque projet
    (cartes par pôle, une carte par personne ou pôles compacts). */
-import { t, bilingual, boardTitle, isEnglish } from './i18n.js?v=f9147dd007';
-import { ICONS } from './util.js?v=f9147dd007';
+import { t, bilingual, boardTitle, isEnglish } from './i18n.js?v=bc666687d8';
+import { ICONS } from './util.js?v=bc666687d8';
 
 /* ---------- bureau du BDS : un pôle = une liste de cartes qui se retournent ---------- */
 function bdsBoardHtml(board) {

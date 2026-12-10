@@ -793,12 +793,12 @@
        {
         "nom": "Aurélien",
         "role": "Chef de projet",
-        "photo": "img/swd24_aurelien.jpg"
+        "photo": "img/swd24_aurelien.webp"
        },
        {
         "nom": "Romain",
         "role": "Secrétaire générale",
-        "photo": "img/swd24_romain.jpg"
+        "photo": "img/swd24_romain.webp"
        }
       ]
      },
@@ -810,12 +810,12 @@
        {
         "nom": "Clara",
         "role": "Membre",
-        "photo": "img/swd24_clara.jpg"
+        "photo": "img/swd24_clara.webp"
        },
        {
         "nom": "Lisa",
         "role": "Membre",
-        "photo": "img/swd24_lisa.jpg"
+        "photo": "img/swd24_lisa.webp"
        }
       ]
      },
@@ -827,17 +827,17 @@
        {
         "nom": "Simon",
         "role": "Membre",
-        "photo": "img/swd24_simon.jpg"
+        "photo": "img/swd24_simon.webp"
        },
        {
         "nom": "Faustin",
         "role": "Membre",
-        "photo": "img/swd24_faustin.jpg"
+        "photo": "img/swd24_faustin.webp"
        },
        {
         "nom": "Noémie",
         "role": "Membre",
-        "photo": "img/swd24_noemie.jpg"
+        "photo": "img/swd24_noemie.webp"
        }
       ]
      },
@@ -849,17 +849,17 @@
        {
         "nom": "Yohan",
         "role": "Membre",
-        "photo": "img/swd24_yohan.jpg"
+        "photo": "img/swd24_yohan.webp"
        },
        {
         "nom": "Gregoire",
         "role": "Membre",
-        "photo": "img/swd24_gregoire.jpg"
+        "photo": "img/swd24_gregoire.webp"
        },
        {
         "nom": "Brice",
         "role": "Membre",
-        "photo": "img/swd24_brice.jpg"
+        "photo": "img/swd24_brice.webp"
        }
       ]
      },
@@ -871,12 +871,12 @@
        {
         "nom": "Loris",
         "role": "Membre",
-        "photo": "img/swd24_loris.jpg"
+        "photo": "img/swd24_loris.webp"
        },
        {
         "nom": "Mathurin",
         "role": "Membre",
-        "photo": "img/swd24_mathurin.jpg"
+        "photo": "img/swd24_mathurin.webp"
        }
       ]
      }
