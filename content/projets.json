@@ -2296,9 +2296,26 @@
   "mot": {
    "titre": "Un mot des chefs de projet",
    "titre_en": "A word from the project leads",
-   "auteur": "",
+   "auteur": "Les chefs de projet 2M2C",
    "auteur_en": "",
-   "paragraphes": []
+   "paragraphes": [
+    {
+     "texte": "Un parcours légendaire qui nous unit pendant ce séjour extrême. Seuls les meilleurs atteindront Montréal.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Nos gagnants ont des souvenirs immenses et ont créé une vraie famille. Nous, les membres de ce projet, on encadre et on donne de l'aide en cas de besoin.",
+     "texte_en": ""
+    },
+    {
+     "texte": "Venez vivre à fond l'expérience de la 2M2C, car elle est différente et vous reviendrez changés.",
+     "texte_en": ""
+    },
+    {
+     "texte": "La bise aventurière 🤎🤎",
+     "texte_en": ""
+    }
+   ]
   },
   "horaires_titre": "",
   "entrainements": [],
