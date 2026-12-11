@@ -1,8 +1,8 @@
 /* Galeries photos : colonnes équilibrées (sans recadrer les photos), repli « Voir toutes les photos »,
    et visionneuse plein écran pour les petites photos du mandat (présentation « Pôles compacts »). */
-import { t } from './i18n.js?v=61afc624a1';
-import { ICONS, isWideScreen } from './util.js?v=61afc624a1';
-import { imageRatios } from './content.js?v=61afc624a1';
+import { t } from './i18n.js?v=eb8c68a345';
+import { ICONS, isWideScreen } from './util.js?v=eb8c68a345';
+import { imageRatios } from './content.js?v=eb8c68a345';
 
 const DEFAULT_RATIO = 0.67;
 const FOLDED_AFTER = 6; // au-delà de 6 photos, la galerie est repliée
