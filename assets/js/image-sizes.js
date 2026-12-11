@@ -8,6 +8,7 @@ export const IMAGE_SIZES = {
   "img/1e2d4e6151.webp": [447, 447],
   "img/281c67d947.webp": [300, 300],
   "img/2c6e4b0a92.webp": [720, 540],
+  "img/2m2c_logo.webp": [980, 980],
   "img/30e1b807b8.webp": [720, 540],
   "img/3f0e55240e.webp": [720, 540],
   "img/48e30122bd.webp": [560, 561],

@@ -273,6 +273,8 @@ content:
         label: Projet · Fanfarons d'Euromed
       - name: cagos
         label: Projet · Les Cagos
+      - name: 2m2c
+        label: Projet · Marseille Montréal – Challenge Caribou
       - name: fighters
         label: Sport · Boxe
       - name: pistards
