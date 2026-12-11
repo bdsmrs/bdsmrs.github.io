@@ -1,0 +1,9 @@
+/* 2M2C seulement : forêt québécoise enneigée en fond, qui reste en place quand on fait défiler la page */
+body[data-p="2m2c"]:not(.ovl)::before {
+  background: url("../../img/2m2c_foret.svg") center bottom / cover no-repeat;
+}
+body.ovl[data-p="2m2c"] #detail {
+  background:
+    url("../../img/2m2c_foret.svg") center bottom / auto 75% no-repeat,
+    var(--bg);
+}

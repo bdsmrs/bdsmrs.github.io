@@ -1,0 +1,103 @@
+{
+ "id": "2m2c",
+ "nom": "Marseille Montréal – Challenge Caribou",
+ "sigle": "2M2C",
+ "sous_titre": "De Marseille à Montréal",
+ "sous_titre_en": "",
+ "logo": "img/2m2c_logo.webp",
+ "logo_rond": true,
+ "instagram": "",
+ "couleurs": {
+  "fond": "#113d64",
+  "accent": "#c8262f"
+ },
+ "presentation": "",
+ "presentation_en": "",
+ "mot": {
+  "titre": "Un mot des chefs de projet",
+  "titre_en": "A word from the project leads",
+  "auteur": "Mathilde et Eliot, chefs de projet",
+  "auteur_en": "",
+  "paragraphes": [
+   {
+    "texte": "Un parcours légendaire qui nous unit pendant ce séjour extrême. Seuls les meilleurs atteindront Montréal.",
+    "texte_en": ""
+   },
+   {
+    "texte": "Nos gagnants ont des souvenirs immenses et ont créé une vraie famille. Nous, les membres de ce projet, on encadre et on donne de l'aide en cas de besoin.",
+    "texte_en": ""
+   },
+   {
+    "texte": "Venez vivre à fond l'expérience de la 2M2C, car elle est différente et vous reviendrez changés.",
+    "texte_en": ""
+   },
+   {
+    "texte": "La bise aventurière 🤎🤎",
+    "texte_en": ""
+   }
+  ]
+ },
+ "horaires_titre": "",
+ "entrainements": [],
+ "mandat": {
+  "titre": "Mandat 2026-2027",
+  "affichage": "Une carte par personne",
+  "cartes_larges": false,
+  "photos_entieres": false,
+  "poles": [
+   {
+    "nom": "Membres",
+    "nom_en": "",
+    "photo": "",
+    "membres": [
+     {
+      "nom": "Mathilde",
+      "role": "Cheffe de projet · Respo Tabernak",
+      "photo": "img/2m2c_mathilde.webp"
+     },
+     {
+      "nom": "Eliot",
+      "role": "Chef de projet · Respo Accent",
+      "photo": "img/2m2c_eliot.webp"
+     },
+     {
+      "nom": "Mathias",
+      "role": "Respo Poutine",
+      "photo": "img/2m2c_mathias.webp"
+     },
+     {
+      "nom": "EG",
+      "role": "Respo Québécois",
+      "photo": "img/2m2c_eg.webp"
+     },
+     {
+      "nom": "Iliana",
+      "role": "Respo Chant Canadien",
+      "photo": "img/2m2c_iliana.webp"
+     },
+     {
+      "nom": "Samuel",
+      "role": "Respo Retardataire",
+      "photo": "img/2m2c_samuel.webp"
+     }
+    ]
+   }
+  ]
+ },
+ "evenements": [],
+ "palmares": {
+  "titre": "",
+  "titre_en": "",
+  "nombre": 0,
+  "texte": "",
+  "texte_en": "",
+  "etiquette": "",
+  "etiquette_en": "",
+  "annees": [],
+  "citation": "",
+  "citation_en": ""
+ },
+ "photo_une": "",
+ "photo_une_legende": "",
+ "photos": []
+}
