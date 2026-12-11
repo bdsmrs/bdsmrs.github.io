@@ -2277,5 +2277,53 @@
     "cadrage": ""
    }
   ]
+ },
+ {
+  "id": "2m2c",
+  "nom": "Marseille Montréal – Challenge Caribou",
+  "sigle": "2M2C",
+  "sous_titre": "De Marseille à Montréal",
+  "sous_titre_en": "",
+  "logo": "img/2m2c_logo.png",
+  "logo_rond": true,
+  "instagram": "",
+  "couleurs": {
+   "fond": "#113d64",
+   "accent": "#c8262f"
+  },
+  "presentation": "",
+  "presentation_en": "",
+  "mot": {
+   "titre": "Un mot des chefs de projet",
+   "titre_en": "A word from the project leads",
+   "auteur": "",
+   "auteur_en": "",
+   "paragraphes": []
+  },
+  "horaires_titre": "",
+  "entrainements": [],
+  "mandat": {
+   "titre": "",
+   "affichage": "Une carte par personne",
+   "cartes_larges": false,
+   "photos_entieres": false,
+   "poles": []
+  },
+  "evenements": [],
+  "palmares": {
+   "titre": "",
+   "titre_en": "",
+   "nombre": 0,
+   "texte": "",
+   "texte_en": "",
+   "etiquette": "",
+   "etiquette_en": "",
+   "annees": [],
+   "citation": "",
+   "citation_en": ""
+  },
+  "photo_une": "",
+  "photo_une_legende": "",
+  "photos": []
  }
 ]
