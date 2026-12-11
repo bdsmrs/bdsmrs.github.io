@@ -2320,11 +2320,49 @@
   "horaires_titre": "",
   "entrainements": [],
   "mandat": {
-   "titre": "",
+   "titre": "Mandat 2026-2027",
    "affichage": "Une carte par personne",
    "cartes_larges": false,
    "photos_entieres": false,
-   "poles": []
+   "poles": [
+    {
+     "nom": "Membres",
+     "nom_en": "",
+     "photo": "",
+     "membres": [
+      {
+       "nom": "Mathilde",
+       "role": "Cheffe de projet · Respo Tabernak",
+       "photo": "img/2m2c_mathilde.png"
+      },
+      {
+       "nom": "Eliot",
+       "role": "Chef de projet · Respo Accent",
+       "photo": "img/2m2c_eliot.png"
+      },
+      {
+       "nom": "Mathias",
+       "role": "Respo Poutine",
+       "photo": "img/2m2c_mathias.png"
+      },
+      {
+       "nom": "EG",
+       "role": "Respo Québécois",
+       "photo": "img/2m2c_eg.png"
+      },
+      {
+       "nom": "Iliana",
+       "role": "Respo Chant Canadien",
+       "photo": "img/2m2c_iliana.png"
+      },
+      {
+       "nom": "Samuel",
+       "role": "Respo Retardataire",
+       "photo": "img/2m2c_samuel.png"
+      }
+     ]
+    }
+   ]
   },
   "evenements": [],
   "palmares": {
