@@ -33,8 +33,11 @@ edit('agenda', (a) => {
 edit('mandat-bds', (m) => {
   m.anciens_mandats = [{ titre: 'Mandat 2025', membres: [{ nom: 'Ancien Président', role: 'Président · Sports individuels', role_en: 'President', photo: '' }, { nom: 'Ancienne Trésorière', role: 'Respo Trésorerie', role_en: 'Treasurer', photo: '' }] }];
 });
+// photo attendue dans l'encadré du Regalathon : celle de l'événement Regalathon de la page SWD, telle qu'elle est dans le CMS
+let regalPhoto = '';
 edit('projets', (list) => {
   const swd = list.find((x) => x.id === 'swd');
+  regalPhoto = ((swd.evenements || []).find((e) => /regalathon/i.test((e && e.titre) || '')) || {}).photo || '';
   swd.anciens_mandats = [{ titre: 'Mandat 2024-2025', affichage: 'Une carte par personne', poles: [{ nom: 'Bureau', nom_en: 'Board', photo: '', membres: [{ nom: 'Ancien Chef', role: 'Chef de projet', photo: '' }] }] }];
 });
 
@@ -84,7 +87,7 @@ async function headline(browser, now) {
     && r.ancienBds.titre === 'Mandat 2025' && r.ancienBds.cartes === 2 && r.ancienBds.ferme && r.ancienBds.ouvert
     && r.ancienSwd.titre === 'Mandat 2024-2025' && r.ancienSwd.cartes === 1 && r.ancienSwd.ferme && r.ancienSwd.ouvert
     && r.encadreAvant.nom === 'Événement choisi' && !r.encadreAvant.errors.length
-    && r.encadreApres.nom === 'Regalathon' && r.encadreApres.photo.includes('swd_ev_appart') && r.encadreApres.lien === 'https://example.com/regal' && !r.encadreApres.errors.length;
+    && r.encadreApres.nom === 'Regalathon' && regalPhoto !== '' && r.encadreApres.photo === regalPhoto && r.encadreApres.lien === 'https://example.com/regal' && !r.encadreApres.errors.length;
   console.log(ok ? 'CMS OK' : 'PROBLÈME CMS');
   await browser.close();
   fs.rmSync(tmp, { recursive: true, force: true });
