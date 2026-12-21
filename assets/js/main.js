@@ -107,7 +107,20 @@ function reveal() {
   playIntro();
 }
 
-/* Ouverture du site, une fois par visite : la barre finit de se remplir quand la page est prête, puis le logo glisse
+/* Barre de l'ouverture : elle part de 0 quand le logo est affiché (ou au bout d'une seconde s'il tarde), se remplit
+   d'un seul trait jusqu'au bout en 1,5 s puis reste pleine un instant. */
+const introBar = startIntroBar();
+
+function startIntroBar() {
+  const fill = document.querySelector('#intro .ibar span');
+  const img = document.querySelector('#intro img');
+  if (!fill || !img) return Promise.resolve();
+  const logoShown = Promise.race([img.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 1000))]);
+  return logoShown.then(() => fill.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 1500,
+    endDelay: 120, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' }).finished).catch(() => {});
+}
+
+/* Ouverture du site, une fois par visite : quand la barre est pleine et la page prête, le logo glisse
    vers sa place (gros logo de l'accueil, sinon celui de l'en-tête) pendant que le fond s'efface.
    Un appui ou une touche passe directement à la fin. */
 function playIntro() {
@@ -153,13 +166,7 @@ function playIntro() {
     }
     anims[0].finished.then(end, end);
   };
-  const fill = bar.firstElementChild;
-  Promise.allSettled([...logo.getAnimations(), ...fill.getAnimations()].map((a) => a.finished)).then(() => {
-    if (!intro.isConnected) return;
-    anims = [fill.animate([{ transform: getComputedStyle(fill).transform }, { transform: 'none' }], { duration: 250,
-      easing: easeOut, fill: 'forwards' })];
-    anims[0].finished.then(leave, () => {});
-  });
+  Promise.allSettled([...logo.getAnimations().map((a) => a.finished), introBar]).then(leave);
 }
 
 function showLoadError(error) {

@@ -4028,7 +4028,7 @@ form label.chk span::after {
   box-shadow: 0 0 0 1px var(--line);
   animation: intro-logo 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-/* barre de chargement : avance régulièrement jusqu'à 90 %, attend la page s'il le faut, puis main.js la termine */
+/* barre de chargement : vide au départ, main.js la remplit une fois le logo affiché (startIntroBar) */
 .ibar {
   position: relative;
   width: 132px;
@@ -4043,15 +4043,7 @@ form label.chk span::after {
   height: 100%;
   background: var(--ink);
   transform-origin: left;
-  animation: chargement 1s linear 0.2s both;
-}
-@keyframes chargement {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(0.9);
-  }
+  transform: scaleX(0);
 }
 @keyframes intro-logo {
   from {
