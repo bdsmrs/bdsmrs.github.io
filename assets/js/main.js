@@ -1,21 +1,23 @@
 /* Point d'entrée du site : lit le contenu, dessine les pages, branche les interactions.
    Ordre des modules : util → i18n → content → … → main (voir README). */
-import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=923d418547';
-import { $ } from './util.js?v=923d418547';
-import { state, site } from './state.js?v=923d418547';
-import { loadContent } from './content.js?v=923d418547';
-import { renderNav, initNavigation, startRouting, initSwipeBack, refreshCurrentPage, showTab, showDetail } from './navigation.js?v=923d418547';
-import { renderItemLists } from './cards.js?v=923d418547';
-import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=923d418547';
-import { renderAgenda } from './agenda.js?v=923d418547';
-import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=923d418547';
-import { renderLegal } from './legal.js?v=923d418547';
-import { renderPrices, fillSportLists, updateFormRules, initLicenceForm, initFormSteps } from './licence.js?v=923d418547';
-import { initGalleries } from './gallery.js?v=923d418547';
-import { initPartners } from './partners.js?v=923d418547';
-import { initDetail } from './detail.js?v=923d418547';
-import { initActions } from './actions.js?v=923d418547';
-import { hooks } from './hooks.js?v=923d418547';
+import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=af8692e4b9';
+import { $ } from './util.js?v=af8692e4b9';
+import { state, site } from './state.js?v=af8692e4b9';
+import { loadContent } from './content.js?v=af8692e4b9';
+import { renderNav, initNavigation, startRouting, initSwipeBack, refreshCurrentPage, showTab,
+  showDetail } from './navigation.js?v=af8692e4b9';
+import { renderItemLists } from './cards.js?v=af8692e4b9';
+import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=af8692e4b9';
+import { renderAgenda } from './agenda.js?v=af8692e4b9';
+import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=af8692e4b9';
+import { renderLegal } from './legal.js?v=af8692e4b9';
+import { renderPrices, fillSportLists, updateFormRules, initLicenceForm,
+  initFormSteps } from './licence.js?v=af8692e4b9';
+import { initGalleries } from './gallery.js?v=af8692e4b9';
+import { initPartners } from './partners.js?v=af8692e4b9';
+import { initDetail } from './detail.js?v=af8692e4b9';
+import { initActions } from './actions.js?v=af8692e4b9';
+import { hooks } from './hooks.js?v=af8692e4b9';
 
 const CONTENT_FILES = ['accueil', 'agenda', 'sports', 'projets', 'mandat-bds'];
 const OPTIONAL_FILES = ['agenda']; // un agenda vide ou absent ne bloque pas le site
@@ -57,7 +59,7 @@ function start(content) {
   hooks.setLanguage = setLanguageAndRender;
   initNavigation();
   $('lang').onclick = () => setLanguageAndRender(lang === 'en' ? 'fr' : 'en');
-  document.querySelectorAll('option').forEach((o) => { if (!o.hasAttribute('value')) o.setAttribute('value', o.textContent); });
+  document.querySelectorAll('option:not([value])').forEach((o) => o.setAttribute('value', o.textContent));
   const home = loadContent(content);
   homeContent = home;
   renderHomeBlocks(home);
@@ -94,20 +96,78 @@ function exposeTestApi() {
       show: (id) => showDetail(id),
       setLang: (l) => setLanguageAndRender(l),
       ids: () => site.items.map((item) => item.id),
-      state: () => ({ tab: state.tab, detail: state.detailId, mode: state.sportsMode, filter: state.agendaFilter, lang }),
+      state: () => ({ tab: state.tab, detail: state.detailId, mode: state.sportsMode, filter:
+        state.agendaFilter, lang }),
     },
   };
 }
 
 function reveal() {
   document.documentElement.classList.remove('cload');
+  playIntro();
+}
+
+/* Ouverture du site, une fois par visite : la barre finit de se remplir quand la page est prête, puis le logo glisse
+   vers sa place (gros logo de l'accueil, sinon celui de l'en-tête) pendant que le fond s'efface.
+   Un appui ou une touche passe directement à la fin. */
+function playIntro() {
+  const intro = $('intro');
+  if (!intro) return;
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem('bdsintro') === '1';
+    sessionStorage.setItem('bdsintro', '1');
+  } catch (e) { /* stockage bloqué (navigation privée) : l'animation se joue */ }
+  const target = state.tab === 'accueil' && !state.detailId ? $('hlogo') : document.querySelector('header img');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let anims = [];
+  const end = () => {
+    anims.forEach((a) => a.finish());
+    target.style.visibility = '';
+    intro.remove();
+  };
+  if (seen) return end();
+  if (!reduce) target.style.visibility = 'hidden';
+  intro.addEventListener('pointerdown', end);
+  addEventListener('keydown', end, { once: true });
+  const logo = intro.querySelector('img');
+  const bar = intro.querySelector('.ibar');
+  const fade = [{ opacity: 1 }, { opacity: 0 }];
+  const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const leave = () => {
+    if (!intro.isConnected) return;
+    const a = logo.getBoundingClientRect();
+    const b = target.getBoundingClientRect();
+    if (reduce || !b.width) {
+      anims = [intro.animate(fade, { duration: 250, easing: easeOut, fill: 'forwards' })];
+    } else {
+      const dx = b.x + b.width / 2 - a.x - a.width / 2;
+      const dy = b.y + b.height / 2 - a.y - a.height / 2;
+      const move = `translate(${dx}px, ${dy}px) scale(${b.width / a.width})`;
+      anims = [
+        logo.animate([{ transform: 'none' }, { transform: move }], { duration: 700, easing:
+          'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' }),
+        intro.firstElementChild.animate(fade, { duration: 520, easing: easeOut, fill: 'forwards' }),
+        bar.animate(fade, { duration: 200, easing: easeOut, fill: 'forwards' }),
+      ];
+    }
+    anims[0].finished.then(end, end);
+  };
+  const fill = bar.firstElementChild;
+  Promise.allSettled([...logo.getAnimations(), ...fill.getAnimations()].map((a) => a.finished)).then(() => {
+    if (!intro.isConnected) return;
+    anims = [fill.animate([{ transform: getComputedStyle(fill).transform }, { transform: 'none' }], { duration: 250,
+      easing: easeOut, fill: 'forwards' })];
+    anims[0].finished.then(leave, () => {});
+  });
 }
 
 function showLoadError(error) {
   console.error('Contenu du site introuvable :', error);
   reveal();
   const main = document.querySelector('main');
-  if (main) main.innerHTML = '<p class="lead load-error">Le site n’a pas pu charger son contenu. Recharge la page dans un instant.</p>';
+  const message = 'Le site n’a pas pu charger son contenu. Recharge la page dans un instant.';
+  if (main) main.innerHTML = `<p class="lead load-error">${message}</p>`;
 }
 
 function fetchContent() {

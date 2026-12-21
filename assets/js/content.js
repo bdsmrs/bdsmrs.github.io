@@ -1,16 +1,17 @@
 /* Lecture du contenu (fichiers content/*.json, modifiés avec Pages CMS) → modèle du site.
    Tous les textes sont échappés ici, une fois pour toutes : le reste du code les insère tels quels.
    Chaque texte traduisible devient un champ bilingue { fr, en }. */
-import { escapeHtml, unescapeHtml, safeUrl, toIdentifier, instagramHandle } from './util.js?v=923d418547';
-import { addTranslation, longDate } from './i18n.js?v=923d418547';
-import { themeFromColors } from './themes.js?v=923d418547';
-import { site } from './state.js?v=923d418547';
-import { IMAGE_SIZES } from './image-sizes.js?v=923d418547';
+import { escapeHtml, unescapeHtml, safeUrl, toIdentifier, instagramHandle } from './util.js?v=af8692e4b9';
+import { addTranslation, longDate } from './i18n.js?v=af8692e4b9';
+import { themeFromColors } from './themes.js?v=af8692e4b9';
+import { site } from './state.js?v=af8692e4b9';
+import { IMAGE_SIZES } from './image-sizes.js?v=af8692e4b9';
 
 /** Proportion hauteur / largeur de chaque image connue (sert à équilibrer les galeries). */
 export const imageRatios = {};
 
-const DAY_NUMBERS = { lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6, dimanche: 7, 'week-end': 8, weekend: 8 };
+const DAY_NUMBERS = { lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6, dimanche: 7,
+  'week-end': 8, weekend: 8 };
 // « Cadrage dans la galerie » du CMS → classe CSS de la photo
 const PHOTO_FIT = { '': 'wm', 'photo entière': 'wm', 'recadrée': '', 'recadrée (portrait)': 'tall' };
 const CROPPED_RATIO = 0.67;
@@ -27,13 +28,15 @@ const isoDay = (v) => (v ? String(v).slice(0, 10) : '');
 function trainingSlots(list) {
   return (list || [])
     .filter((e) => e && DAY_NUMBERS[String(e.jour || '').toLowerCase()])
-    .map((e) => ({ day: DAY_NUMBERS[String(e.jour).toLowerCase()], start: escapeHtml(e.debut), end: escapeHtml(e.fin), place: escapeHtml(e.lieu) }));
+    .map((e) => ({ day: DAY_NUMBERS[String(e.jour).toLowerCase()], start: escapeHtml(e.debut), end:
+      escapeHtml(e.fin), place: escapeHtml(e.lieu) }));
 }
 
 function photoList(list) {
   const photos = (list || [])
     .filter((p) => p && p.image)
-    .map((p) => ({ src: safeUrl(p.image), caption: escapeHtml(p.legende), fit: PHOTO_FIT[String(p.cadrage || '').toLowerCase()] ?? 'wm' }));
+    .map((p) => ({ src: safeUrl(p.image), caption: escapeHtml(p.legende), fit: PHOTO_FIT[String(p.cadrage ||
+      '').toLowerCase()] ?? 'wm' }));
   for (const p of photos) if (p.fit === '') imageRatios[p.src] = CROPPED_RATIO;
   return photos;
 }
@@ -61,7 +64,8 @@ function readSport(raw) {
     instagram: raw.instagram ? instagramHandle(raw.instagram) : '',
     theme: themeFromColors(id, raw.couleurs),
     teams: teams.length
-      ? teams.map((e) => ({ name: escapeHtml(e.nom), gender: escapeHtml(e.genre), logo: url(e.logo), instagram: e.instagram ? instagramHandle(e.instagram) : '' }))
+      ? teams.map((e) => ({ name: escapeHtml(e.nom), gender: escapeHtml(e.genre), logo: url(e.logo), instagram:
+        e.instagram ? instagramHandle(e.instagram) : '' }))
       : null,
     training: trainingSlots(raw.entrainements),
     trainingTitle: '',
@@ -98,7 +102,8 @@ function readProjectBoard(raw) {
     const personGroups = groups
       .map((g) => ({ name: bi(g.nom, g.nom_en), people: (g.membres || []).filter((m) => m && m.nom).map(member) }))
       .filter((g) => g.people.length);
-    return { ...base, layout: 'persons', fullPhotos: true, groups: personGroups, people: personGroups.flatMap((g) => g.people) };
+    return { ...base, layout: 'persons', fullPhotos: true, groups: personGroups, people:
+      personGroups.flatMap((g) => g.people) };
   }
   const groupList = groups.map((g) => ({
     name: bi(g.nom, g.nom_en),
@@ -140,9 +145,11 @@ function readProject(raw) {
     trainingTitle: raw.horaires_titre && raw.horaires_titre !== 'Entraînements' ? escapeHtml(raw.horaires_titre) : '',
     word: readWord(raw.mot || {}),
     board: readProjectBoard(raw.mandat || {}),
-    pastBoards: (raw.anciens_mandats || []).filter(Boolean).map(readProjectBoard).filter(Boolean), // le plus récent en premier
+    pastBoards: (raw.anciens_mandats || []).filter(Boolean).map(readProjectBoard).filter(Boolean),
+      // le plus récent en premier
     events: (raw.evenements || []).filter((e) => e && e.titre).map((e) => ({
-      title: escapeHtml(e.titre), type: bi(e.type, e.type_en), description: bi(e.description, e.description_en), photo: url(e.photo),
+      title: escapeHtml(e.titre), type: bi(e.type, e.type_en), description: bi(e.description,
+        e.description_en), photo: url(e.photo),
     })),
     awards: readAwards(raw.palmares || {}),
     heroPhoto: heroPhoto(raw),
@@ -156,7 +163,8 @@ function readPastBdsBoards(list) {
     .filter((b) => b && (b.membres || []).some((m) => m && m.nom))
     .map((b) => ({
       title: escapeHtml(b.titre || 'Mandat'),
-      members: b.membres.filter((m) => m && m.nom).map((m) => ({ name: escapeHtml(m.nom), role: bi(m.role, m.role_en), photo: url(m.photo) })),
+      members: b.membres.filter((m) => m && m.nom).map((m) => ({ name: escapeHtml(m.nom), role: bi(m.role,
+        m.role_en), photo: url(m.photo) })),
     }));
 }
 

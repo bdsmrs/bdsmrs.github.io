@@ -1,8 +1,8 @@
 /* Prise de licence : formulaire (en 3 étapes sur téléphone), règles des champs,
    puis récapitulatif à envoyer soi-même par e-mail (rien n'est enregistré sur le site). */
-import { t, addTranslationHtml } from './i18n.js?v=923d418547';
-import { $, escapeHtml, unescapeHtml, safeUrl, isMobileLayout } from './util.js?v=923d418547';
-import { site } from './state.js?v=923d418547';
+import { t, addTranslationHtml } from './i18n.js?v=af8692e4b9';
+import { $, escapeHtml, unescapeHtml, safeUrl, isMobileLayout } from './util.js?v=af8692e4b9';
+import { site } from './state.js?v=af8692e4b9';
 
 const DEFAULT_SEASON = '2026-2027'; // si le CMS ne précise pas la saison (Accueil > Licence > Saison)
 const DEFAULT_EMAIL = 'bdsmarseille@kedgebs.com';
@@ -50,7 +50,8 @@ export function fillSportLists() {
     if (!select) continue;
     const current = select.value;
     const sports = site.items.filter((x) => x.category === 'indiv' || x.category === 'co').map((x) => x.name.fr);
-    select.innerHTML = `<option value="">${t('Sélectionner…')}</option>` + sports.map((s) => `<option value="${s}">${t(s)}</option>`).join('') + `<option value="${OTHER}">${t('Autre…')}</option>`;
+    select.innerHTML = `<option value="">${t('Sélectionner…')}</option>` + sports.map((s) => `<option ` +
+      `value="${s}">${t(s)}</option>`).join('') + `<option value="${OTHER}">${t('Autre…')}</option>`;
     if ([...select.options].some((o) => o.value === current)) select.value = current;
   }
 }
@@ -80,8 +81,10 @@ function submit(e) {
   if (!form.reportValidity()) return;
   const v = (name) => form[name].value.trim();
   const files = [];
-  if (form.statut.value === STUDENT && form.scol.files[0]) files.push('Certificat de scolarité : ' + form.scol.files[0].name);
-  if ((form.sport.value === BOXING || form.sport2.value === BOXING) && form.medical.files[0]) files.push('Certificat médical : ' + form.medical.files[0].name);
+  if (form.statut.value === STUDENT &&
+    form.scol.files[0]) files.push('Certificat de scolarité : ' + form.scol.files[0].name);
+  if ((form.sport.value === BOXING || form.sport2.value === BOXING) &&
+    form.medical.files[0]) files.push('Certificat médical : ' + form.medical.files[0].name);
   const body = [
     `Demande de licence BDS ${season}`,
     '',
@@ -105,7 +108,8 @@ function submit(e) {
     'Pièces jointes : ' + (files.length ? files.map((x) => x.split(' : ')[0]).join(', ') : 'aucune'),
   ].join('\n');
   $('recap').textContent = body;
-  $('mailto').href = `mailto:${email}?subject=` + encodeURIComponent(`Licence BDS ${season} - ${v('prenom')} ${v('nom')}`) + '&body=' + encodeURIComponent(body);
+  $('mailto').href = `mailto:${email}?subject=` + encodeURIComponent(`Licence BDS ${season} ` +
+    `- ${v('prenom')} ${v('nom')}`) + '&body=' + encodeURIComponent(body);
   $('files').innerHTML = '';
   (files.length ? files : ['Aucune pièce jointe nécessaire']).forEach((line) => {
     const li = document.createElement('li');
@@ -176,7 +180,7 @@ export function initLicenceForm() {
   $('copy').onclick = async () => {
     try {
       await navigator.clipboard.writeText($('recap').textContent);
-      $('copy').textContent = unescapeHtml(t('Copié !'));
+      $('copy').textContent = unescapeHtml(t('Copié'));
     } catch (e) {
       $('copy').textContent = unescapeHtml(t('Copie impossible : sélectionne le texte ci-dessous'));
     }

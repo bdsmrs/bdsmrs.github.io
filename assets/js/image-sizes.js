@@ -1,5 +1,5 @@
-/* Fichier créé automatiquement par outils/build.py : largeur et hauteur de chaque image du dossier img/.
-   Ne pas modifier à la main. */
+/* Fichier créé automatiquement par outils/build.py :
+   largeur et hauteur de chaque image du dossier img/. Ne pas modifier à la main. */
 export const IMAGE_SIZES = {
   "img/0bd39d83f9.webp": [720, 960],
   "img/0f0c988958.webp": [720, 960],

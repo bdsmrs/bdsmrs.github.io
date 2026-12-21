@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=923d418547';
-import { $, isMobileLayout, ICONS } from './util.js?v=923d418547';
-import { state, findItem } from './state.js?v=923d418547';
-import { applyTheme } from './themes.js?v=923d418547';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=923d418547';
-import { hooks } from './hooks.js?v=923d418547';
+import { t, lang } from './i18n.js?v=af8692e4b9';
+import { $, isMobileLayout, ICONS } from './util.js?v=af8692e4b9';
+import { state, findItem } from './state.js?v=af8692e4b9';
+import { applyTheme } from './themes.js?v=af8692e4b9';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=af8692e4b9';
+import { hooks } from './hooks.js?v=af8692e4b9';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -26,8 +26,10 @@ export function renderNav() {
     '<i class="bub"></i>' +
     TABS.map((tab) =>
       tab.id === 'accueil'
-        ? `<button data-t="accueil" data-act="go" data-id="accueil" aria-label="${t('Accueil')}" title="${t('Accueil')}">${ICONS.home}</button>`
-        : `<button data-t="${tab.id}" data-act="go" data-id="${tab.id}"><span class="lt">${t(tab.label)}</span><span class="sh">${t(tab.short)}</span></button>`,
+        ? `<button data-t="accueil" data-act="go" data-id="accueil" aria-label="${t('Accueil')}" ` +
+          `title="${t('Accueil')}">${ICONS.home}</button>`
+        : `<button data-t="${tab.id}" data-act="go" data-id="${tab.id}"><span class="lt">${t(tab.label)}</span>` +
+          `<span class="sh">${t(tab.short)}</span></button>`,
     ).join('');
 }
 
@@ -95,7 +97,9 @@ function overlayHeader() {
   if (!top) return;
   const header = document.createElement('div');
   header.className = 'top dtop';
-  header.innerHTML = `<img src="${top.querySelector('img').src}" alt="Logo BDS Kedge Marseille" data-act="go" data-id="accueil"><b class="brand">BDS Kedge Marseille</b><button class="lang dlang" type="button" data-l="${lang}" aria-label="Langue / Language"><span>FR</span><span>EN</span></button>`;
+  header.innerHTML = `<img src="${top.querySelector('img').src}" alt="Logo BDS Kedge Marseille" data-act="go" ` +
+    `data-id="accueil"><b class="brand">BDS Kedge Marseille</b><button class="lang dlang" type="button" ` +
+    `data-l="${lang}" aria-label="Langue / Language"><span>FR</span><span>EN</span></button>`;
   header.querySelector('.dlang').onclick = () => hooks.setLanguage(lang === 'en' ? 'fr' : 'en');
   detail.prepend(header);
   header.style.marginBottom = $('nav').offsetHeight + 14 + 'px'; // place de la barre sous le logo de la fiche
@@ -103,10 +107,10 @@ function overlayHeader() {
 }
 
 /* La barre au-dessus d'une fiche en surimpression.
-   La barre est « collante » (position: sticky) : sur une page normale, elle part sous le logo puis reste collée en haut
-   quand on défile. Sur une fiche en surimpression, c'est la fiche qui défile, pas la page du dessous : la barre ne le
-   voit pas. On la décale donc (un seul translateY) pour qu'elle se place comme si la page avait défilé autant que la
-   fiche. La page du dessous n'est jamais déplacée. */
+   La barre est « collante » (position: sticky) : sur une page normale, elle part sous le logo puis reste
+   collée en haut quand on défile. Sur une fiche en surimpression, c'est la fiche qui défile, pas la page du
+   dessous : la barre ne le voit pas. On la décale donc (un seul translateY) pour qu'elle se place comme si la
+   page avait défilé autant que la fiche. La page du dessous n'est jamais déplacée. */
 let navShift = 0;
 
 function placeNavOverSheet() {
@@ -116,7 +120,8 @@ function placeNavOverSheet() {
   if (overlayOpen()) {
     const logoRow = document.querySelector('header .top');
     const style = getComputedStyle(nav);
-    const startTop = logoRow.offsetTop + logoRow.offsetHeight + parseFloat(style.marginTop); // sous le logo, en haut de page
+    // sous le logo, en haut de page
+    const startTop = logoRow.offsetTop + logoRow.offsetHeight + parseFloat(style.marginTop);
     const stuckTop = parseFloat(style.top); // collée en haut de l'écran
     const topFor = (scrolled) => Math.max(stuckTop, startTop - scrolled);
     shift = topFor($('detail').scrollTop) - topFor(scrollY);
@@ -287,7 +292,8 @@ export function initNavigation() {
   addEventListener('load', placeNav);
   const onScroll = () => { updateBackButton(); placeNavOverSheet(); };
   $('detail').addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('scroll', onScroll, { passive: true }); // un doigt tiré sur la barre fait défiler la page du dessous
+  // un doigt tiré sur la barre fait défiler la page du dessous
+  addEventListener('scroll', onScroll, { passive: true });
   $('fback').onclick = () => {
     showTab(state.tab);
     updateBackButton();

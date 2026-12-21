@@ -1,19 +1,26 @@
 /* Agenda : événements à venir (les dates passées disparaissent seules), aperçu sur l'accueil,
-   liste filtrable dans « L'asso », « Prochains matchs » sur les pages sports et « Billetterie ouverte » sur les projets. */
-import { t, isEnglish, locale } from './i18n.js?v=923d418547';
-import { $, pad2, dateAtNoon, daysUntil, ICONS, escapeHtml, unescapeHtml, toIdentifier } from './util.js?v=923d418547';
-import { state, site, findItem } from './state.js?v=923d418547';
-import { agendaColor } from './themes.js?v=923d418547';
-import { showTab } from './navigation.js?v=923d418547';
+   liste filtrable dans « L'asso », « Prochains matchs » sur les pages sports
+   et « Billetterie ouverte » sur les projets. */
+import { t, isEnglish, locale } from './i18n.js?v=af8692e4b9';
+import { $, pad2, dateAtNoon, daysUntil, ICONS, escapeHtml, unescapeHtml, toIdentifier } from './util.js?v=af8692e4b9';
+import { state, site, findItem } from './state.js?v=af8692e4b9';
+import { agendaColor } from './themes.js?v=af8692e4b9';
+import { showTab } from './navigation.js?v=af8692e4b9';
 
 /** Événements pas encore terminés, du plus proche au plus lointain. */
+/** « 20h15 » → 1215 minutes ; sans heure → -1 (l'événement de la journée passe en premier). */
+const minutes = (time) => {
+  const m = /(\d{1,2})\s*h\s*(\d{0,2})/i.exec(time || '');
+  return m ? m[1] * 60 + Number(m[2] || 0) : -1;
+};
+
 export function upcomingEvents() {
   return site.agenda
     .filter((e) => {
       const days = daysUntil(e.end || e.start);
       return days !== null && days >= 0;
     })
-    .sort((a, b) => (a.start < b.start ? -1 : 1));
+    .sort((a, b) => a.start.localeCompare(b.start) || minutes(a.time) - minutes(b.time));
 }
 
 function ownerLabel(owner) {
@@ -30,7 +37,8 @@ const monthShort = (iso) => format(iso, { month: 'short' }).replace('.', '');
 function whenText(e) {
   if (e.end) {
     const sameMonth = dateAtNoon(e.start).getMonth() === dateAtNoon(e.end).getMonth();
-    return format(e.start, { weekday: 'short', day: 'numeric', month: sameMonth ? undefined : 'short' }) + ' → ' + format(e.end, { weekday: 'short', day: 'numeric', month: 'short' });
+    return format(e.start, { weekday: 'short', day: 'numeric', month: sameMonth ? undefined :
+      'short' }) + ' → ' + format(e.end, { weekday: 'short', day: 'numeric', month: 'short' });
   }
   return format(e.start, { weekday: 'long', day: 'numeric', month: 'long' }) + (e.time ? ' · ' + e.time : '');
 }
@@ -54,8 +62,15 @@ function eventItemHtml(e, compact) {
   const twoMonths = e.end && dateAtNoon(e.end).getMonth() !== date.getMonth();
   const month = monthShort(e.start) + (twoMonths ? '–' + monthShort(e.end) : '');
   const weekday = format(e.start, { weekday: 'short' }).replace('.', '');
-  const ticket = e.ticketUrl ? `<a class="agtk" href="${e.ticketUrl}" target="_blank" rel="noopener" data-act="none">${t('Billetterie')} <span aria-hidden="true">↗</span></a>` : '';
-  return `<div class="agi${compact ? ' mini' : ''}${linked ? ' lnk' : ''}" style="--c:${agendaColor(e.owner)}"${linked ? ` role="link" tabindex="0" data-act="show" data-id="${e.owner}"` : ''}><div class="agd${twoMonths ? ' am2' : ''}"><span>${weekday}</span><b>${day}</b><span>${month}</span></div><div class="agt"><h5>${e.name}</h5><p><span class="agc">${ownerLabel(e.owner)}</span>${compact ? '' : `<span class="agw">${whenText(e)}</span>`}</p>${soon || ticket ? `<div class="agx">${soon ? `<em class="ags">${soon}</em>` : ''}${ticket}</div>` : ''}</div>${linked ? ICONS.chevronRight : ''}</div>`;
+  const ticket = e.ticketUrl ? `<a class="agtk" href="${e.ticketUrl}" target="_blank" rel="noopener" ` +
+    `data-act="none">${t('Billetterie')} <span aria-hidden="true">↗</span></a>` : '';
+  return `<div class="agi${compact ? ' mini' : ''}${linked ? ' lnk' :
+    ''}" style="--c:${agendaColor(e.owner)}"${linked ?
+    ` role="link" tabindex="0" data-act="show" data-id="${e.owner}"` : ''}><div class="agd${twoMonths ? ' am2' :
+    ''}"><span>${weekday}</span><b>${day}</b><span>${month}</span></div><div class="agt"><h5>${e.name}</h5><p>` +
+    `<span class="agc">${ownerLabel(e.owner)}</span>${compact ? '' :
+    `<span class="agw">${whenText(e)}</span>`}</p>${soon || ticket ? `<div class="agx">${soon ?
+    `<em class="ags">${soon}</em>` : ''}${ticket}</div>` : ''}</div>${linked ? ICONS.chevronRight : ''}</div>`;
 }
 
 /** Dessine l'aperçu de l'accueil (4 prochains) et l'agenda complet de « L'asso ». */
@@ -69,8 +84,12 @@ export function renderAgenda() {
   const box = $('agenda');
   if (!box) return;
   const owners = [...new Set(upcoming.map((e) => e.owner).filter((o) => o !== 'all'))];
-  const list = upcoming.filter((e) => state.agendaFilter === 'tous' || e.owner === state.agendaFilter || e.owner === 'all');
-  let html = `<div class="agf">${['tous', ...owners].map((o) => `<button type="button" class="${state.agendaFilter === o ? 'on' : ''}" style="--c:${agendaColor(o)}" data-act="agf" data-id="${o}">${o === 'tous' ? t('Tout') : ownerLabel(o)}</button>`).join('')}</div>`;
+  const list = upcoming.filter((e) => state.agendaFilter === 'tous' ||
+    e.owner === state.agendaFilter || e.owner === 'all');
+  let html = `<div class="agf">${['tous',
+    ...owners].map((o) => `<button type="button" class="${state.agendaFilter === o ? 'on' :
+    ''}" style="--c:${agendaColor(o)}" data-act="agf" data-id="${o}">${o === 'tous' ? t('Tout') :
+    ownerLabel(o)}</button>`).join('')}</div>`;
   if (!list.length) html += `<p class="agempty">${t('Aucun événement prévu pour le moment.')}</p>`;
   let month = '';
   for (const e of list) {
@@ -105,11 +124,13 @@ export function goToAgenda() {
   setAgendaOpen(true);
   setTimeout(() => {
     const title = $('agenda-t');
-    if (title) window.scrollTo({ top: title.getBoundingClientRect().top + scrollY - (innerWidth <= 760 ? 80 : 110), behavior: 'smooth' });
+    if (title) window.scrollTo({ top: title.getBoundingClientRect().top + scrollY - (innerWidth <= 760 ? 80 :
+      110), behavior: 'smooth' });
   }, 300);
 }
 
-const dateBadge = (e) => `<span class="tixd"><b>${pad2(dateAtNoon(e.start).getDate())}</b>${monthShort(e.start)}</span>`;
+const dateBadge = (e) => `<span class="tixd">` +
+  `<b>${pad2(dateAtNoon(e.start).getDate())}</b>${monthShort(e.start)}</span>`;
 
 /* ---------- matchs sur la page d'un sport ----------
    Un match va dans la carte de l'équipe dont le nom figure dans le nom du match (« Baskolettes vs Centrale »).
@@ -132,7 +153,8 @@ export function sportMatches(itemId, teams) {
   return { teams: keyed, others };
 }
 
-/** « vs Centrale Marseille » quand le nom du match est « Équipe vs Adversaire » (ou l'inverse), sinon le nom tel quel. */
+/** « vs Centrale Marseille » quand le nom du match est « Équipe vs Adversaire » (ou l'inverse),
+    sinon le nom tel quel. */
 function opponentText(e, key) {
   const sides = unescapeHtml(e.name).split(/\s+(?:vs\.?|contre|[-–—])\s+/i);
   if (!key || sides.length !== 2) return e.name;
@@ -144,27 +166,34 @@ function opponentText(e, key) {
 /** « Lun 23 nov · 21h », ou « Aujourd'hui · 20h » / « Demain · 20h ». */
 function matchWhen(e) {
   const days = daysUntil(e.start);
-  const day = days === 0 ? t("Aujourd'hui") : days === 1 ? t('Demain') : format(e.start, { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+  const day = days === 0 ? t("Aujourd'hui") : days === 1 ? t('Demain') : format(e.start, { weekday: 'short', day:
+    'numeric', month: 'short' }).replace(/\./g, '');
   return day + (e.time ? ' · ' + e.time : '');
 }
 
 function matchRowHtml(e, key) {
   const soon = daysUntil(e.start) <= 1;
-  const ticket = e.ticketUrl ? `<a class="mtk" href="${e.ticketUrl}" target="_blank" rel="noopener">${t('Billetterie')} <span aria-hidden="true">↗</span></a>` : '';
-  return `<div class="mt${soon ? ' now' : ''}"><span class="mtd">${matchWhen(e)}</span><b class="mto">${opponentText(e, key)}</b>${e.place ? `<span class="mtp">${e.place}</span>` : ''}${ticket}</div>`;
+  const ticket = e.ticketUrl ? `<a class="mtk" href="${e.ticketUrl}" target="_blank" ` +
+    `rel="noopener">${t('Billetterie')} <span aria-hidden="true">↗</span></a>` : '';
+  return `<div class="mt${soon ? ' now' : ''}"><span class="mtd">${matchWhen(e)}</span>` +
+    `<b class="mto">${opponentText(e, key)}</b>${e.place ?
+    `<span class="mtp">${e.place}</span>` : ''}${ticket}</div>`;
 }
 
 /** Dans la carte d'une équipe : ses 3 prochains matchs (et un lien vers l'agenda s'il y en a plus). */
 export function teamMatchesHtml(team, itemId) {
   if (!team || !team.list.length) return '';
-  const more = team.list.length > MAX_TEAM_MATCHES ? `<button type="button" class="mtall" data-act="goAg" data-id="${itemId}">${t("Voir tout l'agenda")} <span aria-hidden="true">→</span></button>` : '';
-  return `<div class="mts"><span class="mth">${t('Prochains matchs')}</span><div class="mtl">${team.list.slice(0, MAX_TEAM_MATCHES).map((e) => matchRowHtml(e, team.key)).join('')}</div>${more}</div>`;
+  const more = team.list.length > MAX_TEAM_MATCHES ? `<button type="button" class="mtall" data-act="goAg" ` +
+    `data-id="${itemId}">${t("Voir tout l'agenda")} <span aria-hidden="true">→</span></button>` : '';
+  return `<div class="mts"><span class="mth">${t('Prochains matchs')}</span><div class="mtl">${team.list.slice(0,
+    MAX_TEAM_MATCHES).map((e) => matchRowHtml(e, team.key)).join('')}</div>${more}</div>`;
 }
 
 /** Page d'un sport : « Prochains matchs » qui ne sont rattachés à aucune équipe (rien s'il n'y en a pas). */
 export function otherMatchesHtml(list) {
   if (!list.length) return '';
-  return `<div class="blk"><h3>${t('Prochains matchs')}</h3><div class="card mtc"><div class="mtl">${list.map((e) => matchRowHtml(e, '')).join('')}</div></div></div>`;
+  return `<div class="blk"><h3>${t('Prochains matchs')}</h3><div class="card mtc">` +
+    `<div class="mtl">${list.map((e) => matchRowHtml(e, '')).join('')}</div></div></div>`;
 }
 
 /** Page d'un projet : « Billetterie ouverte » pour ses événements qui ont un lien. */
@@ -174,7 +203,9 @@ export function openTicketsHtml(itemId) {
   return `<div class="blk tix"><h3>${t('Billetterie ouverte')}</h3><div class="tixl">${list
     .map((e) => {
       const soon = soonText(e);
-      return `<a class="tixi" href="${e.ticketUrl}" target="_blank" rel="noopener">${dateBadge(e)}<span class="tixt"><b>${e.name}</b><i>${whenText(e)}${soon ? ' · ' + soon : ''}</i></span><span class="tixb">${t('Prends ta place')} <span aria-hidden="true">→</span></span></a>`;
+      return `<a class="tixi" href="${e.ticketUrl}" target="_blank" rel="noopener">${dateBadge(e)}<span class="tixt">` +
+        `<b>${e.name}</b><i>${whenText(e)}${soon ? ' · ' + soon : ''}</i></span>` +
+        `<span class="tixb">${t('Prends ta place')} <span aria-hidden="true">→</span></span></a>`;
     })
     .join('')}</div></div>`;
 }

@@ -1,23 +1,26 @@
 /* Accueil : prochain événement (avec compte à rebours), chiffres clés, présentation repliable,
    photos, cartes « Trois univers », contact. Aussi le texte de l'appli KRT (onglet L'asso). */
-import { t, lang, addTranslation, addTranslationHtml, isEnglish, longDateRange } from './i18n.js?v=923d418547';
-import { $, escapeHtml, unescapeHtml, safeUrl, daysUntil, toIdentifier } from './util.js?v=923d418547';
-import { site, findItem } from './state.js?v=923d418547';
-import { upcomingEvents } from './agenda.js?v=923d418547';
-import { IMAGE_SIZES } from './image-sizes.js?v=923d418547';
+import { t, lang, addTranslation, addTranslationHtml, isEnglish, longDateRange } from './i18n.js?v=af8692e4b9';
+import { $, escapeHtml, unescapeHtml, safeUrl, daysUntil, toIdentifier } from './util.js?v=af8692e4b9';
+import { site, findItem } from './state.js?v=af8692e4b9';
+import { upcomingEvents } from './agenda.js?v=af8692e4b9';
+import { IMAGE_SIZES } from './image-sizes.js?v=af8692e4b9';
 
 const REFRESH_EVERY = 10 * 60 * 1000; // le compte à rebours se met à jour toutes les 10 minutes
 
 function countdownHtml(iso, endIso) {
   const days = daysUntil(iso);
   // événement sur plusieurs jours déjà commencé : « En cours » jusqu'à son dernier jour
-  if (days !== null && days < 0 && endIso && daysUntil(endIso) >= 0) return `<span class="necd now">${t('En cours')}</span>`;
+  if (days !== null && days < 0 && endIso &&
+    daysUntil(endIso) >= 0) return `<span class="necd now">${t('En cours')}</span>`;
   if (days === null || days < 0) return '';
-  if (days === 0) return `<span class="necd now">${t("C'est aujourd'hui !")}</span>`;
-  return `<span class="necd" title="${isEnglish() ? days + ' days to go' : 'encore ' + days + ' jours'}"><b>J-${days}</b></span>`;
+  if (days === 0) return `<span class="necd now">${t("C'est aujourd'hui")}</span>`;
+  return `<span class="necd" title="${isEnglish() ? days + ' days to go' : 'encore ' + days + ' jours'}">` +
+    `<b>J-${days}</b></span>`;
 }
 
-/** Photo d'un événement de l'agenda : celle de l'événement du même nom sur la page du projet, sinon une photo du projet. */
+/** Photo d'un événement de l'agenda : celle de l'événement du même nom sur la page du projet,
+    sinon une photo du projet. */
 function agendaEventPhoto(e) {
   const item = findItem(e.owner);
   if (!item || item.category !== 'projets') return '';
@@ -42,18 +45,23 @@ function headlineEvent() {
   });
   if (!next) return { name: '', iso: null, date: null, photo: '', ticketUrl: '' };
   const time = next.time ? ' · ' + next.time : '';
-  const date = { fr: longDateRange(next.start, next.end, 'fr') + time, en: longDateRange(next.start, next.end, 'en') + time };
-  return { name: next.name, iso: next.start, end: next.end, date, photo: agendaEventPhoto(next), ticketUrl: next.ticketUrl };
+  const date = { fr: longDateRange(next.start, next.end, 'fr') + time, en: longDateRange(next.start,
+    next.end, 'en') + time };
+  return { name: next.name, iso: next.start, end: next.end, date, photo: agendaEventPhoto(next),
+    ticketUrl: next.ticketUrl };
 }
 
 export function renderNextEvent() {
   const e = headlineEvent();
   const date = e.date ? `<p class="ned">${e.date[lang] || e.date.fr}</p>` : '';
-  const photo = e.photo ? `<div class="neph"><img class="nebg" src="${e.photo}" alt="" aria-hidden="true"><img decoding="async" src="${e.photo}" alt="${e.name}" data-tall></div>` : '';
+  const photo = e.photo ? `<div class="neph"><img class="nebg" src="${e.photo}" alt="" aria-hidden="true">` +
+    `<img decoding="async" src="${e.photo}" alt="${e.name}" data-tall></div>` : '';
   const ticket = e.ticketUrl
-    ? `<a class="btn nego" href="${e.ticketUrl}" target="_blank" rel="noopener">${t('Prends ta place')} <span aria-hidden="true">→</span></a>`
-    : `<span class="btn nego off" aria-disabled="true">${t('Prends ta place')} · ${t('billetterie bientôt ouverte')}</span>`;
-  $('nev').innerHTML = `<span class="nek">${t('Prochain événement')}</span><h2 class="net">${e.name || t('À annoncer très vite')}</h2><div class="nerow">${date}${countdownHtml(e.iso, e.end)}</div>${photo}${ticket}`;
+    ? `<a class="btn nego" href="${e.ticketUrl}" target="_blank" rel="noopener">${t('Prends ta place')}</a>`
+    : `<span class="btn nego off" aria-disabled="true">${t('Prends ta place')} ` +
+      `· ${t('billetterie bientôt ouverte')}</span>`;
+  $('nev').innerHTML = `<span class="nek">${t('Prochain événement')}</span><h2 class="net">${e.name ||
+    t('À annoncer très vite')}</h2><div class="nerow">${date}${countdownHtml(e.iso, e.end)}</div>${photo}${ticket}`;
 }
 
 /* Cartes « Trois univers » : le texte écrit dans index.html est gardé tant que la liste des sports et
@@ -86,7 +94,8 @@ function updateUniverseCards() {
     const count = card.querySelector('.sp');
     if (count) { count.innerHTML = fr; addTranslationHtml(fr, en); }
     const list = card.querySelector('.sp+p');
-    if (list) { const frList = names(items, false); list.innerHTML = frList; addTranslationHtml(frList, names(items, true)); }
+    if (list) { const frList = names(items,
+      false); list.innerHTML = frList; addTranslationHtml(frList, names(items, true)); }
   });
 }
 
@@ -126,7 +135,8 @@ export function renderHomeBlocks(home) {
     for (let i = 0; i < photos.length; i += 2) {
       html += '<div class="hrow">' + photos.slice(i, i + 2).map((p) => {
         const src = safeUrl(p.image);
-        return `<img loading="lazy" decoding="async" src="${src}" alt="${escapeHtml(p.legende)}" style="--r:${homePhotoRatio(src)}">`;
+        return `<img loading="lazy" decoding="async" src="${src}" alt="${escapeHtml(p.legende)}" ` +
+          `style="--r:${homePhotoRatio(src)}">`;
       }).join('') + '</div>';
     }
     gallery.innerHTML = html;
@@ -147,10 +157,18 @@ export function renderContact(contact) {
   if (!box) return;
   const bare = (v) => String(v || '').replace(/^https?:\/\/(www\.|fr\.)?/, '').replace(/\/$/, '');
   const cards = [];
-  if (contact.email) cards.push(`<a class="card link" href="mailto:${safeUrl(contact.email)}"><h3>E-mail</h3><p class="sp">${escapeHtml(contact.email)}</p><span class="more">Écrire au BDS</span></a>`);
-  if (contact.facebook) cards.push(`<a class="card link" href="${safeUrl(contact.facebook)}" target="_blank" rel="noopener"><h3>Facebook</h3><p class="sp">${escapeHtml(bare(contact.facebook).replace(/^facebook\.com\//, ''))}</p><span class="more">Ouvrir la page</span></a>`);
-  if (contact.instagram) cards.push(`<a class="card link" href="${safeUrl(contact.instagram)}" target="_blank" rel="noopener"><h3>Instagram</h3><p class="sp">@${escapeHtml(bare(contact.instagram).replace(/^instagram\.com\//, ''))}</p><span class="more">Ouvrir le profil</span></a>`);
-  if (contact.linkedin) cards.push(`<a class="card link" href="${safeUrl(contact.linkedin)}" target="_blank" rel="noopener"><h3>LinkedIn</h3><p class="sp">Bureau des Sports Kedge BS</p><span class="more">Ouvrir la page</span></a>`);
+  if (contact.email) cards.push(`<a class="card link" href="mailto:${safeUrl(contact.email)}"><h3>E-mail</h3>` +
+    `<p class="sp">${escapeHtml(contact.email)}</p><span class="more">Écrire au BDS</span></a>`);
+  if (contact.facebook) cards.push(`<a class="card link" href="${safeUrl(contact.facebook)}" target="_blank" ` +
+    `rel="noopener"><h3>Facebook</h3><p class="sp">${escapeHtml(bare(contact.facebook).replace(/^facebook\.com\//,
+    ''))}</p><span class="more">Ouvrir la page</span></a>`);
+  if (contact.instagram) cards.push(`<a class="card link" href="${safeUrl(contact.instagram)}" target="_blank" ` +
+    `rel="noopener"><h3>Instagram</h3>` +
+    `<p class="sp">@${escapeHtml(bare(contact.instagram).replace(/^instagram\.com\//,
+    ''))}</p><span class="more">Ouvrir le profil</span></a>`);
+  if (contact.linkedin) cards.push(`<a class="card link" href="${safeUrl(contact.linkedin)}" target="_blank" ` +
+    `rel="noopener"><h3>LinkedIn</h3><p class="sp">Bureau des Sports Kedge BS</p>` +
+    `<span class="more">Ouvrir la page</span></a>`);
   box.innerHTML = '\n' + cards.join('\n') + '\n';
 }
 

@@ -1,8 +1,8 @@
 /* Galeries photos : colonnes équilibrées (sans recadrer les photos), repli « Voir toutes les photos »,
    et visionneuse plein écran pour les petites photos du mandat (présentation « Pôles compacts »). */
-import { t } from './i18n.js?v=923d418547';
-import { ICONS, isWideScreen } from './util.js?v=923d418547';
-import { imageRatios } from './content.js?v=923d418547';
+import { t } from './i18n.js?v=af8692e4b9';
+import { ICONS, isWideScreen } from './util.js?v=af8692e4b9';
+import { imageRatios } from './content.js?v=af8692e4b9';
 
 const DEFAULT_RATIO = 0.67;
 const FOLDED_AFTER = 6; // au-delà de 6 photos, la galerie est repliée
@@ -14,7 +14,8 @@ export function galleryHtml(photos) {
   return photos
     .map((p, i) => {
       const cls = [i === n - 1 ? lastExtra : '', p.fit].filter(Boolean).join(' ');
-      return `<img loading="lazy" decoding="async"${cls ? ` class="${cls}"` : ''} src="${p.src}" alt="${p.caption}" title="${p.caption}">`;
+      return `<img loading="lazy" decoding="async"${cls ? ` class="${cls}"` :
+        ''} src="${p.src}" alt="${p.caption}" title="${p.caption}">`;
     })
     .join('');
 }
@@ -50,7 +51,8 @@ export function layoutGalleries(root) {
   });
 }
 
-/* Recherche locale (déterministe) de la répartition qui minimise l'écart entre la plus haute et la plus basse colonne. */
+/* Recherche locale (déterministe) de la répartition qui minimise l'écart
+   entre la plus haute et la plus basse colonne. */
 function balanceColumns(ratios, columns) {
   const n = ratios.length;
   let seed = 7;
@@ -126,7 +128,8 @@ function foldGallery(gallery) {
   gallery.querySelectorAll('.gc').forEach((col) => {
     const w = col.getBoundingClientRect().width;
     let y = 0;
-    [...col.children].slice(0, visiblePerColumn).forEach((img) => { y += w * (+img.dataset.r || DEFAULT_RATIO) + gap; });
+    [...col.children].slice(0, visiblePerColumn).forEach((img) => { y += w * (+img.dataset.r ||
+      DEFAULT_RATIO) + gap; });
     height = Math.max(height, y);
   });
   if (!height) return;

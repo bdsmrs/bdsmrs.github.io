@@ -1,7 +1,8 @@
 /* Bandeau des partenaires qui défile (accueil et onglet L'asso).
-   Les logos sont répétés juste assez pour remplir la largeur ; l'animation est en CSS (variable --ph, 40 s par tour).
+   Les logos sont répétés juste assez pour remplir la largeur ;
+   l'animation est en CSS (variable --ph, 40 s par tour).
    Le bandeau s'arrête quand il sort de l'écran. */
-import { site } from './state.js?v=923d418547';
+import { site } from './state.js?v=af8692e4b9';
 
 
 function logosHtml(copy) {
@@ -10,7 +11,8 @@ function logosHtml(copy) {
       const inner = p.logo ? `<img src="${p.logo}" alt="${p.name}" decoding="async">` : p.name;
       const open = p.link ? `a href="${p.link}" target="_blank" rel="noopener"` : 'span';
       const close = p.link ? 'a' : 'span';
-      return `<${open} class="pti${p.square ? ' sq' : ''}${copy ? ' dup' : ''}"${copy ? ' aria-hidden="true"' : ''} title="${p.name}">${inner}</${close}><i class="ptd${copy ? ' dup' : ''}" aria-hidden="true"></i>`;
+      return `<${open} class="pti${p.square ? ' sq' : ''}${copy ? ' dup' : ''}"${copy ? ' aria-hidden="true"' :
+        ''} title="${p.name}">${inner}</${close}><i class="ptd${copy ? ' dup' : ''}" aria-hidden="true"></i>`;
     })
     .join('');
 }
@@ -34,7 +36,8 @@ function setupTrack(track) {
     const copies = Math.max(1, Math.ceil(box / oneSet) + 1);
     let html = logosHtml(false);
     for (let k = 1; k < copies; k++) html += logosHtml(true);
-    track.innerHTML = html + '<b class="ptmk" aria-hidden="true"></b>' + Array(copies).fill(0).map(() => logosHtml(true)).join('');
+    const copiesHtml = Array(copies).fill(0).map(() => logosHtml(true)).join('');
+    track.innerHTML = html + '<b class="ptmk" aria-hidden="true"></b>' + copiesHtml;
     measure();
   };
   track.innerHTML = logosHtml(false);
@@ -54,7 +57,8 @@ function setupTrack(track) {
     }
   }, true);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => entries.forEach((en) => track.classList.toggle('ptoff', !en.isIntersecting))).observe(track.parentElement);
+    new IntersectionObserver((entries) => entries.forEach((en) => track.classList.toggle('ptoff',
+      !en.isIntersecting))).observe(track.parentElement);
   }
   const section = track.closest('section');
   if (section && 'MutationObserver' in window) {

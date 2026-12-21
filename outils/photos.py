@@ -1,4 +1,5 @@
-"""Photos envoyées depuis Pages CMS : redimensionnées et converties en WebP (le robot GitHub le lance à chaque modification).
+"""Photos envoyées depuis Pages CMS : redimensionnées et converties en WebP
+(le robot GitHub le lance à chaque modification).
 
     python3 outils/photos.py
 
@@ -8,7 +9,8 @@ si elle pèse plus de 300 Ko, ou si son plus grand côté dépasse 1600 pixels. 
   - réduite à 1600 pixels au plus, sans recadrage : toute l'image est gardée, filigrane compris ;
   - enregistrée en WebP (transparence gardée pour les logos) et allégée de ses métadonnées, dont la position GPS.
 Les fichiers de content/*.json qui la citent sont mis à jour (img/photo.jpg → img/photo.webp).
-Les images déjà légères ne sont jamais réenregistrées. Les GIF (souvent animés) et SVG ne sont pas touchés.
+Les images déjà légères ne sont jamais réenregistrées, ni un WebP que la compression n'allège presque pas
+(sinon il perdrait un peu de qualité à chaque passage du robot). Les GIF (souvent animés) et SVG ne sont pas touchés.
 """
 import json
 import os
@@ -66,7 +68,8 @@ def replace_references(old, new):
         text = open(p, encoding='utf-8').read()
         out = text
         for ascii_only in (False, True):  # le CMS peut écrire « é » tel quel ou en é
-            out = out.replace(json.dumps('img/' + old, ensure_ascii=ascii_only), json.dumps('img/' + new, ensure_ascii=ascii_only))
+            before, after = (json.dumps('img/' + name, ensure_ascii=ascii_only) for name in (old, new))
+            out = out.replace(before, after)
         if out != text:
             open(p, 'w', encoding='utf-8').write(out)
             changed.append(f)
@@ -85,6 +88,7 @@ def main():
                 if not needs_work(path, original):
                     continue
                 before = os.path.getsize(path)
+                resized = max(original.size) > MAX_SIDE
                 icc = original.info.get('icc_profile')
                 im = ImageOps.exif_transpose(original)
                 has_alpha = im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info)
@@ -96,6 +100,9 @@ def main():
         except Exception as e:  # fichier abîmé ou format inconnu : signalé, le reste continue
             failed.append(f)
             rapport.error('Photos', f'img/{f} : image illisible ({e}). Renvoie-la en JPEG ou en PNG.')
+            continue
+        if ext.lower() == '.webp' and not resized and after > before * 0.9:  # déjà compressée : on garde l'original
+            os.remove(tmp)
             continue
         os.replace(tmp, os.path.join(IMG, name))
         files = []

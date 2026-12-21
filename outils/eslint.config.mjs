@@ -7,10 +7,14 @@ export default [
       sourceType: 'module',
       globals: {
         window: 'readonly', document: 'readonly', navigator: 'readonly', location: 'readonly', history: 'readonly',
-        localStorage: 'readonly', console: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly',
-        requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly', performance: 'readonly', matchMedia: 'readonly',
-        getComputedStyle: 'readonly', addEventListener: 'readonly', scrollTo: 'readonly', scrollY: 'readonly', innerWidth: 'readonly', devicePixelRatio: 'readonly',
-        Intl: 'readonly', NodeFilter: 'readonly', IntersectionObserver: 'readonly', MutationObserver: 'readonly', fetch: 'readonly', Promise: 'readonly',
+        localStorage: 'readonly', sessionStorage: 'readonly', console: 'readonly', setTimeout: 'readonly',
+          clearTimeout: 'readonly', setInterval: 'readonly',
+        requestAnimationFrame: 'readonly', cancelAnimationFrame: 'readonly', performance:
+          'readonly', matchMedia: 'readonly',
+        getComputedStyle: 'readonly', addEventListener: 'readonly', scrollTo: 'readonly', scrollY: 'readonly',
+          innerWidth: 'readonly', devicePixelRatio: 'readonly',
+        Intl: 'readonly', NodeFilter: 'readonly', IntersectionObserver: 'readonly', MutationObserver: 'readonly',
+          fetch: 'readonly', Promise: 'readonly',
       },
     },
     rules: {

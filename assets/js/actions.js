@@ -1,9 +1,9 @@
 /* Actions déclenchées depuis le HTML : <button data-act="nom" data-id="…">.
    Un seul écouteur pour toute la page ; aucune action n'est écrite dans le HTML. */
-import { $ } from './util.js?v=923d418547';
-import { showTab, showDetail } from './navigation.js?v=923d418547';
-import { goToAgenda, setAgendaOpen, setAgendaFilter } from './agenda.js?v=923d418547';
-import { flipCard } from './board.js?v=923d418547';
+import { $ } from './util.js?v=af8692e4b9';
+import { showTab, showDetail } from './navigation.js?v=af8692e4b9';
+import { goToAgenda, setAgendaOpen, setAgendaFilter } from './agenda.js?v=af8692e4b9';
+import { flipCard } from './board.js?v=af8692e4b9';
 
 const toggleFold = (button) => {
   const open = button.getAttribute('aria-expanded') !== 'true';
@@ -15,7 +15,8 @@ const ACTIONS = {
   go: (el) => showTab(el.dataset.id),           // onglet
   show: (el) => showDetail(el.dataset.id),      // fiche sport / projet
   goLic: () => showTab('adhesion'),             // prendre sa licence
-  goAg: (el) => { setAgendaFilter(el.dataset.id || 'tous'); goToAgenda(); }, // agenda (filtré sur un sport si data-id, sinon tout)
+  goAg: (el) => { setAgendaFilter(el.dataset.id || 'tous'); goToAgenda(); },
+    // agenda (filtré sur un sport si data-id, sinon tout)
   flip: (el) => flipCard(el),                   // carte du bureau
   jump: (el) => { const target = $(el.dataset.id); if (target) target.scrollIntoView({ behavior: 'smooth' }); },
   pole: (el) => { const open = el.parentNode.classList.toggle('open'); el.setAttribute('aria-expanded', open); },
@@ -49,6 +50,7 @@ export function initActions() {
   // affiche en portrait : classe « tall » une fois l'image chargée
   document.addEventListener('load', (e) => {
     const img = e.target;
-    if (img.tagName === 'IMG' && img.hasAttribute('data-tall')) img.classList.toggle('tall', img.naturalHeight > img.naturalWidth * 1.1);
+    if (img.tagName === 'IMG' && img.hasAttribute('data-tall')) img.classList.toggle('tall',
+      img.naturalHeight > img.naturalWidth * 1.1);
   }, true);
 }

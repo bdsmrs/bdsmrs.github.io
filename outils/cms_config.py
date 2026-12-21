@@ -67,26 +67,30 @@ def sync(site):
         'label': 'Sport ou projet concerné',
         'type': 'select',
         'description': "Un match choisi avec un sport apparaît aussi sur la page de ce sport (« Prochains matchs »). "
-                       "Un événement d'un projet apparaît sur la page du projet (« Billetterie ouverte » s'il a un lien).",
+                       "Un événement d'un projet apparaît sur la page du projet "
+                       "(« Billetterie ouverte » s'il a un lien).",
         'options': {'values': owners(site), 'placeholder': 'Choisir dans la liste'},
     }
     other = {
         'name': 'projet_autre',
         'label': "Autre (seulement s'il n'est pas dans la liste)",
         'type': 'string',
-        'description': "Pour un sport ou un projet ajouté récemment et pas encore dans la liste : écris son nom. Laisse vide sinon.",
+        'description': "Pour un sport ou un projet ajouté récemment et pas encore dans la liste : "
+                       "écris son nom. Laisse vide sinon.",
     }
     if _field(agenda, 'projet_autre'):
         agenda[[f['name'] for f in agenda].index('projet_autre')] = other
     else:
         agenda.insert(i + 1, other)
-    blocks['agenda']['description'] = ("Les événements passés disparaissent tout seuls. Choisis le sport ou le projet concerné dans la liste : "
+    blocks['agenda']['description'] = ("Les événements passés disparaissent tout seuls. "
+                                       "Choisis le sport ou le projet concerné dans la liste : "
                                        "un match apparaît aussi sur la page de son sport.")
 
     licence = _field(blocks['accueil']['fields'], 'licence')
     if licence and not _field(licence['fields'], 'saison'):
         licence['fields'].insert(0, {'name': 'saison', 'label': 'Saison (ex. 2026-2027)', 'type': 'string',
-                                     'description': "Apparaît dans l'e-mail de demande de licence. À changer chaque été."})
+                                     'description': "Apparaît dans l'e-mail de demande de licence. "
+                                                    "À changer chaque été."})
 
     for name, what in (('sports', 'sport'), ('projets', 'projet')):
         f = _field(blocks[name]['fields'], 'id')
@@ -94,9 +98,11 @@ def sync(site):
         f['required'] = False
         f['description'] = (f"Laisse vide pour un nouveau {what} : il est créé à partir du nom. "
                             f"Ne le change jamais pour un {what} existant (c'est l'adresse de sa page).")
-        f['pattern'] = {'regex': '^[a-z0-9-]*$', 'message': 'Uniquement des lettres minuscules sans accent, des chiffres ou des tirets.'}
+        f['pattern'] = {'regex': '^[a-z0-9-]*$',
+                        'message': 'Uniquement des lettres minuscules sans accent, des chiffres ou des tirets.'}
 
-    out = head + '\n' + yaml.dump(conf, Dumper=_Dumper, allow_unicode=True, sort_keys=False, width=200).replace('\n- name: ', '\n\n- name: ')
+    out = yaml.dump(conf, Dumper=_Dumper, allow_unicode=True, sort_keys=False, width=100)
+    out = head + '\n' + out.replace('\n- name: ', '\n\n- name: ')
     if os.path.exists(master) and out != text:
         open(master, 'w', encoding='utf-8').write(out)
     if out != current:
@@ -107,5 +113,6 @@ def sync(site):
 
 if __name__ == '__main__':
     import sys
-    site = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
+    here = os.path.dirname(os.path.abspath(__file__))
+    site = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(here), 'site')
     print('mis à jour' if sync(site) else 'déjà à jour')

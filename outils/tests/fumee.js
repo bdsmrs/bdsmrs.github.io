@@ -1,4 +1,5 @@
-// Test lancé par le robot à chaque modification : chaque onglet et chaque fiche sport ou projet s'affichent sans erreur,
+// Test lancé par le robot à chaque modification :
+// chaque onglet et chaque fiche sport ou projet s'affichent sans erreur,
 // en français et en anglais, sur téléphone et sur ordinateur. Il ne dépend pas du contenu : il marche quels que soient
 // les sports, projets ou textes saisis dans le CMS.
 // node fumee.js <dossier-du-site>
@@ -54,9 +55,24 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
       await ctx.close();
     }
   }
+  // animation d'ouverture : elle se retire seule, rend le logo de l'accueil visible,
+  // et ne se rejoue pas au rechargement
+  {
+    const { ctx, page } = await openSite(browser, site, { vp: 'm', intro: true });
+    const gone = await page.waitForSelector('#intro', { state: 'detached', timeout:
+      4000 }).then(() => true, () => false);
+    if (!gone) problems.push('animation d\'ouverture : le logo reste affiché par-dessus le site');
+    const logo = await page.evaluate(() => getComputedStyle(document.getElementById('hlogo')).visibility);
+    if (logo !== 'visible') problems.push('animation d\'ouverture : logo de l\'accueil resté caché');
+    await page.reload();
+    await page.waitForFunction(() => !document.documentElement.classList.contains('cload'));
+    if (await page.$('#intro')) problems.push('animation d\'ouverture : rejouée au rechargement de la page');
+    await ctx.close();
+  }
   await browser.close();
   console.log(`pages vérifiées : ${pages}`);
-  for (const p of problems) console.log(process.env.GITHUB_ACTIONS === 'true' ? `::error title=Affichage::${p}` : 'PROBLÈME : ' + p);
+  for (const p of problems) console.log(process.env.GITHUB_ACTIONS === 'true' ?
+    `::error title=Affichage::${p}` : 'PROBLÈME : ' + p);
   console.log(problems.length ? 'PAGES CASSÉES' : 'PAGES OK');
   process.exit(problems.length ? 1 : 0);
 })();

@@ -5,7 +5,8 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-// acorn : analyseur JavaScript (npm install acorn), cherché dans les modules installés puis dans l'environnement de Claude
+// acorn : analyseur JavaScript (npm install acorn),
+// cherché dans les modules installés puis dans l'environnement de Claude
 const acorn = (() => {
   try { return require('acorn'); } catch (e) { return require('/opt/node-tools/node_modules/acorn'); }
 })();
@@ -36,7 +37,8 @@ function load(file) {
     if (node.type === 'ImportDeclaration') {
       const dep = path.normalize(node.source.value.replace(/\?.*$/, '')).replace(/^\.\//, '');
       mod.deps.push({ file: dep, names: node.specifiers.map((s) => {
-        if (s.type !== 'ImportSpecifier' || s.imported.name !== s.local.name) throw new Error(`${file} : seuls les imports nommés sans alias sont pris en charge`);
+        if (s.type !== 'ImportSpecifier' || s.imported.name !== s.local.name) throw new Error(`${file} : seuls les ` +
+          `imports nommés sans alias sont pris en charge`);
         return s.local.name;
       }) });
       mod.cuts.push([node.start, node.end, '']);
@@ -45,7 +47,8 @@ function load(file) {
       if (node.declaration) {
         declare(node.declaration);
         const before = new Set(mod.exported);
-        if (node.declaration.type === 'VariableDeclaration') node.declaration.declarations.forEach((d) => names(d.id, mod.exported));
+        if (node.declaration.type === 'VariableDeclaration') node.declaration.declarations.forEach((d) => names(d.id,
+          mod.exported));
         else mod.exported.add(node.declaration.id.name);
         mod.cuts.push([node.start, node.declaration.start, '']); // retire « export »
         void before;
@@ -81,7 +84,8 @@ for (const mod of order) {
   }
   for (const dep of mod.deps) {
     const target = modules.get(dep.file);
-    for (const name of dep.names) if (!target.exported.has(name)) errors.push(`${mod.file} importe « ${name} » que ${dep.file} n'exporte pas`);
+    for (const name of dep.names) if (!target.exported.has(name)) errors.push(`${mod.file} importe « ${name} » ` +
+      `que ${dep.file} n'exporte pas`);
   }
 }
 if (errors.length) {

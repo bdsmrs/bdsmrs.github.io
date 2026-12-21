@@ -1,5 +1,5 @@
-"""Messages des outils : en texte simple sur un ordinateur, en annotations et en résumé lisible quand le robot GitHub tourne
-(onglet Actions > la dernière exécution : le résumé s'affiche en bas de la page)."""
+"""Messages des outils : en texte simple sur un ordinateur, en annotations et en résumé lisible
+quand le robot GitHub tourne (onglet Actions > la dernière exécution : le résumé s'affiche en bas de la page)."""
 import os
 
 ON_GITHUB = os.environ.get('GITHUB_ACTIONS') == 'true'

@@ -49,8 +49,9 @@ def image_sizes():
     legacy = json.load(open(os.path.join(OUTILS, 'legacy_ratios.json')))
     for k, ratio in legacy.items():
         sizes[k] = [1000, round(ratio * 1000)]
-    lines = ['/* Fichier créé automatiquement par outils/build.py : largeur et hauteur de chaque image du dossier img/.',
-             '   Ne pas modifier à la main. */', 'export const IMAGE_SIZES = {']
+    lines = ['/* Fichier créé automatiquement par outils/build.py :',
+             '   largeur et hauteur de chaque image du dossier img/. Ne pas modifier à la main. */',
+             'export const IMAGE_SIZES = {']
     lines += [f'  {json.dumps(k)}: [{w}, {h}],' for k, (w, h) in sorted(sizes.items())]
     lines.append('};\n')
     write_if_changed(os.path.join(JS, 'image-sizes.js'), '\n'.join(lines))
@@ -93,9 +94,11 @@ def preview(out):
     os.remove(bundle)
     content = {n: json.load(open(os.path.join(SITE, 'content', n + '.json'), encoding='utf-8')) for n in CONTENT}
     data = json.dumps(content, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page, n1 = re.subn(r'<link rel="stylesheet" href="assets/css/style\.css(\?v=[0-9a-f]+)?">', lambda m: '<style>\n' + css + '</style>', page)
-    page, n2 = re.subn(r'<script type="module" src="assets/js/main\.js(\?v=[0-9a-f]+)?"></script>',
-                       lambda m: '<script>window.BDS_CONTENT=' + data + ';</script>\n<script>' + code + '</script>', page)
+    page, n1 = re.subn(r'<link rel="stylesheet" href="assets/css/style\.css(\?v=[0-9a-f]+)?">',
+                       lambda m: '<style>\n' + css + '</style>', page)
+    inline = '<script>window.BDS_CONTENT=' + data + ';</script>\n<script>' + code + '</script>'
+    script = r'<script type="module" src="assets/js/main\.js(\?v=[0-9a-f]+)?"></script>'
+    page, n2 = re.subn(script, lambda m: inline, page)
     assert n1 == 1 and n2 == 1, 'index.html : feuille de style ou script introuvable'
     open(out, 'w', encoding='utf-8').write(page)
     return len(page)
@@ -111,7 +114,8 @@ if __name__ == '__main__':
     changed = cms_config.sync(SITE)
     v = stamp_versions()
     print(f'images {n} · liste du CMS {"mise à jour" if changed else "à jour"} · version {v}')
-    report.summary('Contenu', ([f'❌ {p}' for p in errors] + [f'⚠️ {p}' for p in warnings]) or ['✅ Contenu vérifié, rien à signaler.'])
+    lines = [f'❌ {p}' for p in errors] + [f'⚠️ {p}' for p in warnings]
+    report.summary('Contenu', lines or ['✅ Contenu vérifié, rien à signaler.'])
     if changed:
         report.summary('Pages CMS', ['La liste « Sport ou projet concerné » de l\'agenda a été mise à jour.'])
     if '--preview' in sys.argv:

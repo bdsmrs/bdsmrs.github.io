@@ -2,8 +2,8 @@
    - Les textes de l'interface sont traduits avec le dictionnaire translations-en.js.
    - Les textes du CMS ont leur traduction dans le champ « … en anglais » (voir content.js),
      lue avec bilingual() ; ils sont aussi ajoutés au dictionnaire pour les textes repris ailleurs. */
-import { EN_UI } from './translations-en.js?v=923d418547';
-import { $, escapeHtml, unescapeHtml } from './util.js?v=923d418547';
+import { EN_UI } from './translations-en.js?v=af8692e4b9';
+import { $, escapeHtml, unescapeHtml } from './util.js?v=af8692e4b9';
 
 const STORAGE_KEY = 'bdslang';
 
@@ -76,7 +76,8 @@ export function dayName(day, short) {
 /** Date longue : « Samedi 15 novembre 2026 ». */
 export function longDate(iso, language) {
   try {
-    return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+    return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month:
+      'long', year: 'numeric' })
       .format(new Date(String(iso).slice(0, 10) + 'T12:00:00'))
       .replace(/^./, (c) => c.toUpperCase());
   } catch (e) {
@@ -89,7 +90,8 @@ export function longDateRange(start, end, language) {
   if (!end) return longDate(start, language);
   try {
     const noon = (iso) => new Date(String(iso).slice(0, 10) + 'T12:00:00');
-    return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+    return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month:
+      'long', year: 'numeric' })
       .formatRange(noon(start), noon(end))
       .replace(/^./, (c) => c.toUpperCase());
   } catch (e) {
@@ -99,14 +101,16 @@ export function longDateRange(start, end, language) {
 
 /* ---- textes écrits dans index.html : traduits sur place ---- */
 // zones remplies par le code : déjà traduites quand elles sont dessinées
-const DYNAMIC_ZONES = ['mini', 'nev', 'nav', 'g-indiv', 'g-co', 'g-proj', 'g-mand', 'g-past', 'legal', 'detail', 'recap', 'files', 'agenda', 'aghl'];
+const DYNAMIC_ZONES = ['mini', 'nev', 'nav', 'g-indiv', 'g-co', 'g-proj', 'g-mand', 'g-past', 'legal', 'detail',
+  'recap', 'files', 'agenda', 'aghl'];
 
 export function translateStaticTexts() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       if (!node.nodeValue.trim()) return NodeFilter.FILTER_SKIP;
       for (let el = node.parentElement; el; el = el.parentElement) {
-        if (DYNAMIC_ZONES.includes(el.id) || el.hasAttribute('data-en') || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+        if (DYNAMIC_ZONES.includes(el.id) || el.hasAttribute('data-en') || el.tagName === 'SCRIPT' ||
+          el.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
       }
       return NodeFilter.FILTER_ACCEPT;
     },

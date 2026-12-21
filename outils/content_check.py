@@ -91,7 +91,8 @@ def _check(site, problems):
             photos(where, raw)
             color(where, raw.get('couleurs'))
             training(where, raw.get('entrainements'))
-            link(where + ' (Instagram)', raw.get('instagram') if str(raw.get('instagram', '')).startswith('http') else '')
+            instagram = raw.get('instagram')
+            link(where + ' (Instagram)', instagram if str(instagram or '').startswith('http') else '')
             for team in raw.get('equipes') or []:
                 image(where + ' (logo d\'équipe)', (team or {}).get('logo'))
             for board in [raw.get('mandat')] + list(raw.get('anciens_mandats') or []):
@@ -130,10 +131,10 @@ def _check(site, problems):
         link('appli KRT', (home.get('krt') or {}).get(k))
     link('licence (Lydia)', (home.get('licence') or {}).get('lien_lydia'))
     legal = home.get('mentions_legales') or {}
-    missing = [label for key, label in (('denomination', 'dénomination'), ('rna', 'numéro RNA'), ('adresse', 'adresse du siège'),
-                                        ('telephone', 'téléphone'), ('responsables', 'directeurs de la publication'),
-                                        ('qualite', 'leur qualité'), ('conservation', 'durée de conservation'))
-               if not str(legal.get(key) or '').strip()]
+    required = (('denomination', 'dénomination'), ('rna', 'numéro RNA'), ('adresse', 'adresse du siège'),
+                ('telephone', 'téléphone'), ('responsables', 'directeurs de la publication'),
+                ('qualite', 'leur qualité'), ('conservation', 'durée de conservation'))
+    missing = [label for key, label in required if not str(legal.get(key) or '').strip()]
     if missing:
         problems.append('mentions légales à compléter dans le CMS (Accueil) : ' + ', '.join(missing))
     for g in (content['mandat-bds'] or {}).get('poles') or []:

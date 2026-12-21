@@ -1,9 +1,32 @@
 /* Styles du site du BDS Kedge Marseille.
-   Rangés par composant ; dans chaque partie : règles communes, puis téléphone (max-width:760px), puis ordinateur (min-width:761px).
-   Pas de !important (sauf un, volontaire : un élément masqué par l'attribut hidden reste masqué) : en cas de conflit, c'est la précision du sélecteur qui décide.
-   Parties : Réglages de base · En-tête et barre de navigation · Boutons et liens · Cartes, grilles et logos · Accueil · Onglet Sports · Fiche sport ou projet · Galeries photos · Palmarès · Mandats et L'asso · Agenda · Partenaires et appli KRT · Prise de licence · Animations
+   Rangés par composant ; dans chaque partie : règles communes, puis téléphone (max-width:760px),
+   puis ordinateur (min-width:761px).
+   Pas de !important (sauf un, volontaire : un élément masqué par l'attribut hidden reste masqué) :
+   en cas de conflit, c'est la précision du sélecteur qui décide.
+   Parties : Réglages de base, En-tête et barre de navigation, Boutons et liens, Cartes, grilles et logos,
+   Accueil, Onglet Sports, Fiche sport ou projet, Galeries photos, Palmarès, Mandats et L'asso, Agenda,
+   Partenaires et appli KRT, Prise de licence, Animations.
 */
 /* ========== Réglages de base ========== */
+/* police Barlow, hébergée avec le site (aucun appel à Google) */
+@font-face {
+  font-family: "Barlow";
+  src: url("../fonts/barlow-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("../fonts/barlow-semibold.woff") format("woff");
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("../fonts/barlow-bold.woff") format("woff");
+  font-weight: 700 900;
+  font-display: swap;
+}
 /* page cachée le temps de lire le contenu ; affichée quoi qu'il arrive au bout de 8 secondes */
 html.cload main {
   visibility: hidden;
@@ -24,7 +47,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font:
-    400 17px/1.65 "Plus Jakarta Sans",
+    400 17px/1.65 "Barlow",
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -45,7 +68,7 @@ img {
   --card: rgba(255, 255, 255, 0.06);
   --line: rgba(255, 255, 255, 0.13);
   --acc: #86a0ff;
-  --r: 22px;
+  --r: 16px;
   box-sizing: border-box;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-top: 0;
@@ -55,25 +78,15 @@ img {
 *::after {
   box-sizing: inherit;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(55% 45% at 85% -5%, color-mix(in srgb, var(--acc) 30%, transparent), transparent),
-    radial-gradient(40% 35% at -5% 35%, color-mix(in srgb, var(--acc) 16%, transparent), transparent);
-}
 h1,
 h2,
 h3,
 h4 {
   font-family: inherit;
-  font-weight: 800;
   line-height: 1.05;
   margin: 0;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 button:focus-visible,
 a:focus-visible,
@@ -91,8 +104,8 @@ section:not([hidden]) {
   animation: fade 0.4s ease-out;
 }
 h2 {
-  font-size: clamp(32px, 5vw, 54px);
   margin: 76px 0 12px;
+  font-size: clamp(30px, 4.2vw, 46px);
 }
 h2:first-child {
   margin-top: 44px;
@@ -188,17 +201,12 @@ body {
     font-size: 16px;
     touch-action: pan-y pinch-zoom;
   }
-  body::before {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 480px;
-  }
   main {
     padding: 0 16px 40px;
   }
   h2 {
     margin: 64px 0 14px;
-    font-size: clamp(28px, 8vw, 38px);
+    font-size: 30px;
   }
   .lead {
     margin-bottom: 20px;
@@ -230,7 +238,7 @@ nav button {
   border: 0;
   border-radius: 999px;
   font:
-    600 15px "Plus Jakarta Sans",
+    600 15px "Barlow",
     sans-serif;
   cursor: pointer;
   white-space: nowrap;
@@ -253,7 +261,7 @@ nav button {
   backdrop-filter: blur(14px);
   color: rgba(255, 255, 255, 0.7);
   font:
-    700 12px "Plus Jakarta Sans",
+    700 12px "Barlow",
     system-ui,
     sans-serif;
   cursor: pointer;
@@ -388,7 +396,8 @@ nav button .hico {
     top: 0;
     left: 0;
     right: 0;
-    /* exactement la hauteur de la zone de l'heure : 4 px de plus dépassaient sous l'heure en barre sombre (Safari iOS) */
+    /* exactement la hauteur de la zone de l'heure :
+       4 px de plus dépassaient sous l'heure en barre sombre (Safari iOS) */
     height: env(safe-area-inset-top, 0px);
     background: var(--bg);
     z-index: 9;
@@ -621,18 +630,17 @@ header {
   background: var(--ink);
   color: var(--bg);
   border: 1px solid var(--ink);
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 13px 24px;
   font:
-    700 16px "Plus Jakarta Sans",
+    700 16px "Barlow",
     sans-serif;
   cursor: pointer;
   text-decoration: none;
   transition: 0.2s;
 }
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -12px var(--acc);
+  filter: brightness(1.12);
 }
 .btn.ghost {
   background: transparent;
@@ -640,7 +648,7 @@ header {
   border-color: var(--line);
 }
 .back {
-  border-radius: 999px;
+  border-radius: 10px;
   color: var(--ink);
   margin: 30px 0 0;
   cursor: pointer;
@@ -648,7 +656,7 @@ header {
   align-items: center;
   gap: 8px;
   font:
-    700 16px "Plus Jakarta Sans",
+    700 16px "Barlow",
     sans-serif;
   padding: 12px 22px;
   min-height: 46px;
@@ -663,7 +671,7 @@ header {
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 10px 20px;
   overflow-wrap: anywhere;
   transition: 0.2s;
@@ -677,23 +685,17 @@ header {
   align-items: center;
   gap: 10px;
   margin: 22px 0 4px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   cursor: pointer;
   color: #fff;
   font:
-    700 15px "Plus Jakarta Sans",
+    700 15px "Barlow",
     system-ui,
     sans-serif;
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.2s;
-  background: linear-gradient(135deg, #3d6bff, #1f3fd1 60%, #2a52e8);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 12px 28px -10px rgba(47, 90, 255, 0.75),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+  background: #2f56e8;
   font-size: 16px;
   padding: 15px 26px;
 }
@@ -716,11 +718,8 @@ header {
   filter: brightness(1.08);
 }
 .mfold {
-  background: linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 70%, #000));
-  color: var(--on, #fff);
-  box-shadow:
-    0 12px 28px -12px color-mix(in srgb, var(--acc) 80%, transparent),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+  background: var(--acc);
+  color: var(--on, var(--bg));
 }
 .mfold[aria-expanded="true"] svg {
   transform: rotate(180deg);
@@ -745,7 +744,7 @@ header {
   min-height: 40px;
   box-sizing: border-box;
   border: 1px solid var(--acc);
-  border-radius: 999px;
+  border-radius: 10px;
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
@@ -870,7 +869,6 @@ header {
 .card.link:hover {
   transform: translateY(-5px);
   border-color: var(--acc);
-  box-shadow: 0 22px 40px -24px var(--acc);
 }
 .card .more {
   display: block;
@@ -888,13 +886,8 @@ a.card {
   font-weight: 800;
   font-size: 14px;
   padding: 3px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
   margin-bottom: 12px;
-}
-.proj {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
 }
 .lg {
   display: block;
@@ -909,11 +902,6 @@ a.card {
   width: 176px;
   height: 176px;
   margin: 22px 0 0;
-}
-.proj .lg {
-  width: 120px;
-  height: 120px;
-  margin-bottom: 16px;
 }
 .lg.sm {
   margin: 0;
@@ -1034,11 +1022,6 @@ img.lg[src$="cagos_logo.webp"] {
     width: 132px;
     height: 132px;
   }
-  .proj .lg {
-    width: 84px;
-    height: 84px;
-    margin-bottom: 10px;
-  }
   .lg.big2 {
     width: 72px;
     height: 72px;
@@ -1075,6 +1058,112 @@ img.lg[src$="cagos_logo.webp"] {
   }
 }
 
+/* Sports et Projets : un mur d'écussons. Le logo de chaque équipe en grand, posé sur la page ;
+   on touche l'écusson pour ouvrir la page. */
+#g-co,
+#g-indiv,
+#g-proj {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 44px 24px;
+  padding-top: 16px;
+}
+.ec {
+  width: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  padding: 8px 4px;
+}
+.ec > .lg,
+.ec > .lr,
+.ec > .acr {
+  margin: 0;
+  transition: transform 0.25s ease;
+}
+.ec .lg {
+  width: 160px;
+  height: 160px;
+}
+.ec .lr {
+  gap: 0;
+}
+.ec .lr .lg.sm {
+  width: 108px;
+  height: 108px;
+}
+/* deux équipes (masculine et féminine) : les deux écussons se chevauchent légèrement */
+.ec .lr .lg + .lg {
+  margin-left: -22px;
+}
+.ec h3 {
+  font-size: 20px;
+  margin: 16px 0 2px;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.ec .sp {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 500;
+}
+.ec .trd {
+  justify-content: center;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.ec .trd svg {
+  color: var(--acc);
+}
+.ec:hover > .lg,
+.ec:hover > .lr,
+.ec:focus-visible > .lg,
+.ec:focus-visible > .lr {
+  transform: translateY(-6px);
+}
+.ec:hover h3,
+.ec:focus-visible h3 {
+  text-decoration-line: underline;
+}
+@media (max-width: 760px) {
+  #g-co,
+  #g-indiv,
+  #g-proj {
+    gap: 32px 8px;
+  }
+  .ec {
+    width: calc(50% - 4px);
+  }
+  .ec .lg {
+    width: 116px;
+    height: 116px;
+  }
+  .ec .lr .lg.sm {
+    width: 82px;
+    height: 82px;
+  }
+  .ec .lr .lg + .lg {
+    margin-left: -14px;
+  }
+  .ec h3 {
+    font-size: 17px;
+    margin-top: 12px;
+  }
+  .ec .sp {
+    font-size: 13px;
+  }
+}
 /* ========== Accueil ========== */
 /* lien « Découvrir… » des cartes Trois univers */
 #hcards .cardlink {
@@ -1083,18 +1172,29 @@ img.lg[src$="cagos_logo.webp"] {
   font-weight: 700;
   text-decoration: underline;
 }
+#hcards,
+.grid.contact {
+  gap: 0 28px;
+}
+#hcards .card,
+.grid.contact .card,
+.card.price {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 18px 0 8px;
+}
+.grid.contact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#lprix div {
+  border-left: 3px solid var(--acc);
+  padding: 2px 0 2px 14px;
+}
 .hero {
   display: grid;
   margin-top: 28px;
-  border: 1px solid var(--line);
-  border-radius: 32px;
-  overflow: hidden;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 20%, transparent), transparent 65%), var(--card);
-}
-.hero h1 {
-  background: linear-gradient(180deg, var(--ink) 30%, color-mix(in srgb, var(--ink) 55%, transparent));
-  background-clip: text;
-  color: transparent;
 }
 .hero p {
   margin: 0;
@@ -1106,9 +1206,7 @@ img.lg[src$="cagos_logo.webp"] {
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow:
-    0 30px 80px -20px color-mix(in srgb, var(--acc) 70%, transparent),
-    0 0 0 1px var(--line);
+  box-shadow: 0 0 0 1px var(--line);
 }
 .hist {
   border-left: 3px solid var(--acc);
@@ -1125,21 +1223,20 @@ img.lg[src$="cagos_logo.webp"] {
   margin-top: 24px;
 }
 .stats div {
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 18px;
-  padding: 16px 18px;
   color: var(--mute);
   font-size: 14px;
+  padding: 4px 0;
 }
 .stats b {
   display: block;
-  font:
-    800 36px/1 "Plus Jakarta Sans",
-    sans-serif;
+  font: 800 36px/1 "Barlow", sans-serif;
   letter-spacing: -0.03em;
   color: var(--ink);
   margin-bottom: 6px;
+  font-weight: 600;
+}
+.stats.one b {
+  font-size: 40px;
 }
 .bfold {
   display: grid;
@@ -1161,9 +1258,9 @@ img.lg[src$="cagos_logo.webp"] {
   margin-top: 18px;
 }
 .hero.hero2 {
-  grid-template-columns: 1fr 1fr;
   min-height: 0;
   align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .hero2 .hl {
   display: flex;
@@ -1187,11 +1284,9 @@ img.lg[src$="cagos_logo.webp"] {
   justify-content: center;
 }
 .nek {
-  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--acc);
+  font-size: 14px;
 }
 .net {
   margin: 0;
@@ -1291,18 +1386,17 @@ img.lg[src$="cagos_logo.webp"] {
 .necd {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #3d6bff, #1f3fd1);
+  border-radius: 10px;
   color: #fff;
-  box-shadow: 0 8px 20px -10px rgba(47, 90, 255, 0.8);
   font-size: 14px;
   font-weight: 600;
   padding: 4px;
   gap: 0;
+  background: #2f56e8;
 }
 .necd b {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: 8px;
   font-weight: 800;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
@@ -1332,7 +1426,6 @@ img.lg[src$="cagos_logo.webp"] {
 @media (max-width: 760px) {
   .hero {
     margin-top: 16px;
-    border-radius: 24px;
   }
   .hero p {
     font-size: 15px;
@@ -1341,12 +1434,15 @@ img.lg[src$="cagos_logo.webp"] {
     gap: 12px;
     margin-top: 32px;
   }
+  .stats.one {
+    gap: 8px 16px;
+  }
   #accueil .grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   #accueil .grid .card {
-    padding: 16px;
+    padding: 16px 0 6px;
   }
   #accueil .grid .card:nth-child(3):last-child {
     grid-column: 1/-1;
@@ -1364,14 +1460,11 @@ img.lg[src$="cagos_logo.webp"] {
     margin-bottom: 6px;
   }
   #accueil .grid.contact {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
   }
   #accueil .hist {
     margin-top: 6px;
-  }
-  .stats div {
-    padding: 12px 14px;
   }
   .stats b {
     font-size: 26px;
@@ -1382,7 +1475,6 @@ img.lg[src$="cagos_logo.webp"] {
     line-height: 1.6;
   }
   .grid,
-  .proj,
   .people,
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1394,7 +1486,7 @@ img.lg[src$="cagos_logo.webp"] {
     grid-column: 1/-1;
   }
   .hero.hero2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero2 .cta {
     flex-direction: column;
@@ -1407,6 +1499,8 @@ img.lg[src$="cagos_logo.webp"] {
     padding: 14px 18px 24px;
     border-top: 1px solid var(--line);
     margin-top: 8px;
+    padding-left: 0;
+    padding-right: 0;
   }
   .nego {
     align-self: stretch;
@@ -1505,7 +1599,7 @@ img.lg[src$="cagos_logo.webp"] {
   background: none;
   color: rgba(255, 255, 255, 0.75);
   font:
-    700 16px "Plus Jakarta Sans",
+    700 16px "Barlow",
     system-ui,
     sans-serif;
   padding: 13px 26px;
@@ -1556,11 +1650,6 @@ img.lg[src$="cagos_logo.webp"] {
   flex: none;
 }
 @media (max-width: 760px) {
-  #g-indiv .lg:not(.sm) {
-    width: 92px;
-    height: 92px;
-    margin-bottom: 10px;
-  }
   .sw {
     display: flex;
     width: 100%;
@@ -1570,18 +1659,6 @@ img.lg[src$="cagos_logo.webp"] {
     flex: 1 1 0;
     font-size: 14.5px;
     padding: 13px 6px;
-  }
-}
-@media (min-width: 761px) {
-  #g-co .lg.sm,
-  #g-indiv .lg.sm {
-    width: 104px;
-    height: 104px;
-  }
-  #g-indiv .lg:not(.sm) {
-    width: 120px;
-    height: 120px;
-    margin-bottom: 14px;
   }
 }
 
@@ -1752,10 +1829,9 @@ body[data-p="swd"] .mtg {
   gap: 12px;
   margin: 18px 0 -2px;
   font:
-    800 13px/1.2 "Plus Jakarta Sans",
+    800 13px/1.2 "Barlow",
     sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   color: var(--mute);
 }
 .mgh::after {
@@ -1913,7 +1989,7 @@ body[data-p="swd"] .mtg {
     min-height: 44px;
     padding: 10px 18px;
     font-size: 14.5px;
-    border-radius: 999px;
+    border-radius: 10px;
   }
   .mblk .mfold svg {
     width: 16px;
@@ -2033,12 +2109,12 @@ body[data-p="swd"] .mtg {
   margin: 10px auto 0;
   padding: 13px 26px;
   min-height: 46px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1.5px solid var(--acc);
   background: color-mix(in srgb, var(--acc) 10%, var(--card));
   color: var(--ink);
   font:
-    700 15px "Plus Jakarta Sans",
+    700 15px "Barlow",
     system-ui,
     sans-serif;
   cursor: pointer;
@@ -2136,7 +2212,7 @@ body[data-p="swd"] .mtg {
   display: block;
   grid-template-columns: none;
   padding: 34px 34px 28px;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 12%, transparent), transparent 70%), var(--card);
+  background: var(--card);
 }
 .tr-num {
   font-size: clamp(96px, 15vw, 160px);
@@ -2151,14 +2227,11 @@ body[data-p="swd"] .mtg {
 .tr-tag {
   display: inline-block;
   padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(244, 197, 66, 0.55);
+  border-radius: 8px;
   font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-color: var(--line);
   color: var(--mute);
   font-weight: 600;
+  border: 1px solid var(--line);
 }
 .tr-q {
   text-align: center;
@@ -2213,7 +2286,7 @@ body[data-p="swd"] .mtg {
   animation: none;
 }
 .st b {
-  border-radius: 999px;
+  border-radius: 8px;
   background: none;
   border: 0;
   padding: 0;
@@ -2275,10 +2348,9 @@ body[data-p="swd"] .mtg {
 }
 .ph4 {
   font:
-    700 13px/1 "Plus Jakarta Sans",
+    700 13px/1 "Barlow",
     sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
 }
 .people {
   display: grid;
@@ -2295,10 +2367,10 @@ body[data-p="swd"] .mtg {
   display: grid;
   place-items: center;
   aspect-ratio: 3/4;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 16%, var(--card)), var(--card));
   border-bottom: 1px solid var(--line);
   color: var(--mute);
   font-size: 13px;
+  background: var(--card);
 }
 /* anciens mandats (pages des projets et onglet L'asso) : un volet fermé par mandat */
 .mpi {
@@ -2355,7 +2427,7 @@ body[data-p="swd"] .mtg {
 }
 .fan h4 {
   font:
-    800 17px/1.2 "Plus Jakarta Sans",
+    800 17px/1.2 "Barlow",
     sans-serif;
   letter-spacing: -0.02em;
   margin: 0 0 12px;
@@ -2389,7 +2461,7 @@ body[data-p="swd"] .mtg {
 .ash {
   margin: 30px 0 6px;
   font:
-    800 24px/1.15 "Plus Jakarta Sans",
+    800 24px/1.15 "Barlow",
     sans-serif;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -2431,9 +2503,9 @@ body[data-p="swd"] .mtg {
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
-  background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 26%, var(--card)), var(--card));
   border-color: color-mix(in srgb, var(--acc) 40%, transparent);
   justify-content: center;
+  background: color-mix(in srgb, var(--acc) 14%, var(--card));
 }
 .fc3 .fb b {
   padding: 0;
@@ -2486,12 +2558,12 @@ body[data-p="swd"] .mtg {
 }
 .ajump a {
   font:
-    700 14px "Plus Jakarta Sans",
+    700 14px "Barlow",
     sans-serif;
   color: var(--ink);
   text-decoration: none;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--card);
   transition: 0.2s;
@@ -2552,7 +2624,6 @@ body[data-p="swd"] .mtg {
 }
 @media (max-width: 760px) {
   .grid,
-  .proj,
   .people {
     gap: 10px;
   }
@@ -2590,7 +2661,7 @@ body[data-p="swd"] .mtg {
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--card);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.01em;
     color: var(--ink);
     -webkit-tap-highlight-color: transparent;
   }
@@ -2808,7 +2879,7 @@ body[data-p="swd"] .mtg {
 .aghh h3 {
   margin: 0;
   font:
-    800 22px/1.1 "Plus Jakarta Sans",
+    800 22px/1.1 "Barlow",
     sans-serif;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -2819,15 +2890,15 @@ body[data-p="swd"] .mtg {
   padding: 6px 0;
   color: var(--acc);
   font:
-    700 14.5px "Plus Jakarta Sans",
+    700 14.5px "Barlow",
     sans-serif;
   cursor: pointer;
   white-space: nowrap;
 }
 .aghl {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
 }
 .agi::before {
   content: "";
@@ -2854,13 +2925,12 @@ body[data-p="swd"] .mtg {
 .agd span {
   font-size: 10.5px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.01em;
   color: var(--mute);
 }
 .agd b {
   font:
-    800 24px/1.05 "Plus Jakarta Sans",
+    800 24px/1.05 "Barlow",
     sans-serif;
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -2887,7 +2957,7 @@ body[data-p="swd"] .mtg {
 .agt h5 {
   margin: 0 0 5px;
   font:
-    800 16.5px/1.2 "Plus Jakarta Sans",
+    800 16.5px/1.2 "Barlow",
     sans-serif;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -2904,7 +2974,7 @@ body[data-p="swd"] .mtg {
 .agc {
   display: inline-block;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: 8px;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.03em;
@@ -2927,25 +2997,42 @@ body[data-p="swd"] .mtg {
   color: var(--mute);
 }
 .agi.mini {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 14px;
+  gap: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 0;
+}
+.agi.mini::before {
+  display: none;
 }
 .agi.mini .agd {
-  width: auto;
   height: auto;
-  flex-direction: row;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 12px;
+  width: 64px;
+  gap: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+}
+.agi.mini .agd span {
+  font-size: 12px;
+  letter-spacing: 0;
 }
 .agi.mini .agd b {
-  font-size: 18px;
-  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+.agi.mini .agd b small {
+  font-size: 13px;
+}
+.agi.mini .agt {
+  border-left: 3px solid var(--c);
+  padding-left: 16px;
 }
 .agi.mini .agt h5 {
-  font-size: 15.5px;
+  font-size: 17px;
 }
 .agi.mini .aga {
   position: absolute;
@@ -2960,12 +3047,12 @@ body[data-p="swd"] .mtg {
 }
 .agf button {
   font:
-    700 13.5px "Plus Jakarta Sans",
+    700 13.5px "Barlow",
     sans-serif;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 8px 14px;
   cursor: pointer;
   transition: 0.2s;
@@ -2978,10 +3065,9 @@ body[data-p="swd"] .mtg {
 .agm {
   margin: 22px 0 10px;
   font:
-    800 13px "Plus Jakarta Sans",
+    800 13px "Barlow",
     sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   color: var(--mute);
 }
 .agm::first-letter {
@@ -3009,7 +3095,6 @@ body[data-p="swd"] .mtg {
 .agi.lnk:hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--c) 55%, transparent);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--c) 80%, transparent);
 }
 .agx {
   display: flex;
@@ -3026,7 +3111,7 @@ body[data-p="swd"] .mtg {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--c);
   color: #0a0f2e;
   font-size: 12px;
@@ -3050,8 +3135,7 @@ body[data-p="swd"] .mtg {
   margin-bottom: 10px;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--mute);
 }
 .mtl {
@@ -3081,7 +3165,7 @@ body[data-p="swd"] .mtg {
 .mt.now .mtd {
   align-self: flex-start;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--acc);
   color: var(--on, var(--bg));
 }
@@ -3109,7 +3193,7 @@ body[data-p="swd"] .mtg {
   border: 0;
   background: none;
   font:
-    700 13px "Plus Jakarta Sans",
+    700 13px "Barlow",
     sans-serif;
   color: var(--acc);
   cursor: pointer;
@@ -3138,7 +3222,6 @@ body[data-p="swd"] .mtg {
 }
 .tixi:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--acc) 80%, transparent);
 }
 .tixd {
   flex: none;
@@ -3152,14 +3235,13 @@ body[data-p="swd"] .mtg {
   background: color-mix(in srgb, var(--acc) 18%, transparent);
   font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   color: var(--mute);
   line-height: 1.1;
 }
 .tixd b {
   font:
-    800 22px/1 "Plus Jakarta Sans",
+    800 22px/1 "Barlow",
     sans-serif;
   color: var(--ink);
 }
@@ -3184,7 +3266,7 @@ body[data-p="swd"] .mtg {
 .tixb {
   flex: none;
   padding: 9px 14px;
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--acc);
   color: var(--on, #0a0f2e);
   font-weight: 800;
@@ -3202,20 +3284,7 @@ body[data-p="swd"] .mtg {
     font-size: 13.5px;
   }
   .aghl {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 10px;
-    margin: 0 -16px;
-    padding: 2px 16px 8px;
-    scrollbar-width: none;
-  }
-  .aghl::-webkit-scrollbar {
-    display: none;
-  }
-  .aghl .agi {
-    flex: 0 0 62%;
-    scroll-snap-align: start;
+    display: block;
   }
   .agtg {
     display: inline-flex;
@@ -3337,7 +3406,7 @@ body[data-p="swd"] .mtg {
 .pth h3 {
   margin: 0;
   font:
-    800 22px/1.1 "Plus Jakarta Sans",
+    800 22px/1.1 "Barlow",
     sans-serif;
   color: var(--ink);
   font-size: 17px;
@@ -3346,10 +3415,7 @@ body[data-p="swd"] .mtg {
 .ptb {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #17225a, #1e2d73 50%, #17225a);
-  box-shadow:
-    0 10px 26px -16px rgba(15, 25, 80, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: #17225a;
   padding: 7px 0;
   border-radius: 18px;
   contain: layout paint;
@@ -3371,10 +3437,9 @@ body[data-p="swd"] .mtg {
   background: #fff;
   color: #14205a;
   font:
-    800 15px/1 "Plus Jakarta Sans",
+    800 15px/1 "Barlow",
     sans-serif;
   letter-spacing: 0.02em;
-  text-transform: uppercase;
   white-space: nowrap;
   text-decoration: none;
   height: 44px;
@@ -3468,11 +3533,9 @@ body[data-p="swd"] .mtg {
 }
 .krtk {
   display: inline-block;
-  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--acc);
+  font-size: 14px;
 }
 .krtp {
   margin: 6px 0 14px;
@@ -3653,7 +3716,7 @@ body[data-p="swd"] .mtg {
   padding: 12px 14px;
   color: var(--ink);
   font:
-    500 16px "Plus Jakarta Sans",
+    500 16px "Barlow",
     sans-serif;
 }
 .form input:user-invalid,
@@ -3695,7 +3758,7 @@ body[data-p="swd"] .mtg {
 .chip span {
   display: inline-block;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 10px 18px;
   font-weight: 600;
   font-size: 15px;
@@ -3938,6 +4001,74 @@ form label.chk span::after {
 }
 
 /* ========== Animations ========== */
+/* ouverture du site : le logo s'affiche pendant le chargement, puis main.js le fait glisser à sa place (playIntro) ;
+   retiré quoi qu'il arrive au bout de 8 secondes, comme la page cachée au chargement */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  animation: disparition 0s 8s forwards;
+}
+#intro i {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+#intro img {
+  position: relative;
+  width: min(56vw, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+  animation: intro-logo 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* barre de chargement : avance régulièrement jusqu'à 90 %, attend la page s'il le faut, puis main.js la termine */
+.ibar {
+  position: relative;
+  width: 132px;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--line);
+  animation: fondu 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.ibar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  animation: chargement 1s linear 0.2s both;
+}
+@keyframes chargement {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes disparition {
+  to {
+    visibility: hidden;
+  }
+}
 @keyframes fade {
   from {
     opacity: 0;
@@ -4004,5 +4135,16 @@ form label.chk span::after {
   }
   85% {
     transform: rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #intro img {
+    animation-name: fondu;
+  }
+  .ec:hover > .lg,
+  .ec:hover > .lr,
+  .ec:focus-visible > .lg,
+  .ec:focus-visible > .lr {
+    transform: none;
   }
 }

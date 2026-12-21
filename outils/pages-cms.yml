@@ -24,7 +24,8 @@ content:
   - name: prochain_evenement
     label: Prochain événement (grand encadré en haut de l'accueil)
     type: object
-    description: Remplis-le pour mettre en avant un événement précis. Une fois sa date passée, l'encadré affiche tout seul le prochain événement de l'agenda (sans les matchs), avec la photo de cet événement
+    description: Remplis-le pour mettre en avant un événement précis. Une fois sa date passée, l'encadré
+      affiche tout seul le prochain événement de l'agenda (sans les matchs), avec la photo de cet événement
       sur la page du projet.
     fields:
     - name: nom
@@ -86,7 +87,8 @@ content:
   - name: partenaires
     label: Partenaires (barre de logos qui défile)
     type: object
-    description: Logo en PNG ou WebP à fond transparent (détourez-le avec remove.bg si besoin). L'ordre ici = l'ordre dans la barre.
+    description: Logo en PNG ou WebP à fond transparent (détourez-le avec remove.bg si besoin). L'ordre
+      ici = l'ordre dans la barre.
     list:
       collapsible:
         collapsed: true
@@ -176,7 +178,8 @@ content:
   - name: mentions_legales
     label: Mentions légales (bas de page)
     type: object
-    description: Obligatoires (loi LCEN et RGPD). Une ligne vide n'apparaît pas sur le site ; le robot signale ce qui reste à compléter. À mettre à jour quand la présidence change.
+    description: Obligatoires (loi LCEN et RGPD). Une ligne vide n'apparaît pas sur le site ; le robot
+      signale ce qui reste à compléter. À mettre à jour quand la présidence change.
     fields:
     - name: denomination
       label: Dénomination exacte de l'association
@@ -209,7 +212,8 @@ content:
     - name: conservation
       label: Durée de conservation des données de licence
       type: string
-      description: 'Exemple : pendant une année scolaire, ou jusqu''au 31 août suivant la fin de la saison. Vide : jusqu''à la fin de la saison sportive.'
+      description: 'Exemple : pendant une année scolaire, ou jusqu''au 31 août suivant la fin de la saison.
+        Vide : jusqu''à la fin de la saison sportive.'
     - name: conservation_en
       label: Durée de conservation en anglais
       type: string
@@ -224,7 +228,8 @@ content:
     collapsible:
       collapsed: true
       summary: '{fields.date} · {fields.nom}'
-  description: 'Les événements passés disparaissent tout seuls. Choisis le sport ou le projet concerné dans la liste : un match apparaît aussi sur la page de son sport.'
+  description: 'Les événements passés disparaissent tout seuls. Choisis le sport ou le projet concerné
+    dans la liste : un match apparaît aussi sur la page de son sport.'
   fields:
   - name: nom
     label: Nom
@@ -252,7 +257,8 @@ content:
   - name: projet
     label: Sport ou projet concerné
     type: select
-    description: Un match choisi avec un sport apparaît aussi sur la page de ce sport (« Prochains matchs »). Un événement d'un projet apparaît sur la page du projet (« Billetterie ouverte » s'il a un lien).
+    description: Un match choisi avec un sport apparaît aussi sur la page de ce sport (« Prochains matchs
+      »). Un événement d'un projet apparaît sur la page du projet (« Billetterie ouverte » s'il a un lien).
     options:
       values:
       - name: bds
@@ -293,18 +299,21 @@ content:
   - name: projet_autre
     label: Autre (seulement s'il n'est pas dans la liste)
     type: string
-    description: 'Pour un sport ou un projet ajouté récemment et pas encore dans la liste : écris son nom. Laisse vide sinon.'
+    description: 'Pour un sport ou un projet ajouté récemment et pas encore dans la liste : écris son
+      nom. Laisse vide sinon.'
   - name: lien_billetterie
     label: Lien de la billetterie (facultatif)
     type: string
-    description: S'il est rempli, un bouton « Billetterie » apparaît dans l'agenda et le bloc « Billetterie ouverte » sur la page du projet.
+    description: S'il est rempli, un bouton « Billetterie » apparaît dans l'agenda et le bloc « Billetterie
+      ouverte » sur la page du projet.
 
 - name: sports
   label: Sports
   type: file
   path: content/sports.json
   format: json
-  description: 'Ajouter un sport ici le crée partout : onglet Sports, accueil (compteurs) et listes du formulaire de licence. Le supprimer l''enlève partout.'
+  description: 'Ajouter un sport ici le crée partout : onglet Sports, accueil (compteurs) et listes du
+    formulaire de licence. Le supprimer l''enlève partout.'
   list:
     collapsible:
       collapsed: true
@@ -314,7 +323,8 @@ content:
     label: Identifiant technique (facultatif)
     type: string
     required: false
-    description: 'Laisse vide pour un nouveau sport : il est créé à partir du nom. Ne le change jamais pour un sport existant (c''est l''adresse de sa page).'
+    description: 'Laisse vide pour un nouveau sport : il est créé à partir du nom. Ne le change jamais
+      pour un sport existant (c''est l''adresse de sa page).'
     pattern:
       regex: ^[a-z0-9-]*$
       message: Uniquement des lettres minuscules sans accent, des chiffres ou des tirets.
@@ -329,7 +339,8 @@ content:
   - name: nom_equipe
     label: Nom de l'équipe (sports individuels)
     type: string
-    description: 'Exemple : Kedge Fighters. Pour les sports collectifs, laissez vide : les noms des équipes ci-dessous sont utilisés.'
+    description: 'Exemple : Kedge Fighters. Pour les sports collectifs, laissez vide : les noms des équipes
+      ci-dessous sont utilisés.'
   - name: categorie
     label: Catégorie
     type: select
@@ -413,7 +424,8 @@ content:
     - name: lieu
       label: Lieu
       type: string
-      description: Un lien « itinéraire » Google Maps est créé automatiquement à partir de ce texte. Mettez un nom précis (ex. Stade Jean Bouin, Marseille).
+      description: Un lien « itinéraire » Google Maps est créé automatiquement à partir de ce texte. Mettez
+        un nom précis (ex. Stade Jean Bouin, Marseille).
   - name: photo_une
     label: Grande photo « à la une » (facultatif)
     type: image
@@ -459,7 +471,8 @@ content:
     label: Identifiant technique (facultatif)
     type: string
     required: false
-    description: 'Laisse vide pour un nouveau projet : il est créé à partir du nom. Ne le change jamais pour un projet existant (c''est l''adresse de sa page).'
+    description: 'Laisse vide pour un nouveau projet : il est créé à partir du nom. Ne le change jamais
+      pour un projet existant (c''est l''adresse de sa page).'
     pattern:
       regex: ^[a-z0-9-]*$
       message: Uniquement des lettres minuscules sans accent, des chiffres ou des tirets.
@@ -572,7 +585,8 @@ content:
     - name: lieu
       label: Lieu
       type: string
-      description: Un lien « itinéraire » Google Maps est créé automatiquement à partir de ce texte. Mettez un nom précis (ex. Stade Jean Bouin, Marseille).
+      description: Un lien « itinéraire » Google Maps est créé automatiquement à partir de ce texte. Mettez
+        un nom précis (ex. Stade Jean Bouin, Marseille).
   - name: mandat
     label: Mandat
     type: object
@@ -584,8 +598,10 @@ content:
     - name: affichage
       label: Type d'affichage
       type: select
-      description: 'Cartes par pôle : une carte avec photo de groupe + la liste des membres. Une carte par personne : une photo entière par membre, rangées sous le nom de leur pôle (pas de titre s''il n''y
-        a qu''un pôle) ; sous le nom s''affiche son rôle (Chargé, Chargée, Membre… sont traduits en anglais). Pôles compacts : petites photos rondes par pôle (comme la Fanfare).'
+      description: 'Cartes par pôle : une carte avec photo de groupe + la liste des membres. Une carte
+        par personne : une photo entière par membre, rangées sous le nom de leur pôle (pas de titre s''il
+        n''y a qu''un pôle) ; sous le nom s''affiche son rôle (Chargé, Chargée, Membre… sont traduits
+        en anglais). Pôles compacts : petites photos rondes par pôle (comme la Fanfare).'
       options:
         values:
         - Cartes par pôle
@@ -634,8 +650,9 @@ content:
   - name: anciens_mandats
     label: Anciens mandats
     type: object
-    description: Le plus récent en premier. Ils s'affichent sous « Nos anciens », chacun dans un volet fermé titré par son titre. Quand une nouvelle équipe arrive, recopie le mandat actuel ici avant de
-      le remplacer.
+    description: Le plus récent en premier. Ils s'affichent sous « Nos anciens », chacun dans un volet
+      fermé titré par son titre. Quand une nouvelle équipe arrive, recopie le mandat actuel ici avant
+      de le remplacer.
     list:
       collapsible:
         collapsed: true
@@ -648,8 +665,10 @@ content:
     - name: affichage
       label: Type d'affichage
       type: select
-      description: 'Cartes par pôle : une carte avec photo de groupe + la liste des membres. Une carte par personne : une photo entière par membre, rangées sous le nom de leur pôle (pas de titre s''il n''y
-        a qu''un pôle) ; sous le nom s''affiche son rôle (Chargé, Chargée, Membre… sont traduits en anglais). Pôles compacts : petites photos rondes par pôle (comme la Fanfare).'
+      description: 'Cartes par pôle : une carte avec photo de groupe + la liste des membres. Une carte
+        par personne : une photo entière par membre, rangées sous le nom de leur pôle (pas de titre s''il
+        n''y a qu''un pôle) ; sous le nom s''affiche son rôle (Chargé, Chargée, Membre… sont traduits
+        en anglais). Pôles compacts : petites photos rondes par pôle (comme la Fanfare).'
       options:
         values:
         - Cartes par pôle
@@ -844,7 +863,8 @@ content:
   - name: anciens_mandats
     label: Anciens mandats
     type: object
-    description: 'Le plus récent en premier. Ils s''affichent sous « Nos anciens », chacun dans un volet fermé titré par son titre. Des cartes simples : photo (facultative), nom et poste.'
+    description: 'Le plus récent en premier. Ils s''affichent sous « Nos anciens », chacun dans un volet
+      fermé titré par son titre. Des cartes simples : photo (facultative), nom et poste.'
     list:
       collapsible:
         collapsed: true
