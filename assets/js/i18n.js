@@ -2,8 +2,8 @@
    - Les textes de l'interface sont traduits avec le dictionnaire translations-en.js.
    - Les textes du CMS ont leur traduction dans le champ « … en anglais » (voir content.js),
      lue avec bilingual() ; ils sont aussi ajoutés au dictionnaire pour les textes repris ailleurs. */
-import { EN_UI } from './translations-en.js?v=98fc6e3fe4';
-import { $, escapeHtml, unescapeHtml } from './util.js?v=98fc6e3fe4';
+import { EN_UI } from './translations-en.js?v=912d596d3b';
+import { $, escapeHtml, unescapeHtml } from './util.js?v=912d596d3b';
 
 const STORAGE_KEY = 'bdslang';
 

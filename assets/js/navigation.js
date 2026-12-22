@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=98fc6e3fe4';
-import { $, isMobileLayout, ICONS } from './util.js?v=98fc6e3fe4';
-import { state, findItem } from './state.js?v=98fc6e3fe4';
-import { applyTheme } from './themes.js?v=98fc6e3fe4';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=98fc6e3fe4';
-import { hooks } from './hooks.js?v=98fc6e3fe4';
+import { t, lang } from './i18n.js?v=912d596d3b';
+import { $, isMobileLayout, ICONS } from './util.js?v=912d596d3b';
+import { state, findItem } from './state.js?v=912d596d3b';
+import { applyTheme } from './themes.js?v=912d596d3b';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=912d596d3b';
+import { hooks } from './hooks.js?v=912d596d3b';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -167,8 +167,11 @@ export function showDetail(id, keep, noPush) {
   afterDetailRender(detail);
   if (overlay) overlayHeader();
   if (!keep) {
-    if (overlay) detail.scrollTop = 0;
-    else window.scrollTo(0, 0);
+    if (overlay) {
+      detail.scrollTop = 0;
+      // la page du dessous n'a pas bougé : au retour, le navigateur ne doit pas la remettre à une ancienne position
+      history.scrollRestoration = 'manual';
+    } else window.scrollTo(0, 0);
     if (!noPush) setAddress(true, id);
   }
 }
@@ -225,8 +228,11 @@ function updateBackButton() {
   $('fback').classList.toggle('on', !detail.hidden && !!state.detailId && y > 260);
 }
 
-/* ---------- glisser depuis le bord gauche pour revenir (téléphone) ---------- */
+/* ---------- glisser depuis le bord gauche pour revenir (téléphone) ----------
+   Safari, Chrome… et le site ajouté à l'écran d'accueil ont déjà ce geste : avec le nôtre en plus, les deux pages
+   glissaient l'une sur l'autre. On ne garde le nôtre que dans les navigateurs intégrés (Instagram…). */
 export function initSwipeBack() {
+  if (navigator.standalone || /Safari\//.test(navigator.userAgent)) return;
   const detail = $('detail');
   const dim = $('fdim');
   let startX = 0, startY = 0, startTime = 0, dx = 0, phase = 0, below = null, frame = 0;

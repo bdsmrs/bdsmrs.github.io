@@ -1,9 +1,9 @@
 /* Actions déclenchées depuis le HTML : <button data-act="nom" data-id="…">.
    Un seul écouteur pour toute la page ; aucune action n'est écrite dans le HTML. */
-import { $ } from './util.js?v=98fc6e3fe4';
-import { showTab, openDetailFrom } from './navigation.js?v=98fc6e3fe4';
-import { goToAgenda, setAgendaOpen, setAgendaFilter } from './agenda.js?v=98fc6e3fe4';
-import { flipCard } from './board.js?v=98fc6e3fe4';
+import { $ } from './util.js?v=912d596d3b';
+import { showTab, openDetailFrom } from './navigation.js?v=912d596d3b';
+import { goToAgenda, setAgendaOpen, setAgendaFilter } from './agenda.js?v=912d596d3b';
+import { flipCard } from './board.js?v=912d596d3b';
 
 const toggleFold = (button) => {
   const open = button.getAttribute('aria-expanded') !== 'true';

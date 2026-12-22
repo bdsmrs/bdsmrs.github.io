@@ -83,13 +83,28 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
     const bars = () => page.evaluate(() => ['header', '#detail'].map((root) => ['.top img', 'nav', 'nav [aria-current]',
       'nav .bub'].map((s) => { const r = document.querySelector(`${root} ${s}`)?.getBoundingClientRect();
       return r && [r.x, r.y, r.width].map(Math.round); })));
-    const card = page.locator('#g-proj [data-act="show"]').first();
-    await card.click();
-    await page.waitForTimeout(1100);
+    const open = async (y) => {
+      await page.evaluate((top) => { scrollTo(0, top); document.querySelector('#g-proj [data-act="show"]').click(); }, y);
+      await page.waitForTimeout(1100);
+    };
+    await open(300);
+    await page.goBack();
+    await page.waitForTimeout(300);
+    if (await page.evaluate(() => scrollY) !== 300) problems.push('fiche : au retour, la page n\'est plus à la même hauteur');
+    await open(0);
     const [onPage, onSheet] = await bars();
     if (JSON.stringify(onPage) !== JSON.stringify(onSheet)) problems.push('fiche : logo ou barre du haut décalés');
     if (!onSheet[3] || Math.abs(onSheet[2][0] - onSheet[3][0]) > 1) problems.push('fiche : bulle à côté de son onglet');
     if (await page.$('.fly')) problems.push('fiche : logo volant resté à l\'écran');
+    // le navigateur a son propre geste de retour : la fiche ne doit pas glisser en plus
+    const touch = await ctx.newCDPSession(page);
+    for (const [type, x] of [['touchStart', 5], ['touchMove', 40], ['touchMove', 120]]) {
+      await touch.send('Input.dispatchTouchEvent', { type, touchPoints: [{ x, y: 400 }] });
+    }
+    await page.waitForTimeout(100);
+    if (await page.evaluate(() => document.getElementById('detail').getBoundingClientRect().x)) {
+      problems.push('fiche : glisse en même temps que le geste de retour du navigateur');
+    }
     await ctx.close();
   }
   await browser.close();
