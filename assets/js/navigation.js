@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=0b017fb3a6';
-import { $, isMobileLayout, ICONS } from './util.js?v=0b017fb3a6';
-import { state, findItem } from './state.js?v=0b017fb3a6';
-import { applyTheme } from './themes.js?v=0b017fb3a6';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=0b017fb3a6';
-import { hooks } from './hooks.js?v=0b017fb3a6';
+import { t, lang } from './i18n.js?v=3fc5f1433b';
+import { $, isMobileLayout, ICONS } from './util.js?v=3fc5f1433b';
+import { state, findItem } from './state.js?v=3fc5f1433b';
+import { applyTheme } from './themes.js?v=3fc5f1433b';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=3fc5f1433b';
+import { hooks } from './hooks.js?v=3fc5f1433b';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -43,13 +43,14 @@ export function markTab(id) {
 }
 
 function moveNavBubble() {
-  const nav = $('nav');
-  const bubble = nav.querySelector('.bub');
-  const current = nav.querySelector('[aria-current]');
-  if (bubble && current) {
-    bubble.style.left = current.offsetLeft + 'px';
-    bubble.style.width = current.offsetWidth + 'px';
-  }
+  document.querySelectorAll('nav').forEach((nav) => { // la barre de la page et sa copie sur une fiche
+    const bubble = nav.querySelector('.bub');
+    const current = nav.querySelector('[aria-current]');
+    if (bubble && current) {
+      bubble.style.left = current.offsetLeft + 'px';
+      bubble.style.width = current.offsetWidth + 'px';
+    }
+  });
 }
 
 /* ---------- interrupteur Sports collectifs / individuels ---------- */
@@ -102,59 +103,19 @@ function overlayHeader() {
     `data-l="${lang}" aria-label="Langue / Language"><span>FR</span><span>EN</span></button>`;
   header.querySelector('.dlang').onclick = () => hooks.setLanguage(lang === 'en' ? 'fr' : 'en');
   detail.prepend(header);
-  dockNav(true);
-}
-
-/* Sur une fiche en surimpression, la barre est rangée dans la fiche, juste sous son logo : elle y reste « collante »
-   comme sur une page normale, et c'est le navigateur qui la fait suivre le défilement (aucun retard, aucun à-coup).
-   Elle revient dans l'en-tête de la page pour la fermeture et pendant le glisser-retour, pour que la page du dessous
-   garde sa barre ; une marge garde alors sa place dans la fiche. */
-function dockNav(inSheet) {
-  const nav = $('nav');
-  const top = document.querySelector('#detail .dtop');
-  if (inSheet && top) {
-    top.style.marginBottom = '';
-    top.after(nav);
-  } else if (nav.closest('#detail')) {
-    const style = getComputedStyle(nav);
-    top.style.marginBottom = nav.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom) + 'px';
-    document.querySelector('header').append(nav);
-  }
-  placeNavOverSheet();
-}
-
-/* La barre au-dessus d'une fiche en surimpression, quand elle n'est pas rangée dedans (glisser-retour).
-   La barre est « collante » (position: sticky) : sur une page normale, elle part sous le logo puis reste
-   collée en haut quand on défile. Sur une fiche en surimpression, c'est la fiche qui défile, pas la page du
-   dessous : la barre ne le voit pas. On la décale donc (un seul translateY) pour qu'elle se place comme si la
-   page avait défilé autant que la fiche. La page du dessous n'est jamais déplacée. */
-let navShift = 0;
-
-function placeNavOverSheet() {
-  if (!overlayOpen() && !navShift) return;
-  const nav = $('nav');
-  let shift = 0;
-  if (overlayOpen() && !nav.closest('#detail')) {
-    const logoRow = document.querySelector('header .top');
-    const style = getComputedStyle(nav);
-    // sous le logo, en haut de page
-    const startTop = logoRow.offsetTop + logoRow.offsetHeight + parseFloat(style.marginTop);
-    const stuckTop = parseFloat(style.top); // collée en haut de l'écran
-    const topFor = (scrolled) => Math.max(stuckTop, startTop - scrolled);
-    // max(0, …) : le rebond élastique de l'iPhone en haut de page donne un défilement négatif, la barre doit l'ignorer
-    shift = topFor(Math.max(0, $('detail').scrollTop)) - topFor(Math.max(0, scrollY));
-    shift = Math.round(shift * devicePixelRatio) / devicePixelRatio; // au pixel près de l'écran (texte net)
-  }
-  if (shift !== navShift) {
-    navShift = shift;
-    nav.style.transform = shift ? `translateY(${shift}px)` : '';
-  }
+  // la fiche a sa propre copie de la barre, comme elle a son logo : la barre de la page ne bouge jamais, et celle-ci
+  // défile et se colle en haut avec la fiche (position: sticky), sans aucun calcul en JavaScript
+  const nav = $('nav').cloneNode(true);
+  nav.removeAttribute('id');
+  nav.querySelector('.bub').removeAttribute('style'); // sans ça, la bulle glisserait depuis son ancienne place
+  header.after(nav);
+  moveNavBubble();
 }
 
 function closeOverlay() {
+  landLogo();
   document.body.classList.remove('ovl');
   $('detail').removeAttribute('style');
-  dockNav(false); // la barre reprend sa place dans la page
 }
 
 /* ---------- onglets et fiches ---------- */
@@ -202,7 +163,6 @@ export function showDetail(id, keep, noPush) {
     applyTheme(document.body, item.theme);
   }
   markTab(parentTab);
-  dockNav(false); // la barre ne doit pas être effacée avec l'ancienne fiche
   detail.innerHTML = detailPageHtml(item);
   afterDetailRender(detail);
   if (overlay) overlayHeader();
@@ -213,29 +173,35 @@ export function showDetail(id, keep, noPush) {
   }
 }
 
-/* Ouverture depuis une carte : le logo de la carte s'agrandit et glisse jusqu'à sa place sur la fiche, pendant que
-   la fiche apparaît en fondu (View Transitions du navigateur ; sans elles, ou en « réduire les animations », la fiche
-   s'ouvre directement). Les styles du mouvement sont dans style.css (::view-transition-group(logo)). */
-const LOGO = ':scope > .lg, :scope > .acr';
+/* Ouverture depuis une carte : la fiche apparaît en fondu, et une copie de son logo part de la carte pour grandir et
+   glisser jusqu'à sa place. Rien d'autre ne bouge. (Pas de View Transitions : Safari iPhone décale toute la page.) */
+const FLY_MS = 400;
+let landLogo = () => {}; // termine le vol tout de suite : appui, retour arrière, autre onglet…
 
 export function openDetailFrom(card) {
-  const from = card.querySelector(LOGO);
-  if (!document.startViewTransition || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    showDetail(card.dataset.id);
-    return;
-  }
-  from.style.viewTransitionName = 'logo';
-  const done = document.startViewTransition(() => {
-    from.style.viewTransitionName = '';
-    showDetail(card.dataset.id);
-    const to = document.querySelector('#detail .dh > div').querySelector(LOGO);
-    if (!to) return;
-    to.style.viewTransitionName = 'logo';
-    // le gros logo doit être prêt avant la photo d'arrivée (il est déjà en cache : c'est le même fichier)
-    if (to.decode) return Promise.race([to.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 150))]);
-  });
-  done.finished.finally(() => document.querySelectorAll('#detail .dh .lg, #detail .dh .acr')
-    .forEach((el) => { el.style.viewTransitionName = ''; }));
+  const from = card.querySelector(':scope > .lg');
+  const start = from && from.getBoundingClientRect();
+  showDetail(card.dataset.id);
+  const to = document.querySelector('#detail .dh .lg');
+  if (!start || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  to.loading = 'eager';
+  to.decoding = 'sync'; // même fichier que sur la carte, déjà chargé : visible dès la première image
+  const end = to.getBoundingClientRect();
+  const fly = to.cloneNode();
+  fly.classList.add('fly');
+  fly.style.left = end.x + 'px';
+  fly.style.top = end.y + 'px';
+  document.body.append(fly);
+  from.style.visibility = to.style.visibility = 'hidden';
+  fly.animate([
+    { transform: `translate(${start.x - end.x}px, ${start.y - end.y}px) scale(${start.width / end.width})` },
+    { transform: 'none' },
+  ], { duration: FLY_MS, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' });
+  landLogo = () => {
+    from.style.visibility = to.style.visibility = '';
+    fly.remove();
+  };
+  setTimeout(landLogo, FLY_MS);
 }
 
 /** Redessine la page courante (après un changement de langue). */
@@ -302,7 +268,6 @@ export function initSwipeBack() {
       below.classList.add('swdrag');
       dim.classList.add('on');
       $('fback').classList.remove('on');
-      dockNav(false);
     }
     if (e.cancelable) e.preventDefault();
     dx = Math.max(0, touch.clientX - startX);
@@ -323,10 +288,7 @@ export function initSwipeBack() {
     setTimeout(() => {
       reset();
       if (leave && state.detailId && !detail.hidden) showTab(state.tab);
-      else {
-        dockNav(true);
-        updateBackButton();
-      }
+      else updateBackButton();
     }, 280);
   }
   addEventListener('touchend', end, { passive: true });
@@ -335,13 +297,11 @@ export function initSwipeBack() {
 
 /* ---------- mise en route ---------- */
 export function initNavigation() {
-  const placeNav = () => { moveNavBubble(); placeNavOverSheet(); };
-  addEventListener('resize', placeNav);
-  addEventListener('load', placeNav);
-  const onScroll = () => { updateBackButton(); placeNavOverSheet(); };
-  $('detail').addEventListener('scroll', onScroll, { passive: true });
-  // un doigt tiré sur la barre fait défiler la page du dessous
-  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('pointerdown', () => landLogo(), { passive: true });
+  addEventListener('resize', moveNavBubble);
+  addEventListener('load', moveNavBubble);
+  $('detail').addEventListener('scroll', updateBackButton, { passive: true });
+  addEventListener('scroll', updateBackButton, { passive: true });
   $('fback').onclick = () => {
     showTab(state.tab);
     updateBackButton();

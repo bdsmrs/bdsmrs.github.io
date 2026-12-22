@@ -70,6 +70,26 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
     await page.goto('about:blank'); // l'utilisateur quitte le site puis reclique sur son lien
     await page.goto(url);
     if (!await page.$('#intro')) problems.push('animation d\'ouverture : pas rejouée en revenant sur le site');
+    // Safari n'annonce pas toujours la fin d'une animation : l'ouverture ne doit pas en dépendre
+    await page.addInitScript(() => Object.defineProperty(Animation.prototype, 'finished',
+      { get: () => new Promise(() => {}) }));
+    await page.reload();
+    if (!await gone()) problems.push('animation d\'ouverture : barre bloquée si le navigateur n\'annonce pas sa fin');
+    await ctx.close();
+  }
+  // ouverture d'une fiche depuis sa carte : même en-tête que la page, bulle sous l'onglet, logo arrivé à sa place
+  {
+    const { ctx, page } = await openSite(browser, site, { vp: 'm', hash: 'projets' });
+    const bars = () => page.evaluate(() => ['header', '#detail'].map((root) => ['.top img', 'nav', 'nav [aria-current]',
+      'nav .bub'].map((s) => { const r = document.querySelector(`${root} ${s}`)?.getBoundingClientRect();
+      return r && [r.x, r.y, r.width].map(Math.round); })));
+    const card = page.locator('#g-proj [data-act="show"]').first();
+    await card.click();
+    await page.waitForTimeout(700);
+    const [onPage, onSheet] = await bars();
+    if (JSON.stringify(onPage) !== JSON.stringify(onSheet)) problems.push('fiche : logo ou barre du haut décalés');
+    if (!onSheet[3] || Math.abs(onSheet[2][0] - onSheet[3][0]) > 1) problems.push('fiche : bulle à côté de son onglet');
+    if (await page.$('.fly')) problems.push('fiche : logo volant resté à l\'écran');
     await ctx.close();
   }
   await browser.close();

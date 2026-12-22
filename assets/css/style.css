@@ -103,6 +103,9 @@ main {
 section:not([hidden]) {
   animation: fade 0.4s ease-out;
 }
+#detail:not([hidden]) {
+  animation: fondu 0.25s cubic-bezier(0.23, 1, 0.32, 1); /* une fiche ne glisse pas : seul son logo bouge (openDetailFrom) */
+}
 h2 {
   margin: 76px 0 12px;
   font-size: clamp(30px, 4.2vw, 46px);
@@ -434,8 +437,8 @@ nav button .hico {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: calc(env(safe-area-inset-top, 0px) + 8px) 0 0;
-    margin: 0 0 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px 4px;
+    margin: 0 -16px; /* la fiche a 16 px de marge : le logo se place exactement comme sur les autres pages */
   }
   .dtop img {
     width: 36px;
@@ -1926,9 +1929,10 @@ body[data-p="swd"] .mtg {
     backface-visibility: hidden;
   }
   #detail > nav {
-    margin-top: 8px; /* même hauteur que sur les autres pages (l'en-tête de la fiche est 4 px plus bas) */
-    margin-left: -8px; /* la fiche a 16 px de marge, la barre se place à 8 px du bord comme sur les autres pages */
-    margin-right: -8px;
+    margin: 4px -8px 10px; /* même place que sur les autres pages (la fiche a 16 px de marge) */
+  }
+  body.ovl header nav {
+    z-index: 7; /* sous la fiche (9) et son voile (8) : la fiche a sa propre barre */
   }
   body.ovl #detail::before {
     content: none;
@@ -4033,23 +4037,13 @@ form label.chk span::after {
   box-shadow: 0 0 0 1px var(--line);
   animation: intro-logo 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-/* ouverture d'une fiche depuis sa carte (openDetailFrom) : le logo glisse et grandit jusqu'à sa place,
-   la fiche apparaît en fondu par-dessus, un peu plus vite, pour que le logo reste ce que l'œil suit */
-::view-transition-group(logo) {
-  animation-duration: 0.4s;
-  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
-}
-::view-transition-old(logo),
-::view-transition-new(logo) {
-  animation-duration: 0.4s;
-  height: 100%;
-}
-::view-transition-old(root) {
-  animation: none; /* la page quittée reste nette dessous : pas de double image à mi-chemin */
-}
-::view-transition-new(root) {
-  animation: fondu 0.25s cubic-bezier(0.23, 1, 0.32, 1) both;
-  mix-blend-mode: normal;
+/* logo qui vole de la carte à sa place sur la fiche (openDetailFrom) */
+.lg.fly {
+  position: fixed;
+  z-index: 30;
+  margin: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
 }
 /* barre de chargement : vide au départ, main.js la remplit une fois le site construit (playIntro) */
 .ibar {
