@@ -1916,7 +1916,7 @@ body[data-p="swd"] .mtg {
     overflow-y: auto;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
+    overscroll-behavior: none; /* pas de rebond élastique : la barre du haut reste immobile quand on tire en haut de la fiche */
     background: var(--bg);
     color: var(--ink);
     padding: 0 16px 70px;

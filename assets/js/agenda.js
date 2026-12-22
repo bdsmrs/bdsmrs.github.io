@@ -1,11 +1,11 @@
 /* Agenda : événements à venir (les dates passées disparaissent seules), aperçu sur l'accueil,
    liste filtrable dans « L'asso », « Prochains matchs » sur les pages sports
    et « Billetterie ouverte » sur les projets. */
-import { t, isEnglish, locale } from './i18n.js?v=5008735ac7';
-import { $, pad2, dateAtNoon, daysUntil, ICONS, escapeHtml, unescapeHtml, toIdentifier } from './util.js?v=5008735ac7';
-import { state, site, findItem } from './state.js?v=5008735ac7';
-import { agendaColor } from './themes.js?v=5008735ac7';
-import { showTab } from './navigation.js?v=5008735ac7';
+import { t, isEnglish, locale } from './i18n.js?v=4a3b8f27b4';
+import { $, pad2, dateAtNoon, daysUntil, ICONS, escapeHtml, unescapeHtml, toIdentifier } from './util.js?v=4a3b8f27b4';
+import { state, site, findItem } from './state.js?v=4a3b8f27b4';
+import { agendaColor } from './themes.js?v=4a3b8f27b4';
+import { showTab } from './navigation.js?v=4a3b8f27b4';
 
 /** Événements pas encore terminés, du plus proche au plus lointain. */
 /** « 20h15 » → 1215 minutes ; sans heure → -1 (l'événement de la journée passe en premier). */

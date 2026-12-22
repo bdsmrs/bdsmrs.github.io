@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=5008735ac7';
-import { $, isMobileLayout, ICONS } from './util.js?v=5008735ac7';
-import { state, findItem } from './state.js?v=5008735ac7';
-import { applyTheme } from './themes.js?v=5008735ac7';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=5008735ac7';
-import { hooks } from './hooks.js?v=5008735ac7';
+import { t, lang } from './i18n.js?v=4a3b8f27b4';
+import { $, isMobileLayout, ICONS } from './util.js?v=4a3b8f27b4';
+import { state, findItem } from './state.js?v=4a3b8f27b4';
+import { applyTheme } from './themes.js?v=4a3b8f27b4';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=4a3b8f27b4';
+import { hooks } from './hooks.js?v=4a3b8f27b4';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -124,7 +124,8 @@ function placeNavOverSheet() {
     const startTop = logoRow.offsetTop + logoRow.offsetHeight + parseFloat(style.marginTop);
     const stuckTop = parseFloat(style.top); // collée en haut de l'écran
     const topFor = (scrolled) => Math.max(stuckTop, startTop - scrolled);
-    shift = topFor($('detail').scrollTop) - topFor(scrollY);
+    // max(0, …) : le rebond élastique de l'iPhone en haut de page donne un défilement négatif, la barre doit l'ignorer
+    shift = topFor(Math.max(0, $('detail').scrollTop)) - topFor(Math.max(0, scrollY));
     shift = Math.round(shift * devicePixelRatio) / devicePixelRatio; // au pixel près de l'écran (texte net)
   }
   if (shift !== navShift) {
