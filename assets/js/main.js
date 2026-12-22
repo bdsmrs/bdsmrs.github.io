@@ -1,23 +1,23 @@
 /* Point d'entrée du site : lit le contenu, dessine les pages, branche les interactions.
    Ordre des modules : util → i18n → content → … → main (voir README). */
-import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=036c20f5dc';
-import { $ } from './util.js?v=036c20f5dc';
-import { state, site } from './state.js?v=036c20f5dc';
-import { loadContent } from './content.js?v=036c20f5dc';
+import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=7162675b5a';
+import { $ } from './util.js?v=7162675b5a';
+import { state, site } from './state.js?v=7162675b5a';
+import { loadContent } from './content.js?v=7162675b5a';
 import { renderNav, initNavigation, startRouting, initSwipeBack, refreshCurrentPage, showTab,
-  showDetail } from './navigation.js?v=036c20f5dc';
-import { renderItemLists } from './cards.js?v=036c20f5dc';
-import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=036c20f5dc';
-import { renderAgenda } from './agenda.js?v=036c20f5dc';
-import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=036c20f5dc';
-import { renderLegal } from './legal.js?v=036c20f5dc';
+  showDetail } from './navigation.js?v=7162675b5a';
+import { renderItemLists } from './cards.js?v=7162675b5a';
+import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=7162675b5a';
+import { renderAgenda } from './agenda.js?v=7162675b5a';
+import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=7162675b5a';
+import { renderLegal } from './legal.js?v=7162675b5a';
 import { renderPrices, fillSportLists, updateFormRules, initLicenceForm,
-  initFormSteps } from './licence.js?v=036c20f5dc';
-import { initGalleries } from './gallery.js?v=036c20f5dc';
-import { initPartners } from './partners.js?v=036c20f5dc';
-import { initDetail } from './detail.js?v=036c20f5dc';
-import { initActions } from './actions.js?v=036c20f5dc';
-import { hooks } from './hooks.js?v=036c20f5dc';
+  initFormSteps } from './licence.js?v=7162675b5a';
+import { initGalleries } from './gallery.js?v=7162675b5a';
+import { initPartners } from './partners.js?v=7162675b5a';
+import { initDetail } from './detail.js?v=7162675b5a';
+import { initActions } from './actions.js?v=7162675b5a';
+import { hooks } from './hooks.js?v=7162675b5a';
 
 const CONTENT_FILES = ['accueil', 'agenda', 'sports', 'projets', 'mandat-bds'];
 const OPTIONAL_FILES = ['agenda']; // un agenda vide ou absent ne bloque pas le site
@@ -107,28 +107,13 @@ function reveal() {
   playIntro();
 }
 
-/* Barre de l'ouverture : elle part de 0 quand le logo est affiché (ou au bout d'une seconde s'il tarde), se remplit
-   d'un seul trait jusqu'au bout en 1,5 s puis reste pleine un instant. */
-const introBar = startIntroBar();
-
-function startIntroBar() {
-  const fill = document.querySelector('#intro .ibar span');
-  const img = document.querySelector('#intro img');
-  if (!fill || !img) return Promise.resolve();
-  const logoShown = Promise.race([img.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 1000))]);
-  return logoShown.then(() => fill.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 1500,
-    endDelay: 120, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' }).finished).catch(() => {});
-}
-
-/* Ouverture du site, à chaque arrivée : quand la barre est pleine et la page prête, le logo glisse
-   vers sa place (gros logo de l'accueil, sinon celui de l'en-tête) pendant que le fond s'efface.
+/* Ouverture du site, à chaque arrivée (rechargement compris). La barre ne part qu'une fois le site construit
+   derrière le logo : plus rien n'occupe le téléphone, elle glisse donc sans à-coup de 0 jusqu'au bout en 1,5 s.
+   Puis le logo glisse vers sa place (gros logo de l'accueil, sinon celui de l'en-tête) pendant que le fond s'efface.
    Un appui ou une touche passe directement à la fin. */
 function playIntro() {
   const intro = $('intro');
   if (!intro) return;
-  // rejouée à chaque arrivée sur le site (lien, favori, retour depuis un autre site), pas au simple rechargement
-  const nav = performance.getEntriesByType('navigation')[0];
-  const seen = nav && nav.type === 'reload';
   const target = state.tab === 'accueil' && !state.detailId ? $('hlogo') : document.querySelector('header img');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let anims = [];
@@ -137,7 +122,6 @@ function playIntro() {
     target.style.visibility = '';
     intro.remove();
   };
-  if (seen) return end();
   if (!reduce) target.style.visibility = 'hidden';
   intro.addEventListener('pointerdown', end);
   addEventListener('keydown', end, { once: true });
@@ -164,7 +148,14 @@ function playIntro() {
     }
     anims[0].finished.then(end, end);
   };
-  Promise.allSettled([...logo.getAnimations().map((a) => a.finished), introBar]).then(leave);
+  const logoShown = Promise.race([logo.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 1000))]);
+  const painted = () => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+  logoShown.then(painted).then(() => {
+    if (!intro.isConnected) return;
+    anims = [bar.firstElementChild.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 1500,
+      endDelay: 150, easing: 'linear', fill: 'forwards' })];
+    anims[0].finished.then(leave, () => {});
+  });
 }
 
 function showLoadError(error) {

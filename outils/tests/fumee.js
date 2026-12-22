@@ -56,17 +56,16 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
     }
   }
   // animation d'ouverture : elle se retire seule, rend le logo de l'accueil visible,
-  // ne se rejoue pas au rechargement, mais se rejoue en revenant sur le site
+  // et se rejoue au rechargement comme en revenant sur le site
   {
     const { ctx, page } = await openSite(browser, site, { vp: 'm', intro: true });
-    const gone = await page.waitForSelector('#intro', { state: 'detached', timeout:
-      4000 }).then(() => true, () => false);
-    if (!gone) problems.push('animation d\'ouverture : le logo reste affiché par-dessus le site');
+    const gone = () => page.waitForSelector('#intro', { state: 'detached', timeout: 6000 }).then(() => true, () => false);
+    if (!await gone()) problems.push('animation d\'ouverture : le logo reste affiché par-dessus le site');
     const logo = await page.evaluate(() => getComputedStyle(document.getElementById('hlogo')).visibility);
     if (logo !== 'visible') problems.push('animation d\'ouverture : logo de l\'accueil resté caché');
     await page.reload();
-    await page.waitForFunction(() => !document.documentElement.classList.contains('cload'));
-    if (await page.$('#intro')) problems.push('animation d\'ouverture : rejouée au rechargement de la page');
+    if (!await page.$('#intro')) problems.push('animation d\'ouverture : pas rejouée au rechargement de la page');
+    await gone();
     const url = page.url();
     await page.goto('about:blank'); // l'utilisateur quitte le site puis reclique sur son lien
     await page.goto(url);

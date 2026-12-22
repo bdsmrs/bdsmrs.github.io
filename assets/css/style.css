@@ -4002,7 +4002,7 @@ form label.chk span::after {
 
 /* ========== Animations ========== */
 /* ouverture du site : le logo s'affiche pendant le chargement, puis main.js le fait glisser à sa place (playIntro) ;
-   retiré quoi qu'il arrive au bout de 8 secondes, comme la page cachée au chargement */
+   retiré quoi qu'il arrive au bout de 12 secondes (la page cachée, elle, s'affiche au bout de 8) */
 #intro {
   position: fixed;
   inset: 0;
@@ -4012,7 +4012,7 @@ form label.chk span::after {
   align-items: center;
   justify-content: center;
   gap: 32px;
-  animation: disparition 0s 8s forwards;
+  animation: disparition 0s 12s forwards;
 }
 #intro i {
   position: absolute;
@@ -4028,7 +4028,7 @@ form label.chk span::after {
   box-shadow: 0 0 0 1px var(--line);
   animation: intro-logo 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-/* barre de chargement : vide au départ, main.js la remplit une fois le logo affiché (startIntroBar) */
+/* barre de chargement : vide au départ, main.js la remplit une fois le site construit (playIntro) */
 .ibar {
   position: relative;
   width: 132px;
