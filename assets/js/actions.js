@@ -1,9 +1,9 @@
 /* Actions déclenchées depuis le HTML : <button data-act="nom" data-id="…">.
    Un seul écouteur pour toute la page ; aucune action n'est écrite dans le HTML. */
-import { $ } from './util.js?v=7162675b5a';
-import { showTab, showDetail } from './navigation.js?v=7162675b5a';
-import { goToAgenda, setAgendaOpen, setAgendaFilter } from './agenda.js?v=7162675b5a';
-import { flipCard } from './board.js?v=7162675b5a';
+import { $ } from './util.js?v=5008735ac7';
+import { showTab, openDetailFrom } from './navigation.js?v=5008735ac7';
+import { goToAgenda, setAgendaOpen, setAgendaFilter } from './agenda.js?v=5008735ac7';
+import { flipCard } from './board.js?v=5008735ac7';
 
 const toggleFold = (button) => {
   const open = button.getAttribute('aria-expanded') !== 'true';
@@ -13,7 +13,7 @@ const toggleFold = (button) => {
 
 const ACTIONS = {
   go: (el) => showTab(el.dataset.id),           // onglet
-  show: (el) => showDetail(el.dataset.id),      // fiche sport / projet
+  show: (el) => openDetailFrom(el),             // fiche sport / projet (le logo s'agrandit jusqu'à la fiche)
   goLic: () => showTab('adhesion'),             // prendre sa licence
   goAg: (el) => { setAgendaFilter(el.dataset.id || 'tous'); goToAgenda(); },
     // agenda (filtré sur un sport si data-id, sinon tout)

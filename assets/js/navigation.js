@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=7162675b5a';
-import { $, isMobileLayout, ICONS } from './util.js?v=7162675b5a';
-import { state, findItem } from './state.js?v=7162675b5a';
-import { applyTheme } from './themes.js?v=7162675b5a';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=7162675b5a';
-import { hooks } from './hooks.js?v=7162675b5a';
+import { t, lang } from './i18n.js?v=5008735ac7';
+import { $, isMobileLayout, ICONS } from './util.js?v=5008735ac7';
+import { state, findItem } from './state.js?v=5008735ac7';
+import { applyTheme } from './themes.js?v=5008735ac7';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=5008735ac7';
+import { hooks } from './hooks.js?v=5008735ac7';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -192,6 +192,31 @@ export function showDetail(id, keep, noPush) {
     else window.scrollTo(0, 0);
     if (!noPush) setAddress(true, id);
   }
+}
+
+/* Ouverture depuis une carte : le logo de la carte s'agrandit et glisse jusqu'à sa place sur la fiche, pendant que
+   la fiche apparaît en fondu (View Transitions du navigateur ; sans elles, ou en « réduire les animations », la fiche
+   s'ouvre directement). Les styles du mouvement sont dans style.css (::view-transition-group(logo)). */
+const LOGO = ':scope > .lg, :scope > .acr';
+
+export function openDetailFrom(card) {
+  const from = card.querySelector(LOGO);
+  if (!document.startViewTransition || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showDetail(card.dataset.id);
+    return;
+  }
+  from.style.viewTransitionName = 'logo';
+  const done = document.startViewTransition(() => {
+    from.style.viewTransitionName = '';
+    showDetail(card.dataset.id);
+    const to = document.querySelector('#detail .dh > div').querySelector(LOGO);
+    if (!to) return;
+    to.style.viewTransitionName = 'logo';
+    // le gros logo doit être prêt avant la photo d'arrivée (il est déjà en cache : c'est le même fichier)
+    if (to.decode) return Promise.race([to.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 150))]);
+  });
+  done.finished.finally(() => document.querySelectorAll('#detail .dh .lg, #detail .dh .acr')
+    .forEach((el) => { el.style.viewTransitionName = ''; }));
 }
 
 /** Redessine la page courante (après un changement de langue). */

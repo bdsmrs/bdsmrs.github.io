@@ -4028,6 +4028,24 @@ form label.chk span::after {
   box-shadow: 0 0 0 1px var(--line);
   animation: intro-logo 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+/* ouverture d'une fiche depuis sa carte (openDetailFrom) : le logo glisse et grandit jusqu'à sa place,
+   la fiche apparaît en fondu par-dessus, un peu plus vite, pour que le logo reste ce que l'œil suit */
+::view-transition-group(logo) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+}
+::view-transition-old(logo),
+::view-transition-new(logo) {
+  animation-duration: 0.4s;
+  height: 100%;
+}
+::view-transition-old(root) {
+  animation: none; /* la page quittée reste nette dessous : pas de double image à mi-chemin */
+}
+::view-transition-new(root) {
+  animation: fondu 0.25s cubic-bezier(0.23, 1, 0.32, 1) both;
+  mix-blend-mode: normal;
+}
 /* barre de chargement : vide au départ, main.js la remplit une fois le site construit (playIntro) */
 .ibar {
   position: relative;
