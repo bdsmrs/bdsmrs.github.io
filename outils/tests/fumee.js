@@ -85,7 +85,7 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
       return r && [r.x, r.y, r.width].map(Math.round); })));
     const card = page.locator('#g-proj [data-act="show"]').first();
     await card.click();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(1100);
     const [onPage, onSheet] = await bars();
     if (JSON.stringify(onPage) !== JSON.stringify(onSheet)) problems.push('fiche : logo ou barre du haut décalés');
     if (!onSheet[3] || Math.abs(onSheet[2][0] - onSheet[3][0]) > 1) problems.push('fiche : bulle à côté de son onglet');

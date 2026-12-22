@@ -1,8 +1,8 @@
 /* Listes de l'onglet Sports (collectifs, individuels) et de l'onglet Projets : une carte par sport ou projet. */
-import { bilingual } from './i18n.js?v=3fc5f1433b';
-import { $ } from './util.js?v=3fc5f1433b';
-import { site } from './state.js?v=3fc5f1433b';
-import { logoHtml, trainingDaysHtml } from './detail.js?v=3fc5f1433b';
+import { bilingual } from './i18n.js?v=98fc6e3fe4';
+import { $ } from './util.js?v=98fc6e3fe4';
+import { site } from './state.js?v=98fc6e3fe4';
+import { logoHtml, trainingDaysHtml } from './detail.js?v=98fc6e3fe4';
 
 const LIST_OF_CATEGORY = { indiv: 'g-indiv', co: 'g-co', projets: 'g-proj' };
 

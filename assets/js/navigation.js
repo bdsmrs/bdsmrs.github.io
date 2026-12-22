@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=3fc5f1433b';
-import { $, isMobileLayout, ICONS } from './util.js?v=3fc5f1433b';
-import { state, findItem } from './state.js?v=3fc5f1433b';
-import { applyTheme } from './themes.js?v=3fc5f1433b';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=3fc5f1433b';
-import { hooks } from './hooks.js?v=3fc5f1433b';
+import { t, lang } from './i18n.js?v=98fc6e3fe4';
+import { $, isMobileLayout, ICONS } from './util.js?v=98fc6e3fe4';
+import { state, findItem } from './state.js?v=98fc6e3fe4';
+import { applyTheme } from './themes.js?v=98fc6e3fe4';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=98fc6e3fe4';
+import { hooks } from './hooks.js?v=98fc6e3fe4';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -175,15 +175,23 @@ export function showDetail(id, keep, noPush) {
 
 /* Ouverture depuis une carte : la fiche apparaît en fondu, et une copie de son logo part de la carte pour grandir et
    glisser jusqu'à sa place. Rien d'autre ne bouge. (Pas de View Transitions : Safari iPhone décale toute la page.) */
-const FLY_MS = 400;
 let landLogo = () => {}; // termine le vol tout de suite : appui, retour arrière, autre onglet…
 
 export function openDetailFrom(card) {
   const from = card.querySelector(':scope > .lg');
   const start = from && from.getBoundingClientRect();
   showDetail(card.dataset.id);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // sur téléphone la fiche change la couleur de tout l'écran : plus lent et plus doux, et le texte n'arrive qu'une fois
+  // la page du dessous recouverte (jamais deux textes l'un sur l'autre)
+  const phone = overlayOpen();
+  const duration = phone ? 700 : 400;
+  if (phone) {
+    document.querySelectorAll('#detail > :not(.dtop, nav)').forEach((el) => el.animate(
+      [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration }));
+  }
   const to = document.querySelector('#detail .dh .lg');
-  if (!start || !to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!start || !to) return;
   to.loading = 'eager';
   to.decoding = 'sync'; // même fichier que sur la carte, déjà chargé : visible dès la première image
   const end = to.getBoundingClientRect();
@@ -196,12 +204,12 @@ export function openDetailFrom(card) {
   fly.animate([
     { transform: `translate(${start.x - end.x}px, ${start.y - end.y}px) scale(${start.width / end.width})` },
     { transform: 'none' },
-  ], { duration: FLY_MS, easing: 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' });
+  ], { duration, easing: phone ? 'cubic-bezier(0.45, 0, 0.2, 1)' : 'cubic-bezier(0.77, 0, 0.175, 1)', fill: 'forwards' });
   landLogo = () => {
     from.style.visibility = to.style.visibility = '';
     fly.remove();
   };
-  setTimeout(landLogo, FLY_MS);
+  setTimeout(landLogo, duration);
 }
 
 /** Redessine la page courante (après un changement de langue). */

@@ -1931,6 +1931,9 @@ body[data-p="swd"] .mtg {
   #detail > nav {
     margin: 4px -8px 10px; /* même place que sur les autres pages (la fiche a 16 px de marge) */
   }
+  #detail:not([hidden]) {
+    animation: fondu 0.45s ease-in-out; /* tout l'écran change de couleur : fondu plus lent que sur ordinateur */
+  }
   body.ovl header nav {
     z-index: 7; /* sous la fiche (9) et son voile (8) : la fiche a sa propre barre */
   }
