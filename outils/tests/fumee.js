@@ -56,7 +56,7 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
     }
   }
   // animation d'ouverture : elle se retire seule, rend le logo de l'accueil visible,
-  // et ne se rejoue pas au rechargement
+  // ne se rejoue pas au rechargement, mais se rejoue en revenant sur le site
   {
     const { ctx, page } = await openSite(browser, site, { vp: 'm', intro: true });
     const gone = await page.waitForSelector('#intro', { state: 'detached', timeout:
@@ -67,6 +67,10 @@ const SUSPECT = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
     await page.reload();
     await page.waitForFunction(() => !document.documentElement.classList.contains('cload'));
     if (await page.$('#intro')) problems.push('animation d\'ouverture : rejouée au rechargement de la page');
+    const url = page.url();
+    await page.goto('about:blank'); // l'utilisateur quitte le site puis reclique sur son lien
+    await page.goto(url);
+    if (!await page.$('#intro')) problems.push('animation d\'ouverture : pas rejouée en revenant sur le site');
     await ctx.close();
   }
   await browser.close();

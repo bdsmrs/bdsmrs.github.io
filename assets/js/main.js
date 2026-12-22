@@ -1,23 +1,23 @@
 /* Point d'entrée du site : lit le contenu, dessine les pages, branche les interactions.
    Ordre des modules : util → i18n → content → … → main (voir README). */
-import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=4605ac6987';
-import { $ } from './util.js?v=4605ac6987';
-import { state, site } from './state.js?v=4605ac6987';
-import { loadContent } from './content.js?v=4605ac6987';
+import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=036c20f5dc';
+import { $ } from './util.js?v=036c20f5dc';
+import { state, site } from './state.js?v=036c20f5dc';
+import { loadContent } from './content.js?v=036c20f5dc';
 import { renderNav, initNavigation, startRouting, initSwipeBack, refreshCurrentPage, showTab,
-  showDetail } from './navigation.js?v=4605ac6987';
-import { renderItemLists } from './cards.js?v=4605ac6987';
-import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=4605ac6987';
-import { renderAgenda } from './agenda.js?v=4605ac6987';
-import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=4605ac6987';
-import { renderLegal } from './legal.js?v=4605ac6987';
+  showDetail } from './navigation.js?v=036c20f5dc';
+import { renderItemLists } from './cards.js?v=036c20f5dc';
+import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=036c20f5dc';
+import { renderAgenda } from './agenda.js?v=036c20f5dc';
+import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=036c20f5dc';
+import { renderLegal } from './legal.js?v=036c20f5dc';
 import { renderPrices, fillSportLists, updateFormRules, initLicenceForm,
-  initFormSteps } from './licence.js?v=4605ac6987';
-import { initGalleries } from './gallery.js?v=4605ac6987';
-import { initPartners } from './partners.js?v=4605ac6987';
-import { initDetail } from './detail.js?v=4605ac6987';
-import { initActions } from './actions.js?v=4605ac6987';
-import { hooks } from './hooks.js?v=4605ac6987';
+  initFormSteps } from './licence.js?v=036c20f5dc';
+import { initGalleries } from './gallery.js?v=036c20f5dc';
+import { initPartners } from './partners.js?v=036c20f5dc';
+import { initDetail } from './detail.js?v=036c20f5dc';
+import { initActions } from './actions.js?v=036c20f5dc';
+import { hooks } from './hooks.js?v=036c20f5dc';
 
 const CONTENT_FILES = ['accueil', 'agenda', 'sports', 'projets', 'mandat-bds'];
 const OPTIONAL_FILES = ['agenda']; // un agenda vide ou absent ne bloque pas le site
@@ -120,17 +120,15 @@ function startIntroBar() {
     endDelay: 120, easing: 'cubic-bezier(0.45, 0, 0.25, 1)', fill: 'forwards' }).finished).catch(() => {});
 }
 
-/* Ouverture du site, une fois par visite : quand la barre est pleine et la page prête, le logo glisse
+/* Ouverture du site, à chaque arrivée : quand la barre est pleine et la page prête, le logo glisse
    vers sa place (gros logo de l'accueil, sinon celui de l'en-tête) pendant que le fond s'efface.
    Un appui ou une touche passe directement à la fin. */
 function playIntro() {
   const intro = $('intro');
   if (!intro) return;
-  let seen = false;
-  try {
-    seen = sessionStorage.getItem('bdsintro') === '1';
-    sessionStorage.setItem('bdsintro', '1');
-  } catch (e) { /* stockage bloqué (navigation privée) : l'animation se joue */ }
+  // rejouée à chaque arrivée sur le site (lien, favori, retour depuis un autre site), pas au simple rechargement
+  const nav = performance.getEntriesByType('navigation')[0];
+  const seen = nav && nav.type === 'reload';
   const target = state.tab === 'accueil' && !state.detailId ? $('hlogo') : document.querySelector('header img');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let anims = [];

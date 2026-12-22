@@ -46,8 +46,8 @@ async function openSite(browser, root, { vp = 'm', scheme = 'light', lang = 'fr'
       'application/octet-stream', 'cache-control': 'no-store' } });
   });
   await ctx.addInitScript((l) => { try { localStorage.setItem('bdslang', l); } catch (e) {} }, lang);
-  if (!intro) await ctx.addInitScript(() => { try { sessionStorage.setItem('bdsintro',
-    '1'); } catch (e) {} }); // animation d'ouverture déjà vue
+  if (!intro) await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded',
+    () => document.getElementById('intro')?.remove())); // sans animation d'ouverture
   if (now) await ctx.clock.setFixedTime(new Date(now));
   const page = await ctx.newPage();
   if (notch) await (await ctx.newCDPSession(page)).send('Emulation.setSafeAreaInsetsOverride', { insets: NOTCH });

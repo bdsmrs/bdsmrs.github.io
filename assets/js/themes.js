@@ -1,7 +1,7 @@
 /* Couleurs des pages sports et projets.
    Les palettes ci-dessous ont été réglées à la main. Si les couleurs changent dans le CMS,
    une palette est calculée automatiquement à partir du fond et de l'accent. */
-import { hexColor } from './util.js?v=4605ac6987';
+import { hexColor } from './util.js?v=036c20f5dc';
 
 const DEFAULT_BG = '#0a0f2e';
 const DEFAULT_ACCENT = '#86a0ff';

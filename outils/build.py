@@ -81,6 +81,13 @@ def stamp_versions():
     p = os.path.join(SITE, 'index.html')
     s = open(p, encoding='utf-8').read()
     s2 = re.sub(r'(assets/css/style\.css|assets/js/main\.js)(\?v=[0-9a-f]+)?"', lambda m: f'{m.group(1)}?v={v}"', s)
+    # tous les modules demandés d'un coup, avec la feuille de style, au lieu de vagues successives (ouverture plus rapide)
+    preload = ''.join(f'<link rel="preload" href="content/{name}.json" as="fetch" crossorigin>\n' for name in CONTENT)
+    preload += ''.join(f'<link rel="modulepreload" href="assets/js/{os.path.basename(f)}?v={v}">\n'
+                       for f in sorted(files) if f.endswith('.js') and not f.endswith('main.js'))
+    s2 = re.sub(r'<link rel="(modulepreload|preload" href="content/)[^\n]*\n', '', s2)
+    s2 = re.sub(r'<link rel="stylesheet" href="assets/css/style\.css[^\n]*\n', lambda m: m.group(0) + preload, s2,
+                count=1)
     write_if_changed(p, s2)
     return v
 
