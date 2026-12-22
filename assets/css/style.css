@@ -1925,6 +1925,11 @@ body[data-p="swd"] .mtg {
     will-change: transform;
     backface-visibility: hidden;
   }
+  #detail > nav {
+    margin-top: 8px; /* même hauteur que sur les autres pages (l'en-tête de la fiche est 4 px plus bas) */
+    margin-left: -8px; /* la fiche a 16 px de marge, la barre se place à 8 px du bord comme sur les autres pages */
+    margin-right: -8px;
+  }
   body.ovl #detail::before {
     content: none;
   }

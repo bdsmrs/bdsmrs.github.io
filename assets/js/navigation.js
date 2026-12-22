@@ -1,12 +1,12 @@
 /* Navigation : onglets, fiches sports/projets, adresse de la page (#foot, #projets…),
    barre « liquid glass » et sa bulle, interrupteur Collectifs / Individuels,
    fiche en surimpression sur téléphone (retour par glissement depuis le bord gauche). */
-import { t, lang } from './i18n.js?v=4a3b8f27b4';
-import { $, isMobileLayout, ICONS } from './util.js?v=4a3b8f27b4';
-import { state, findItem } from './state.js?v=4a3b8f27b4';
-import { applyTheme } from './themes.js?v=4a3b8f27b4';
-import { detailPageHtml, afterDetailRender } from './detail.js?v=4a3b8f27b4';
-import { hooks } from './hooks.js?v=4a3b8f27b4';
+import { t, lang } from './i18n.js?v=07ca117ad5';
+import { $, isMobileLayout, ICONS } from './util.js?v=07ca117ad5';
+import { state, findItem } from './state.js?v=07ca117ad5';
+import { applyTheme } from './themes.js?v=07ca117ad5';
+import { detailPageHtml, afterDetailRender } from './detail.js?v=07ca117ad5';
+import { hooks } from './hooks.js?v=07ca117ad5';
 
 export const TABS = [
   { id: 'accueil', label: 'Accueil', short: 'Accueil' },
@@ -102,11 +102,28 @@ function overlayHeader() {
     `data-l="${lang}" aria-label="Langue / Language"><span>FR</span><span>EN</span></button>`;
   header.querySelector('.dlang').onclick = () => hooks.setLanguage(lang === 'en' ? 'fr' : 'en');
   detail.prepend(header);
-  header.style.marginBottom = $('nav').offsetHeight + 14 + 'px'; // place de la barre sous le logo de la fiche
+  dockNav(true);
+}
+
+/* Sur une fiche en surimpression, la barre est rangée dans la fiche, juste sous son logo : elle y reste « collante »
+   comme sur une page normale, et c'est le navigateur qui la fait suivre le défilement (aucun retard, aucun à-coup).
+   Elle revient dans l'en-tête de la page pour la fermeture et pendant le glisser-retour, pour que la page du dessous
+   garde sa barre ; une marge garde alors sa place dans la fiche. */
+function dockNav(inSheet) {
+  const nav = $('nav');
+  const top = document.querySelector('#detail .dtop');
+  if (inSheet && top) {
+    top.style.marginBottom = '';
+    top.after(nav);
+  } else if (nav.closest('#detail')) {
+    const style = getComputedStyle(nav);
+    top.style.marginBottom = nav.offsetHeight + parseFloat(style.marginTop) + parseFloat(style.marginBottom) + 'px';
+    document.querySelector('header').append(nav);
+  }
   placeNavOverSheet();
 }
 
-/* La barre au-dessus d'une fiche en surimpression.
+/* La barre au-dessus d'une fiche en surimpression, quand elle n'est pas rangée dedans (glisser-retour).
    La barre est « collante » (position: sticky) : sur une page normale, elle part sous le logo puis reste
    collée en haut quand on défile. Sur une fiche en surimpression, c'est la fiche qui défile, pas la page du
    dessous : la barre ne le voit pas. On la décale donc (un seul translateY) pour qu'elle se place comme si la
@@ -117,7 +134,7 @@ function placeNavOverSheet() {
   if (!overlayOpen() && !navShift) return;
   const nav = $('nav');
   let shift = 0;
-  if (overlayOpen()) {
+  if (overlayOpen() && !nav.closest('#detail')) {
     const logoRow = document.querySelector('header .top');
     const style = getComputedStyle(nav);
     // sous le logo, en haut de page
@@ -137,7 +154,7 @@ function placeNavOverSheet() {
 function closeOverlay() {
   document.body.classList.remove('ovl');
   $('detail').removeAttribute('style');
-  placeNavOverSheet(); // la barre reprend sa place dans la page
+  dockNav(false); // la barre reprend sa place dans la page
 }
 
 /* ---------- onglets et fiches ---------- */
@@ -185,6 +202,7 @@ export function showDetail(id, keep, noPush) {
     applyTheme(document.body, item.theme);
   }
   markTab(parentTab);
+  dockNav(false); // la barre ne doit pas être effacée avec l'ancienne fiche
   detail.innerHTML = detailPageHtml(item);
   afterDetailRender(detail);
   if (overlay) overlayHeader();
@@ -284,6 +302,7 @@ export function initSwipeBack() {
       below.classList.add('swdrag');
       dim.classList.add('on');
       $('fback').classList.remove('on');
+      dockNav(false);
     }
     if (e.cancelable) e.preventDefault();
     dx = Math.max(0, touch.clientX - startX);
@@ -304,7 +323,10 @@ export function initSwipeBack() {
     setTimeout(() => {
       reset();
       if (leave && state.detailId && !detail.hidden) showTab(state.tab);
-      else updateBackButton();
+      else {
+        dockNav(true);
+        updateBackButton();
+      }
     }, 280);
   }
   addEventListener('touchend', end, { passive: true });
