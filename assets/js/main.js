@@ -1,23 +1,23 @@
 /* Point d'entrée du site : lit le contenu, dessine les pages, branche les interactions.
    Ordre des modules : util → i18n → content → … → main (voir README). */
-import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=07ca117ad5';
-import { $ } from './util.js?v=07ca117ad5';
-import { state, site } from './state.js?v=07ca117ad5';
-import { loadContent } from './content.js?v=07ca117ad5';
+import { lang, storeLanguage, translateStaticTexts } from './i18n.js?v=0b017fb3a6';
+import { $ } from './util.js?v=0b017fb3a6';
+import { state, site } from './state.js?v=0b017fb3a6';
+import { loadContent } from './content.js?v=0b017fb3a6';
 import { renderNav, initNavigation, startRouting, initSwipeBack, refreshCurrentPage, showTab,
-  showDetail } from './navigation.js?v=07ca117ad5';
-import { renderItemLists } from './cards.js?v=07ca117ad5';
-import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=07ca117ad5';
-import { renderAgenda } from './agenda.js?v=07ca117ad5';
-import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=07ca117ad5';
-import { renderLegal } from './legal.js?v=07ca117ad5';
+  showDetail } from './navigation.js?v=0b017fb3a6';
+import { renderItemLists } from './cards.js?v=0b017fb3a6';
+import { boardHtml, pastBdsBoardsHtml, initBoard } from './board.js?v=0b017fb3a6';
+import { renderAgenda } from './agenda.js?v=0b017fb3a6';
+import { renderNextEvent, renderHomeBlocks, renderContact, initHome } from './home.js?v=0b017fb3a6';
+import { renderLegal } from './legal.js?v=0b017fb3a6';
 import { renderPrices, fillSportLists, updateFormRules, initLicenceForm,
-  initFormSteps } from './licence.js?v=07ca117ad5';
-import { initGalleries } from './gallery.js?v=07ca117ad5';
-import { initPartners } from './partners.js?v=07ca117ad5';
-import { initDetail } from './detail.js?v=07ca117ad5';
-import { initActions } from './actions.js?v=07ca117ad5';
-import { hooks } from './hooks.js?v=07ca117ad5';
+  initFormSteps } from './licence.js?v=0b017fb3a6';
+import { initGalleries } from './gallery.js?v=0b017fb3a6';
+import { initPartners } from './partners.js?v=0b017fb3a6';
+import { initDetail } from './detail.js?v=0b017fb3a6';
+import { initActions } from './actions.js?v=0b017fb3a6';
+import { hooks } from './hooks.js?v=0b017fb3a6';
 
 const CONTENT_FILES = ['accueil', 'agenda', 'sports', 'projets', 'mandat-bds'];
 const OPTIONAL_FILES = ['agenda']; // un agenda vide ou absent ne bloque pas le site

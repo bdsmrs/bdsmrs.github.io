@@ -49,8 +49,6 @@ export const EN_UI = {
   "billetterie bientôt ouverte": "tickets on sale soon",
   "En savoir plus sur le BDS": "Learn more about the BDS",
   "Masquer la présentation": "Hide the presentation",
-  "Choisis ton univers : un sport en équipe ou un sport où l'on se dépasse seul.":
-    "Pick your side: a team sport, or one where you push yourself on your own.",
   "5 sports, 10 équipes": "5 sports, 10 teams",
   "Rugby, basket, foot, hand et volley, en masculin et en féminin.":
     "Rugby, basketball, football, handball and volleyball, for men and women.",
@@ -76,8 +74,6 @@ export const EN_UI = {
   "Écrire au BDS": "Write to the BDS",
   "Ouvrir la page": "Open the page",
   "Ouvrir le profil": "Open the profile",
-  "Rattachés au BDS, mais avec leur propre identité et leurs propres événements.":
-    "Attached to the BDS, but with their own identity and their own events.",
   "Remplis ton dossier, règle ta licence sur Lydia, puis envoie le tout au BDS par e-mail.":
     "Fill in your form, pay for your licence on Lydia, then send everything to the BDS by e-mail.",
   "Toi": "About you",

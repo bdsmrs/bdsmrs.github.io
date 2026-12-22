@@ -2,7 +2,7 @@
    Les logos sont répétés juste assez pour remplir la largeur ;
    l'animation est en CSS (variable --ph, 40 s par tour).
    Le bandeau s'arrête quand il sort de l'écran. */
-import { site } from './state.js?v=07ca117ad5';
+import { site } from './state.js?v=0b017fb3a6';
 
 
 function logosHtml(copy) {
